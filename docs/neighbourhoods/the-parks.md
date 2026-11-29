@@ -36,6 +36,10 @@ Sandton, Rosebank and North Central
 
 Food, Shopping
 
+**Places here**
+
+- 4th Avenue, Parkhurst
+
 [Open in Maps: Parkhurst](https://www.google.com/maps/search/?api=1&query=-26.1397,28.0189)
 
 ## Parkview

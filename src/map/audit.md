@@ -5,10 +5,10 @@ Every area and attraction with a position (geo) is drawn.
 Drawn by tools/make_map.py from the positions in neighbourhoods.json and attractions.json, with outlines from src/map/source/nominatim.json. 1 km = 10 SVG units. The draft is 60 by 63 km.
 
 - Areas with an OpenStreetMap outline: 6
-- Areas drawn as rough cells from a point: 165
-- Places not found: 30
-- Hexagons, city level: 1259, 1.0 km across; fewest in one area: 1
-- Hexagons, region level (hexes-region.svg): 7860, 419 m across; fewest in one area: 3
+- Areas drawn as rough cells from a point: 167
+- Places not found: 31
+- Hexagons, city level: 1279, 1.0 km across; fewest in one area: 1
+- Hexagons, region level (hexes-region.svg): 7980, 419 m across; fewest in one area: 5
 
 ## Not placed yet
 
@@ -42,8 +42,9 @@ These have no position (geo). Run tools/fetch_map_sources.py, or look one up (an
 - Phiri (area, Soweto)
 - Zondi (area, Soweto)
 - Nooitgedacht (area, Just Outside the City)
-- Northgate and The Dome (attraction, North West and Randburg)
 - Gosforth Park (attraction, Just Outside the City)
+- The Saxon (attraction, Sandton, Rosebank and North Central)
+- Oriental Plaza (attraction, Central)
 
 ## Ring road turnoffs
 
@@ -124,6 +125,7 @@ From geo_source. Check any that look wrong.
 - Northcliff: OpenStreetMap
 - Emmarentia: OpenStreetMap
 - Florida: OpenStreetMap
+- Strubensvallei: OpenStreetMap
 - Maraisburg: OpenStreetMap
 - Newlands: OpenStreetMap
 - Triomf: OpenStreetMap
@@ -188,6 +190,7 @@ From geo_source. Check any that look wrong.
 - Bedfordview: OpenStreetMap
 - Braamfontein: OpenStreetMap
 - Newtown: OpenStreetMap
+- Fordsburg: OpenStreetMap
 - Marshalltown: OpenStreetMap
 - Hillbrow: OpenStreetMap
 - Yeoville: OpenStreetMap
@@ -277,6 +280,7 @@ From geo_source. Check any that look wrong.
 - Cedar Square: OpenStreetMap
 - Fourways Mall: OpenStreetMap
 - Montecasino: OpenStreetMap
+- Northgate and The Dome: OpenStreetMap (Northgate Mall)
 - Cresta Centre: OpenStreetMap
 - Nelson Mandela Square: OpenStreetMap
 - Sandton Station: Owner: Gautrain station data file (Rivonia Rd and West St)
@@ -287,6 +291,26 @@ From geo_source. Check any that look wrong.
 - Santarama: OpenStreetMap
 - Southgate: OpenStreetMap
 - Klipriviersberg Nature Reserve: OpenStreetMap
-- Soccer City: OpenStreetMap
+- FNB Stadium: OpenStreetMap
 - Nasrec: OpenStreetMap
 - Chris Hani Baragwanath: OpenStreetMap
+- 44 Stanley: OpenStreetMap
+- The Zone @ Rosebank: OpenStreetMap
+- Hyde Park Corner: OpenStreetMap
+- Killarney Mall: OpenStreetMap
+- Winnie Mandela Precinct: OpenStreetMap
+- The MARC: OpenStreetMap
+- Eastgate: OpenStreetMap
+- Clearwater Mall: OpenStreetMap
+- Woodmead Retail Park: OpenStreetMap
+- The Glen: OpenStreetMap
+- The Westcliff: OpenStreetMap
+- The Leonardo: OpenStreetMap
+- Thrupps: OpenStreetMap
+- Wanderers Stadium: OpenStreetMap (DP World Wanderers Stadium)
+- Melville Koppies: OpenStreetMap
+- Nelson Mandela Bridge: OpenStreetMap
+- 4th Avenue, Parkhurst: OpenStreetMap: 4th Avenue in Parkhurst
+- Joburg Theatre: OpenStreetMap: Johannesburg Theatre Complex
+- Market Theatre: OpenStreetMap: the Market Theatre car park, beside the theatre
+- Johannesburg Zoo: OpenStreetMap

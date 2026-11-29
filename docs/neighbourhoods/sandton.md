@@ -45,6 +45,8 @@ Shopping, Food, Nightlife
 - Nelson Mandela Square
 - Sandton Station
 - Sandton City
+- The MARC
+- The Leonardo
 
 [Open in Maps: Sandown](https://www.google.com/maps/search/?api=1&query=-26.0919,28.0658)
 
@@ -62,6 +64,10 @@ Sandton, Rosebank and North Central
 
 Shopping
 
+**Places here**
+
+- Hyde Park Corner
+
 [Open in Maps: Hyde Park](https://www.google.com/maps/search/?api=1&query=-26.1197,28.0397)
 
 ## Bryanston
@@ -78,6 +84,10 @@ Sandton, Rosebank and North Central
 
 Markets, Food
 
+**Places here**
+
+- Winnie Mandela Precinct
+
 [Open in Maps: Bryanston](https://www.google.com/maps/search/?api=1&query=-26.0514,28.0281)
 
 ## Sandhurst
@@ -89,6 +99,10 @@ One of the city's wealthiest residential suburbs, close to Sandton's centre. Lar
 **Part of the city**
 
 Sandton, Rosebank and North Central
+
+**Places here**
+
+- The Saxon
 
 [Open in Maps: Sandhurst](https://www.google.com/maps/search/?api=1&query=-26.1078,28.0442)
 

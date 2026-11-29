@@ -7053,5 +7053,41 @@
  "or-tambo-airport": {
   "query": "O.R. Tambo International Airport, Gauteng",
   "found": false
+ },
+ "strubensvallei": {
+  "query": "Strubensvallei, Johannesburg",
+  "found": true,
+  "name": "Strubensvallei",
+  "display_name": "Strubensvallei, Johannesburg Ward 97, Roodepoort, City of Johannesburg Metropolitan Municipality, Gauteng, 1735, South Africa",
+  "osm": "node/262717605",
+  "class": "place",
+  "type": "suburb",
+  "lat": -26.1219444,
+  "lng": 27.9047222,
+  "geojson": {
+   "type": "Point",
+   "coordinates": [
+    27.9047222,
+    -26.1219444
+   ]
+  }
+ },
+ "fordsburg": {
+  "query": "Fordsburg, Johannesburg",
+  "found": true,
+  "name": "Fordsburg",
+  "display_name": "Fordsburg, Johannesburg Ward 58, Johannesburg, City of Johannesburg Metropolitan Municipality, Gauteng, 2001, South Africa",
+  "osm": "node/262706280",
+  "class": "place",
+  "type": "suburb",
+  "lat": -26.2055556,
+  "lng": 28.0222222,
+  "geojson": {
+   "type": "Point",
+   "coordinates": [
+    28.0222222,
+    -26.2055556
+   ]
+  }
  }
 }
