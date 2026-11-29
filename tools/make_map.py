@@ -467,10 +467,13 @@ if city.get("found"):
     if g is not None and g.geom_type in ("Polygon", "MultiPolygon"):
         svg.append(f'<g id="city-boundary"><path id="city-of-johannesburg" d="{path_d(g)}" fill="none" stroke="{PAPER}" stroke-width="2" stroke-dasharray="10 5" stroke-opacity="0.4"/></g>')
 
-# Attraction icons. Each attraction has a round marker with an icon for its category (from its tags). At whole-city view
-# attractions within 1 km of each other share one marker (layer attraction-clusters, a count badge when there are
-# several); zoomed in, each has its own (layer attractions). Icons are line drawings on a 24 by 24 grid, our own.
+# Attraction icons, printed inside the hexagon that holds each attraction (layer hex-icons, city-level hexagons). A
+# hexagon with several attractions shows the icon that comes first in ICON_ORDER. js/map.js does the same for the
+# 420 m hexagons and puts the icon on top of a raised column. The hidden layer attractions keeps each attraction's
+# point, with its icon (i-<name>) and rank (p-<n>) as classes, for js/map.js. Icons are our own line drawings on a
+# 24 by 24 grid.
 ICONS = {
+    "hotels": '<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.6"/>',
     "transport": '<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l2-4M15 21l-2-4"/><circle cx="9.5" cy="14" r=".7"/><circle cx="14.5" cy="14" r=".7"/>',
     "museums": '<path d="M3 8l9-5 9 5z"/><path d="M5 11v7M10 11v7M14 11v7M19 11v7M3 21h18"/>',
     "history": '<path d="M12 2l3 5v11H9V7z"/><path d="M6 21h12"/>',
@@ -487,7 +490,9 @@ ICONS = {
     "architecture": '<path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>',
     "day-trips": '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
 }
-ICON_ORDER = ["transport", "museums", "history", "sport", "shopping", "entertainment", "science", "arts", "markets", "nightlife", "food", "outdoors", "family", "architecture", "day-trips"]
+ICON_ORDER = ["transport", "hotels", "museums", "history", "sport", "shopping", "entertainment", "science", "arts", "markets", "nightlife", "food", "outdoors", "family", "architecture", "day-trips"]
+
+
 
 
 def icon_of(tags):
@@ -502,34 +507,31 @@ for p in places:
     x, y = proj(hits[p["id"]]["lng"], hits[p["id"]]["lat"])
     if not (minx - PAD < x < maxx + PAD and miny - PAD < y < maxy + PAD):
         continue
-    marks.append((p, x, y))
+    marks.append((p, x, y, icon_of(p["tags"])))
 
 
-def marker(mid, name, sx, sy, icon, count=0, extra=""):
-    out = (f'<g id="{mid}" data-name="{esc(name)}"{extra}><circle cx="{sx:.1f}" cy="{sy:.1f}" r="9" fill="{PAPER}" stroke="{INK}" stroke-width="1.5"/>'
-           f'<use href="#icon-{icon}" x="{sx - 6:.1f}" y="{sy - 6:.1f}" width="12" height="12" fill="none" stroke="{INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')
-    if count > 1:
-        out += (f'<circle cx="{sx + 7:.1f}" cy="{sy - 7:.1f}" r="4.5" fill="{INK}" stroke="{PAPER}" stroke-width="1"/>'
-                f'<text x="{sx + 7:.1f}" y="{sy - 4.8:.1f}" font-family="Inter, Arial, sans-serif" font-size="6.5" font-weight="700" text-anchor="middle" fill="{PAPER}">{count}</text>')
-    return out + "</g>"
+def hex_icon(cx, cy, r, icon, extra=""):
+    """An icon printed in a hexagon of radius r (SVG units): a pale disc with the line drawing on it."""
+    g = r * 0.95
+    return (f'<g class="hex-icon"{extra}><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * 0.62:.2f}" fill="{PAPER}" fill-opacity="0.92"/>'
+            f'<use href="#icon-{icon}" x="{cx - g / 2:.2f}" y="{cy - g / 2:.2f}" width="{g:.2f}" height="{g:.2f}" fill="none" stroke="{INK}" '
+            f'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>')
 
 
-svg.append('<g id="attractions" display="none">')  # zoomed in (js/map.js shows it): one marker each
-for p, x, y in marks:
-    svg.append(marker(p["id"], p["name"], (x - ox) * UNIT, (y - oy) * UNIT, icon_of(p["tags"])))
+centres = [c for cs in hex_of.values() for c in cs]
+by_cell = {}
+for p, x, y, icon in marks:  # the hexagon whose centre is nearest holds the point; a point in a gap takes the next one
+    c = min(centres, key=lambda c: (c[0] - x) ** 2 + (c[1] - y) ** 2)
+    if math.hypot(c[0] - x, c[1] - y) <= 2 * HEX_KM:
+        by_cell.setdefault(c, []).append(icon)
+svg.append('<g id="hex-icons">')
+for (cx, cy), icons_here in by_cell.items():
+    best = min(icons_here, key=ICON_ORDER.index)
+    svg.append(hex_icon((cx - ox) * UNIT, (cy - oy) * UNIT, HEX_KM * UNIT, best))
 svg.append("</g>")
-svg.append('<g id="attraction-clusters">')  # whole-city view: one marker for attractions within 1 km of each other
-clusters = []
-for p, x, y in marks:
-    c = next((c for c in clusters if math.hypot(c[0][1] - x, c[0][2] - y) < 1.0), None)
-    if c is None:
-        clusters.append([(p, x, y)])
-    else:
-        c.append((p, x, y))
-for c in clusters:
-    p, x, y = c[0]
-    names = ", ".join(m[0]["name"] for m in c)
-    svg.append(marker(f'cluster-{p["id"]}', names, (x - ox) * UNIT, (y - oy) * UNIT, icon_of(set(t for m in c for t in m[0]["tags"])), len(c)))
+svg.append('<g id="attractions" display="none">')
+for p, x, y, icon in marks:
+    svg.append(f'<circle id="{p["id"]}" data-name="{esc(p["name"])}" class="i-{icon} p-{ICON_ORDER.index(icon)}" cx="{(x - ox) * UNIT:.1f}" cy="{(y - oy) * UNIT:.1f}" r="1"/>')
 svg.append("</g>")
 
 svg.append('<g id="labels">')

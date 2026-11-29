@@ -163,13 +163,14 @@ display:inline-flex;align-items:center;gap:.45rem;background:var(--map-paper);co
 .js .map-panel-lists{padding-top:1rem}}
 .js .map img{cursor:pointer}
 .map-svg #hexes path{cursor:pointer}
-.map-svg #labels,.map-svg .lift{pointer-events:none}
+.map-svg #labels,.map-svg .lift,.map-svg #hex-icons,.map-svg #fine-icons{pointer-events:none}
+.map-svg #fine-icons{display:none}.map-svg.fine #fine-icons{display:inline}.map-svg.fine #hex-icons{display:none}.map-svg .hex-icon.lifted{display:none}.map-svg #fine-icons circle,.map-svg .tower-icon circle{fill:var(--map-paper);fill-opacity:.92}.map-svg #fine-icons use,.map-svg .tower-icon use{stroke:var(--map-ink)}
 .map-svg.picking #hexes path,.map-svg.picking #fine path{opacity:.35}
 .map-svg #hexes .picked path,.map-svg #fine .picked path{opacity:1}
 .map-svg #fine{display:none}.map-svg.fine #fine{display:inline}.map-svg.fine #hexes{display:none}
 /* Zoomed in, symbols and names keep their size on screen: --z is the share of the whole map in view (1 at full size). */
 .map-svg{--k:.7}
-.map-svg #labels text,.map-svg #ring-turnoffs>g,.map-svg [id^="marker-"],.map-svg #ring-bridges>path,.map-svg #gautrain-stations>g,.map-svg #attractions>*,.map-svg #attraction-clusters>*,.map-svg .lift-label{transform-box:fill-box;transform-origin:center;transform:scale(calc(var(--z,1) * var(--k)))}
+.map-svg #labels text,.map-svg #ring-turnoffs>g,.map-svg [id^="marker-"],.map-svg #ring-bridges>path,.map-svg #gautrain-stations>g,.map-svg #attractions>*,.map-svg .lift-label{transform-box:fill-box;transform-origin:center;transform:scale(calc(var(--z,1) * var(--k)))}
 .map-svg #main-roads text[font-size="8"]{font-size:calc(8px * var(--z,1) * var(--k));stroke-width:calc(2.5px * var(--z,1) * var(--k))}
 .map-svg #main-roads text[font-size="5.5"]{font-size:calc(5.5px * var(--z,1) * var(--k));stroke-width:calc(1.7px * var(--z,1) * var(--k))}
 .map-svg.zoomed #regions path,.map-svg.zoomed #areas>*,.map-svg.zoomed #main-roads path,.map-svg.zoomed #freeways path,.map-svg.zoomed #ring-road path,.map-svg.zoomed #gautrain path,.map-svg.zoomed #city-boundary *{vector-effect:non-scaling-stroke}
@@ -178,7 +179,7 @@ display:inline-flex;align-items:center;gap:.45rem;background:var(--map-paper);co
 .lift .top{fill:var(--map-lift);fill-opacity:.5;stroke:var(--map-ink);stroke-width:.6}
 /* Names: at whole-city view only the popular areas are named; suburb names show once zoomed in, smaller, and any
    suburb's name shows under the pointer. */
-.map-svg #labels,.map-svg #gautrain-labels{display:none}.map-svg.zoomed #labels,.map-svg.zoomed #gautrain-labels,.map-svg.zoomed #attractions{display:inline}.map-svg.zoomed #attraction-clusters{display:none}
+.map-svg #labels,.map-svg #gautrain-labels{display:none}.map-svg.zoomed #labels,.map-svg.zoomed #gautrain-labels
 .map-svg #labels text{transform:scale(calc(var(--z,1) * .55))}
 .map-svg #gautrain-labels text{transform-box:fill-box;transform-origin:left center;transform:scale(calc(var(--z,1) * .55))}
 .map-svg #outlying>*{transform-box:fill-box;transform-origin:center;transform:scale(calc(var(--z,1) * var(--k)))}
@@ -189,7 +190,7 @@ display:inline-flex;align-items:center;gap:.45rem;background:var(--map-paper);co
 .lift-label{opacity:0;fill:var(--map-ink);stroke:var(--map-paper)}
 .lift.up .k1{transform:translateY(calc(var(--step) * -1))}.lift.up .k2{transform:translateY(calc(var(--step) * -2))}.lift.up .k3{transform:translateY(calc(var(--step) * -3))}.lift.up .k4{transform:translateY(calc(var(--step) * -4))}.lift.up .k5{transform:translateY(calc(var(--step) * -5))}.lift.up .k6{transform:translateY(calc(var(--step) * -6))}.lift.up .k7{transform:translateY(calc(var(--step) * -7))}.lift.up .k8{transform:translateY(calc(var(--step) * -8))}
 .lift.up .lift-label{opacity:1}
-@media (prefers-reduced-motion:no-preference){.lift .slice{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.lift-label{transition:opacity .3s .4s}}
+@media (prefers-reduced-motion:no-preference){.lift .slice,.lift .tower-icon{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.lift-label{transition:opacity .3s .4s}}
 /* Area list colours: the button swatch and the raised columns. */
 .hl-yellow{--hl:var(--map-hl-yellow)}.hl-orange{--hl:var(--map-hl-orange)}.hl-red{--hl:var(--map-hl-red)}.hl-pink{--hl:var(--map-hl-pink)}.hl-violet{--hl:var(--map-hl-violet)}.hl-blue{--hl:var(--map-hl-blue)}.hl-teal{--hl:var(--map-hl-teal)}.hl-green{--hl:var(--map-hl-green)}
 .lift.gradient .slice,.lift.gradient .top{fill:color-mix(in srgb,var(--map-gold) calc((1 - var(--t,0)) * 100%),var(--map-purple));stroke:color-mix(in srgb,var(--map-gold) calc((1 - var(--t,0)) * 100%),var(--map-purple))}

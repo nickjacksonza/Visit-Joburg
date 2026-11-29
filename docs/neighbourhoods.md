@@ -637,7 +637,7 @@ Also called restaurant strips.
 
 ## Every Area in This Guide
 
-We are writing up 205 areas in 9 parts of the city, and 177 of them are on the map so far. Soweto is listed township by township. The main areas are in bold, and an area with a guide is a link.
+We are writing up 207 areas in 9 parts of the city, and 179 of them are on the map so far. Soweto is listed township by township. The main areas are in bold, and an area with a guide is a link.
 
 ### Far North and Midrand (16 areas)
 
@@ -658,7 +658,7 @@ We are writing up 205 areas in 9 parts of the city, and 177 of them are on the m
 - President Park
 - Sunninghill
 
-### North West and Randburg (35 areas)
+### North West and Randburg (36 areas)
 
 - Blackheath
 - Blairgowrie
@@ -690,6 +690,7 @@ We are writing up 205 areas in 9 parts of the city, and 177 of them are on the m
 - **Robindale**
 - Ruimsig
 - Sharonlea
+- Strubensvallei
 - Sundowner
 - **Triomf**
 - Victory Park
@@ -764,11 +765,12 @@ We are writing up 205 areas in 9 parts of the city, and 177 of them are on the m
 - **Woodmead**
 - **Wynberg**
 
-### Central (10 areas)
+### Central (11 areas)
 
 - Berea
 - **[Braamfontein](https://example.com/neighbourhoods/braamfontein.html)**
 - Doornfontein
+- Fordsburg
 - Hillbrow
 - Joubert Park
 - Maboneng

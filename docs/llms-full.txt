@@ -17,11 +17,11 @@ Johannesburg is South Africa's biggest city and the place where much of its mode
 
 Joburg spreads over a wide area, with the ring road of the N1, N3 and N12 round the middle. Pick an area, or tap the map, to raise it and read a short note. The [neighbourhoods list](https://example.com/neighbourhoods.html) has every area in words.
 
-Pick an areaChoose an areaThe ParksSandtonTownGautrain stationsAll of Far North and MidrandAustin ViewBeaulieuBlue HillsCarlswaldCrowthorneDainfernFourwaysGlen AustinHalfway HouseKyalamiLonehillPaulshofPresident ParkSunninghillAll of North West and RandburgBlackheathBlairgowrieBoskruinCraighall ParkCrestaCrosbyDarrenwoodDouglasdaleEmmarentiaFairlandFerndaleFloridaFontainebleauHoneydewJukskei ParkLindenMaraisburgMelvilleNewlandsNorth RidingNorthcliffNorthwoldOlivedaleRadiokopRandpark RidgeRobindaleSharonleaSundownerTriomfVictory ParkWestdeneAll of Sandton, Rosebank and North CentralAbbotsfordAlexandraAtholhurstAthollBedfordviewBenmore GardensBordeauxBramleyBrumaBryanstonBuccleuchChislehurstonDowerglenDunkeldDunkeld WestDuxberryEdenvaleFairmountGallo ManorGreensideHoughtonHurlinghamHyde ParkIllovoInandaKelvinKillarneyMelroseMelrose NorthModderfonteinMorningsideNorwoodOaklandsObservatoryOrchardsParkhurstParkmoreParktownParktown NorthParkviewParkwoodRiver ClubRivoniaRosebankSandhurstSandownSandringhamSaxonwoldSimbaStrathavonWaverleyWestcliffWierda ValleyWoodmeadWynbergAll of CentralBereaBraamfonteinDoornfonteinHillbrowJoubert ParkMabonengMarshalltownNewtownYeovilleAll of EastCity DeepDenverKempton ParkKensingtonMalvernO.R. Tambo International AirportRhodesfieldAll of WestAuckland ParkLanglaagteMayfairRiverleaAll of SouthAlan ManorAlberanteBooysensCastleviewEikenhofElandsparkEldorado ParkForest HillGlenvistaKenilworthKibler ParkLinmeyerMeredaleMeyersdalMondeorMulbartonNaturenaOakdeneOrmondeRidgewayRobertshamRoseacreRosettenvilleSouth HillsSouthcrestTurffonteinWinchester HillsAll of SowetoDiepkloofDlaminiDobsonvilleDubeEmndeniJabavuJabulaniKlipspruitKliptownMapetlaMeadowlandsMofoloMolapoMoletsaneMorokaNalediOrlando EastOrlando WestPimvilleProtea GlenProtea NorthSenaoaneTladiZola
+Pick an areaChoose an areaThe ParksSandtonTownGautrain stationsAll of Far North and MidrandAustin ViewBeaulieuBlue HillsCarlswaldCrowthorneDainfernFourwaysGlen AustinHalfway HouseKyalamiLonehillPaulshofPresident ParkSunninghillAll of North West and RandburgBlackheathBlairgowrieBoskruinCraighall ParkCrestaCrosbyDarrenwoodDouglasdaleEmmarentiaFairlandFerndaleFloridaFontainebleauHoneydewJukskei ParkLindenMaraisburgMelvilleNewlandsNorth RidingNorthcliffNorthwoldOlivedaleRadiokopRandpark RidgeRobindaleSharonleaStrubensvalleiSundownerTriomfVictory ParkWestdeneAll of Sandton, Rosebank and North CentralAbbotsfordAlexandraAtholhurstAthollBedfordviewBenmore GardensBordeauxBramleyBrumaBryanstonBuccleuchChislehurstonDowerglenDunkeldDunkeld WestDuxberryEdenvaleFairmountGallo ManorGreensideHoughtonHurlinghamHyde ParkIllovoInandaKelvinKillarneyMelroseMelrose NorthModderfonteinMorningsideNorwoodOaklandsObservatoryOrchardsParkhurstParkmoreParktownParktown NorthParkviewParkwoodRiver ClubRivoniaRosebankSandhurstSandownSandringhamSaxonwoldSimbaStrathavonWaverleyWestcliffWierda ValleyWoodmeadWynbergAll of CentralBereaBraamfonteinDoornfonteinFordsburgHillbrowJoubert ParkMabonengMarshalltownNewtownYeovilleAll of EastCity DeepDenverKempton ParkKensingtonMalvernO.R. Tambo International AirportRhodesfieldAll of WestAuckland ParkLanglaagteMayfairRiverleaAll of SouthAlan ManorAlberanteBooysensCastleviewEikenhofElandsparkEldorado ParkForest HillGlenvistaKenilworthKibler ParkLinmeyerMeredaleMeyersdalMondeorMulbartonNaturenaOakdeneOrmondeRidgewayRobertshamRoseacreRosettenvilleSouth HillsSouthcrestTurffonteinWinchester HillsAll of SowetoDiepkloofDlaminiDobsonvilleDubeEmndeniJabavuJabulaniKlipspruitKliptownMapetlaMeadowlandsMofoloMolapoMoletsaneMorokaNalediOrlando EastOrlando WestPimvilleProtea GlenProtea NorthSenaoaneTladiZola
 
 ### Area Lists
 
-Draft map: shapes are approximate. The orange line is the Gautrain. Round icons mark attractions. Base outlines © OpenStreetMap contributors.
+Draft map: shapes are approximate. The orange line is the Gautrain. Icons in the hexagons mark attractions. Base outlines © OpenStreetMap contributors.
 
 ## What to See When You Visit Johannesburg
 
@@ -910,7 +910,7 @@ Also called restaurant strips.
 
 ## Every Area in This Guide
 
-We are writing up 205 areas in 9 parts of the city, and 177 of them are on the map so far. Soweto is listed township by township. The main areas are in bold, and an area with a guide is a link.
+We are writing up 207 areas in 9 parts of the city, and 179 of them are on the map so far. Soweto is listed township by township. The main areas are in bold, and an area with a guide is a link.
 
 ### Far North and Midrand (16 areas)
 
@@ -931,7 +931,7 @@ We are writing up 205 areas in 9 parts of the city, and 177 of them are on the m
 - President Park
 - Sunninghill
 
-### North West and Randburg (35 areas)
+### North West and Randburg (36 areas)
 
 - Blackheath
 - Blairgowrie
@@ -963,6 +963,7 @@ We are writing up 205 areas in 9 parts of the city, and 177 of them are on the m
 - **Robindale**
 - Ruimsig
 - Sharonlea
+- Strubensvallei
 - Sundowner
 - **Triomf**
 - Victory Park
@@ -1037,11 +1038,12 @@ We are writing up 205 areas in 9 parts of the city, and 177 of them are on the m
 - **Woodmead**
 - **Wynberg**
 
-### Central (10 areas)
+### Central (11 areas)
 
 - Berea
 - **[Braamfontein](https://example.com/neighbourhoods/braamfontein.html)**
 - Doornfontein
+- Fordsburg
 - Hillbrow
 - Joubert Park
 - Maboneng
@@ -1441,6 +1443,8 @@ History, Food, Nightlife, Arts, Markets
 
 - [Constitution Hill](https://example.com/things-to-do.html#constitution-hill)
 - [Origins Centre](https://example.com/things-to-do.html#origins-centre)
+- Nelson Mandela Bridge
+- Joburg Theatre
 
 [Read the Braamfontein guide](https://example.com/neighbourhoods/braamfontein.html) · [Open in Maps: Braamfontein](https://www.google.com/maps/search/?api=1&query=-26.1929,28.0357)
 
@@ -1479,6 +1483,8 @@ History, Food, Nightlife, Arts, Markets
 
 - [Constitution Hill](https://example.com/things-to-do.html#constitution-hill)
 - [Origins Centre](https://example.com/things-to-do.html#origins-centre)
+- Nelson Mandela Bridge
+- Joburg Theatre
 
 [Open in Maps: Braamfontein](https://www.google.com/maps/search/?api=1&query=-26.1929,28.0357)
 
@@ -1597,6 +1603,8 @@ Shopping, Food, Nightlife
 - Nelson Mandela Square
 - Sandton Station
 - Sandton City
+- The MARC
+- The Leonardo
 
 [Open in Maps: Sandown](https://www.google.com/maps/search/?api=1&query=-26.0919,28.0658)
 
@@ -1614,6 +1622,10 @@ Sandton, Rosebank and North Central
 
 Shopping
 
+**Places here**
+
+- Hyde Park Corner
+
 [Open in Maps: Hyde Park](https://www.google.com/maps/search/?api=1&query=-26.1197,28.0397)
 
 ## Bryanston
@@ -1630,6 +1642,10 @@ Sandton, Rosebank and North Central
 
 Markets, Food
 
+**Places here**
+
+- Winnie Mandela Precinct
+
 [Open in Maps: Bryanston](https://www.google.com/maps/search/?api=1&query=-26.0514,28.0281)
 
 ## Sandhurst
@@ -1641,6 +1657,10 @@ One of the city's wealthiest residential suburbs, close to Sandton's centre. Lar
 **Part of the city**
 
 Sandton, Rosebank and North Central
+
+**Places here**
+
+- The Saxon
 
 [Open in Maps: Sandhurst](https://www.google.com/maps/search/?api=1&query=-26.1078,28.0442)
 
@@ -1698,6 +1718,10 @@ Sandton, Rosebank and North Central
 **Good for**
 
 Food, Shopping
+
+**Places here**
+
+- 4th Avenue, Parkhurst
 
 [Open in Maps: Parkhurst](https://www.google.com/maps/search/?api=1&query=-26.1397,28.0189)
 

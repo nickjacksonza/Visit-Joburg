@@ -102,13 +102,59 @@ b[id]=[Math.min.apply(0,xs),Math.min.apply(0,ys),Math.max.apply(0,xs),Math.max.a
 var q=b[id];
 if(q[2]>=v[0]&&q[0]<=v[0]+v[2]&&q[3]>=v[1]&&q[1]<=v[1]+v[3])fineGroup(id);
 });
+fineIcons();
 svg.classList.add('fine');
 return true;
+}
+function points(){
+return[].map.call(svg.querySelectorAll('#attractions circle'),function(c){
+var cls=c.getAttribute('class')||'',i=cls.match(/\bi-([\w-]+)/),p=cls.match(/\bp-(\d+)/);
+return{x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),icon:i?i[1]:'day-trips',rank:p?+p[1]:99};
+});
+}
+function iconEl(x,y,r,icon){
+var g=document.createElementNS(NS,'g'),c=document.createElementNS(NS,'circle'),u=document.createElementNS(NS,'use'),s=r*0.95;
+g.setAttribute('class','hex-icon');
+c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',(r*0.62).toFixed(2));
+u.setAttribute('href','#icon-'+icon);
+u.setAttribute('x',(x-s/2).toFixed(2));u.setAttribute('y',(y-s/2).toFixed(2));
+u.setAttribute('width',s.toFixed(2));u.setAttribute('height',s.toFixed(2));
+u.setAttribute('fill','none');u.setAttribute('stroke-width','2.4');
+u.setAttribute('stroke-linecap','round');u.setAttribute('stroke-linejoin','round');
+g.appendChild(c);g.appendChild(u);
+return g;
+}
+function fineIcons(){
+if(svg.getElementById('fine-icons')||!region)return;
+var layer=document.createElementNS(NS,'g'),R=region.r/0.92,cells=[],best={};
+layer.id='fine-icons';
+Object.keys(region.areas).forEach(function(id){region.areas[id].forEach(function(c){cells.push(c);});});
+points().forEach(function(pt){
+var near=null,d=Infinity;
+cells.forEach(function(c){var e=Math.hypot(c[0]-pt.x,c[1]-pt.y);if(e<d){d=e;near=c;}});
+if(!near||d>2*R)return;
+var k=near[0]+','+near[1];
+if(!best[k]||pt.rank<best[k].rank)best[k]={x:near[0],y:near[1],icon:pt.icon,rank:pt.rank};
+});
+Object.keys(best).forEach(function(k){layer.appendChild(iconEl(best[k].x,best[k].y,R,best[k].icon));});
+var city=svg.getElementById('hex-icons');
+if(city)city.parentNode.insertBefore(layer,city);else svg.appendChild(layer);
+}
+function iconAt(x,y,r){
+var layer=svg.getElementById(svg.classList.contains('fine')?'fine-icons':'hex-icons');
+if(!layer)return null;
+var gs=layer.querySelectorAll('.hex-icon');
+for(var i=0;i<gs.length;i++){
+var c=gs[i].querySelector('circle');
+if(Math.hypot(+c.getAttribute('cx')-x,+c.getAttribute('cy')-y)<r*0.5)return gs[i];
+}
+return null;
 }
 function clear(){
 var old=svg.querySelector('.lift');
 if(old)old.parentNode.removeChild(old);
 [].forEach.call(svg.querySelectorAll('.picked'),function(n){n.classList.remove('picked');});
+[].forEach.call(svg.querySelectorAll('.lifted'),function(n){n.classList.remove('lifted');});
 svg.classList.remove('picking');
 }
 function centreY(d){
@@ -138,6 +184,17 @@ s.setAttribute('class','slice k'+k+(k===n?' top':''));
 if(gradient)s.style.setProperty('--t',((c.y-top)/span).toFixed(3));
 g.appendChild(s);
 }
+});
+cells.forEach(function(c){
+var n2=c.d.match(/-?\d+(\.\d+)?/g).map(Number),cx=0,cy=0,k2=n2.length/2;
+for(var i=0;i<n2.length;i+=2){cx+=n2[i];cy+=n2[i+1];}
+cx/=k2;cy/=k2;
+var flat=iconAt(cx,cy,Math.hypot(n2[0]-cx,n2[1]-cy));
+if(!flat)return;
+var top=flat.cloneNode(true);
+top.setAttribute('class','tower-icon k'+n);
+flat.classList.add('lifted');
+g.appendChild(top);
 });
 var x0=Infinity,x1=-Infinity,y0=Infinity;
 groups.forEach(function(grp){
