@@ -6,7 +6,7 @@ Drawn by tools/make_map.py from the positions in neighbourhoods.json and attract
 
 - Areas with an OpenStreetMap outline: 6
 - Areas drawn as rough cells from a point: 167
-- Places not found: 31
+- Places not found: 29
 - Hexagons, city level: 1279, 1.0 km across; fewest in one area: 1
 - Hexagons, region level (hexes-region.svg): 7980, 419 m across; fewest in one area: 5
 
@@ -43,8 +43,6 @@ These have no position (geo). Run tools/fetch_map_sources.py, or look one up (an
 - Zondi (area, Soweto)
 - Nooitgedacht (area, Just Outside the City)
 - Gosforth Park (attraction, Just Outside the City)
-- The Saxon (attraction, Sandton, Rosebank and North Central)
-- Oriental Plaza (attraction, Central)
 
 ## Ring road turnoffs
 
@@ -296,7 +294,9 @@ From geo_source. Check any that look wrong.
 - Chris Hani Baragwanath: OpenStreetMap
 - 44 Stanley: OpenStreetMap
 - The Zone @ Rosebank: OpenStreetMap
+- Nine Yards: Owner: the corner of Jan Smuts Avenue and Chester Road, looked up in OpenStreetMap
 - Hyde Park Corner: OpenStreetMap
+- Sandton Gate: Owner: the corner of Mattie Avenue and Minerva Avenue, looked up in OpenStreetMap
 - Killarney Mall: OpenStreetMap
 - Winnie Mandela Precinct: OpenStreetMap
 - The MARC: OpenStreetMap
@@ -304,6 +304,7 @@ From geo_source. Check any that look wrong.
 - Clearwater Mall: OpenStreetMap
 - Woodmead Retail Park: OpenStreetMap
 - The Glen: OpenStreetMap
+- The Saxon: Owner: the corner of Saxon Road and Coronation Road, looked up in OpenStreetMap
 - The Westcliff: OpenStreetMap
 - The Leonardo: OpenStreetMap
 - Thrupps: OpenStreetMap
@@ -313,4 +314,5 @@ From geo_source. Check any that look wrong.
 - 4th Avenue, Parkhurst: OpenStreetMap: 4th Avenue in Parkhurst
 - Joburg Theatre: OpenStreetMap: Johannesburg Theatre Complex
 - Market Theatre: OpenStreetMap: the Market Theatre car park, beside the theatre
+- Oriental Plaza: Owner: the corner of Main Reef Road and Bonanza Street, looked up in OpenStreetMap
 - Johannesburg Zoo: OpenStreetMap
