@@ -157,6 +157,67 @@ def fetch_other_roads():
     print(f"wrote {path.relative_to(ROOT)}")
 
 
+def fill_roads():
+    """Roads fetched by name alone come back with gaps: Nominatim lists only the best matches for a search, so a long road
+    loses its middle. Search each road again in small tiles (about 2.7 km) along the pieces already saved and a tile beyond
+    each end, keep any way not already saved, and repeat until a pass finds nothing new. Saves after each road. Run it with
+    --fill-roads; --fill-roads=key,key limits it to some roads."""
+    from shapely.geometry import shape, Point
+    from shapely.strtree import STRtree
+    path = OUT.parent / "main_roads.json"
+    out = json.loads(path.read_text(encoding="utf-8"))
+    only = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--fill-roads=")), None)
+    T = 0.025  # tile size in degrees
+    for key, label, name, kind, *box in OTHER_ROADS:
+        if key not in out or (only and key not in only):
+            continue
+        types = {"motorway", "trunk"} if kind == "freeway" else MAIN_TYPES | ({"residential", "unclassified", "living_street", "pedestrian"} if kind == "street" else set())
+        have, done, total = set(out[key].get("ways", [])), set(), 0
+        for _pass in range(4):
+            geoms = [shape(g) for g in out[key]["segments"]]
+            if not geoms:
+                break
+            tree = STRtree(geoms)
+            x0, y0 = min(g.bounds[0] for g in geoms), min(g.bounds[1] for g in geoms)
+            x1, y1 = max(g.bounds[2] for g in geoms), max(g.bounds[3] for g in geoms)
+            tiles = []
+            for i in range(int((x0 - 0.04) / T) - 1, int((x1 + 0.04) / T) + 2):
+                for j in range(int((y0 - 0.04) / T) - 1, int((y1 + 0.04) / T) + 2):
+                    if (i, j) in done:
+                        continue
+                    c = Point((i + 0.5) * T, (j + 0.5) * T)
+                    if len(tree.query(c.buffer(0.03))) and any(g.distance(c) < 0.03 for g in (geoms[k] for k in tree.query(c.buffer(0.03)))):
+                        tiles.append((i, j))
+            added = 0
+            for i, j in tiles:
+                done.add((i, j))
+                vb = f"{i * T:.4f},{(j + 1) * T:.4f},{(i + 1) * T:.4f},{j * T:.4f}"
+                seen = []
+                for _ in range(3):
+                    extra = {"exclude_place_ids": ",".join(seen)} if seen else {}
+                    res = search(name, True, limit=50, extratags=1, viewbox=vb, **extra)
+                    new = [r for r in res if str(r["place_id"]) not in seen]
+                    for r in new:
+                        seen.append(str(r["place_id"]))
+                        ref = ((r.get("extratags") or {}).get("ref") or "").split(";")
+                        if (r["category"] == "highway" and r["type"] in types and r["geojson"]["type"] in ("LineString", "MultiLineString")
+                                and (r.get("name") == name or name in ref) and (r["osm_type"] != "way" or r["osm_id"] not in have)):
+                            out[key]["segments"].append(r["geojson"])
+                            if r["osm_type"] == "way":
+                                have.add(r["osm_id"])
+                                out[key]["ways"].append(r["osm_id"])
+                            added += 1
+                    time.sleep(1.2)
+                    if len(res) < 50 or not new:
+                        break
+            total += added
+            if not added:
+                break
+        path.write_text(json.dumps(out, separators=(",", ":")) + "\n", encoding="utf-8")
+        print(f"  {label} ({name}): +{total} segments", flush=True)
+    print(f"wrote {path.relative_to(ROOT)}")
+
+
 def fetch_roads():
     """Every motorway segment named after each bypass, paging past Nominatim's 50-result limit."""
     out = {}
@@ -252,6 +313,8 @@ def main():
     if "--corner" in sys.argv:
         i = sys.argv.index("--corner")
         return corner(sys.argv[i + 1], sys.argv[i + 2])
+    if any(a.startswith("--fill-roads") for a in sys.argv):
+        return fill_roads()
     if "--roads" in sys.argv:
         return fetch_roads()
     if "--main-roads" in sys.argv:
