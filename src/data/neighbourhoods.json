@@ -1,15 +1,15 @@
 {
   "tags": {"history": "History", "food": "Food", "nightlife": "Nightlife", "shopping": "Shopping", "arts": "Arts", "markets": "Markets", "outdoors": "Outdoors", "family": "Family", "sport": "Sport", "entertainment": "Entertainment", "museums": "Museums", "science": "Science", "architecture": "Architecture", "day-trips": "Day trips", "transport": "Transport", "hotels": "Hotels"},
   "regions": [
-    {"id": "far-north-midrand", "name": "Far North and Midrand", "direction": "north"},
-    {"id": "north-west-randburg", "name": "North West and Randburg", "direction": "north west"},
-    {"id": "sandton-rosebank", "name": "Sandton, Rosebank and North Central", "direction": "north"},
-    {"id": "central", "name": "Central", "direction": "central"},
-    {"id": "east", "name": "East", "direction": "east"},
-    {"id": "west", "name": "West", "direction": "west"},
-    {"id": "south", "name": "South", "direction": "south"},
-    {"id": "soweto", "name": "Soweto", "direction": "south west"},
-    {"id": "outlying", "name": "Just Outside the City", "direction": "outlying"}
+    {"id": "far-north-midrand", "name": "Far North and Midrand", "direction": "north", "short": "Far North"},
+    {"id": "north-west-randburg", "name": "North West and Randburg", "direction": "north west", "short": "North West"},
+    {"id": "sandton-rosebank", "name": "Sandton, Rosebank and North Central", "direction": "north", "short": "Sandton"},
+    {"id": "central", "name": "Central", "direction": "central", "short": "Central"},
+    {"id": "east", "name": "East", "direction": "east", "short": "East"},
+    {"id": "west", "name": "West", "direction": "west", "short": "West"},
+    {"id": "south", "name": "South", "direction": "south", "short": "South"},
+    {"id": "soweto", "name": "Soweto", "direction": "south west", "short": "Soweto"},
+    {"id": "outlying", "name": "Just Outside the City", "direction": "outlying", "short": "Outside"}
   ],
   "places": [
     {"id": "dainfern", "name": "Dainfern", "region": "far-north-midrand", "major": false, "tags": [], "geo": {"lat": -25.9838, "lng": 27.9978}, "geo_source": "OpenStreetMap: Dainfern Golf Estate (residential area)", "summary": ""},

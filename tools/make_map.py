@@ -361,16 +361,16 @@ if _main.exists():
         if r["kind"] == "main":
             svg.append(f'<path id="road-{key}" data-name="{esc(r["name"])}" d="{d}" fill="none" stroke="{PAPER}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
     for key, r, d, longest in drawn:  # name along the road, at the middle of its longest stretch
-        if r["kind"] not in ("main", "street"):
+        if r["kind"] != "main":  # arterials are named; the inner-city streets are not
             continue
-        fs = 8 if r["kind"] == "main" else 5.5
+        fs = 8
         a, b = longest.interpolate(0.47, normalized=True), longest.interpolate(0.53, normalized=True)
         ang = math.degrees(math.atan2(b.y - a.y, b.x - a.x))
         if ang > 90 or ang < -90:
             ang -= 180 if ang > 0 else -180
         m = longest.interpolate(0.5, normalized=True)
         mx, my = (m.x - ox) * UNIT, (m.y - oy) * UNIT
-        svg.append(f'<text id="road-label-{key}" x="{mx:.0f}" y="{my + 3:.0f}" transform="rotate({ang:.0f} {mx:.0f} {my:.0f})" font-family="Inter, Arial, sans-serif" font-size="{fs}" '
+        svg.append(f'<text id="road-label-{key}" class="rl" display="none" x="{mx:.0f}" y="{my + 3:.0f}" transform="rotate({ang:.0f} {mx:.0f} {my:.0f})" font-family="Inter, Arial, sans-serif" font-size="{fs}" '
                    f'font-weight="700" text-anchor="middle" fill="{PAPER}" stroke="{FOREST_DARK}" stroke-width="{fs * 0.31:.1f}" paint-order="stroke">{esc(r["label"])}</text>')
     svg.append("</g>")
     svg.append('<g id="freeways">')
@@ -588,12 +588,50 @@ for p, x, y, icon in marks:
     svg.append(f'<circle id="{p["id"]}" data-name="{esc(p["name"])}" class="i-{icon} p-{ICON_ORDER.index(icon)}" cx="{(x - ox) * UNIT:.1f}" cy="{(y - oy) * UNIT:.1f}" r="1"/>')
 svg.append("</g>")
 
-svg.append('<g id="labels">')
+# Names. Region names show at whole-city view. Area names appear as you zoom in, most important first: each area gets the
+# first zoom level (l1 to l3, tested at LABEL_Z of the map in view) where its name clears the names already shown, and
+# keeps it from there on. Areas that never fit (l4) are named under the pointer only. js/map.js sets z1 to z3 on the map.
+LABEL_Z = (0.5, 0.25, 0.12)
+here_n = {}
+for a_ in ATTR:
+    here_n[a_.get("area")] = here_n.get(a_.get("area"), 0) + 1
+svg.append('<g id="region-labels">')
+for rid, r in regions.items():
+    members = [shapes[p["id"]] for p in areas if p["region"] == rid]
+    if members and rid != "outlying":
+        c = unary_union(members).representative_point()
+        svg.append(f'<text id="region-label-{rid}" x="{(c.x - ox) * UNIT:.0f}" y="{(c.y - oy) * UNIT:.0f}" font-family="Inter, Arial, sans-serif" '
+                   f'font-size="12" text-anchor="middle" fill="{PAPER}" stroke="{FOREST_DARK}" stroke-width="3.5" paint-order="stroke">{esc(r.get("short", r["name"]))}</text>')
+svg.append("</g>")
+
+
+def label_box(p, c, z):
+    f = 12 if p["major"] else 9
+    w, h = 0.52 * len(p["name"]) * f * 0.55 * z, 1.15 * f * 0.55 * z
+    return (c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2)
+
+
+def clash(a, b):
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+ranked = sorted(areas, key=lambda p: -(100 * p["major"] + 20 * bool(p["summary"]) + 5 * len(p["tags"]) + 10 * here_n.get(p["id"], 0)))
+level, centre = {}, {p["id"]: shapes[p["id"]].representative_point() for p in areas}
+for p in ranked:
+    level[p["id"]] = 4
+    for k in (1, 2, 3):
+        if all(not clash(label_box(p, centre[p["id"]], LABEL_Z[max(k, level[q["id"]]) - 1]), label_box(q, centre[q["id"]], LABEL_Z[max(k, level[q["id"]]) - 1]))
+               for q in ranked if q["id"] in level and q is not p and level[q["id"]] <= 3):
+            level[p["id"]] = k
+            break
+svg.append('<g id="labels" display="none">')
 for p in areas:
-    c = shapes[p["id"]].representative_point()
-    size, weight = (11, 700) if p["major"] else (8, 400)
-    svg.append(f'<text id="label-{p["id"]}" x="{(c.x - ox) * UNIT:.1f}" y="{(c.y - oy) * UNIT:.1f}" font-family="Inter, Arial, sans-serif" '
-               f'font-size="{size}" font-weight="{weight}" text-anchor="middle" fill="{INK}" stroke="{PAPER}" stroke-width="2.5" paint-order="stroke" stroke-opacity="0.85">{esc(p["name"])}</text>')
+    if level[p["id"]] > 3:
+        continue
+    c = centre[p["id"]]
+    svg.append(f'<text id="label-{p["id"]}" class="l{level[p["id"]]}{" major" if p["major"] else ""}" x="{(c.x - ox) * UNIT:.1f}" y="{(c.y - oy) * UNIT:.1f}" '
+               f'font-family="Inter, Arial, sans-serif" font-size="{12 if p["major"] else 9}" text-anchor="middle" fill="{INK}" stroke="{PAPER}" stroke-width="2.5" '
+               f'paint-order="stroke" stroke-opacity="0.85">{esc(p["name"])}</text>')
 svg.append("</g>")
 
 # View frames: a dashed box per view in map.json, for checking what each view shows. The city view frames the ring road.

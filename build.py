@@ -621,7 +621,7 @@ def build_map():
     hx = json.loads((SRC / "map" / "hexes.json").read_text(encoding="utf-8"))
     reg = hx.get("levels", {}).get("region")
     if reg:
-        data = {"r": round(reg["hex_radius"] * 0.92, 2),
+        data = {"r": round(reg["hex_radius"] * 0.95, 2),
                 "areas": {pid: [[x, y, c[1:]] for (x, y), c in zip(cs, reg["colours"][pid])] for pid, cs in reg["areas"].items()}}
         (out / "region.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     hexes = tree.find(f"{{{SVG_NS}}}g[@id='hexes']")
