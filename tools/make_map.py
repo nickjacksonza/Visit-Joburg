@@ -277,6 +277,50 @@ svg.append("</g>")
 
 
 
+
+def road_d(pieces):
+    """A compact path for a road made of many short pieces: points rounded to the map's grid (1 unit = 100 m, which also
+    closes gaps under 100 m), pieces that meet end to end chained into one line, repeated pieces dropped, and relative
+    coordinates. Every piece is kept, so the road has no holes where OpenStreetMap splits it into short ways."""
+    lines, seen = [], set()
+    for q in pieces:
+        pts = []
+        for x, y in q.coords:
+            pt = (round((x - ox) * UNIT), round((y - oy) * UNIT))
+            if not pts or pts[-1] != pt:
+                pts.append(pt)
+        key = tuple(pts)
+        if len(pts) < 2 or key in seen or key[::-1] in seen:
+            continue
+        seen.add(key)
+        lines.append(pts)
+    ends = {}
+    for i, l in enumerate(lines):
+        ends.setdefault(l[0], []).append(i)
+        ends.setdefault(l[-1], []).append(i)
+    used, chains = set(), []
+    for i in range(len(lines)):
+        if i in used:
+            continue
+        used.add(i)
+        chain = list(lines[i])
+        for end in (0, 1):  # grow the chain forward, then (reversed) the other way
+            while True:
+                tip = chain[-1]
+                nxt = next((j for j in ends.get(tip, []) if j not in used), None)
+                if nxt is None:
+                    break
+                used.add(nxt)
+                l = lines[nxt]
+                chain += (l[1:] if l[0] == tip else l[::-1][1:])
+            chain.reverse()
+        chains.append(chain)
+    out = []
+    for c in chains:
+        out.append(f"M{c[0][0]},{c[0][1]}l" + " ".join(f"{b[0] - a[0]},{b[1] - a[1]}" for a, b in zip(c, c[1:])))
+    return " ".join(out)
+
+
 # Other freeways and main roads, under the ring road so the ring stays the most prominent line.
 _main = ROOT / "src" / "map" / "source" / "main_roads.json"
 if _main.exists():
@@ -291,12 +335,18 @@ if _main.exists():
                 parts += list(g.geoms) if g.geom_type == "MultiLineString" else [g]
         if not parts:
             continue
+        # Every piece is drawn as it is, so the road has no holes where OpenStreetMap splits it into short ways. The
+        # merged line is used only to find the longest stretch, where the name goes.
         merged = linemerge(unary_union(parts)).intersection(_frame).simplify(0.05)
-        segs = [s for s in (merged.geoms if hasattr(merged, "geoms") else [merged]) if s.geom_type == "LineString" and s.length > 0.15]
-        if not segs:
+        merged_segs = [s for s in (merged.geoms if hasattr(merged, "geoms") else [merged]) if s.geom_type == "LineString"]
+        pieces = []
+        for g in parts:
+            c = g.intersection(_frame).simplify(0.05)
+            pieces += [q for q in (c.geoms if hasattr(c, "geoms") else [c]) if q.geom_type == "LineString" and q.length > 0.02]
+        if not pieces or not merged_segs:
             continue
-        d = " ".join("M" + " L".join(f"{(x - ox) * UNIT:.0f},{(y - oy) * UNIT:.0f}" for x, y in s.coords) for s in segs)
-        drawn.append((key, r, d, max(segs, key=lambda s: s.length)))
+        d = road_d(pieces)
+        drawn.append((key, r, d, max(merged_segs, key=lambda s: s.length)))
     svg.append('<g id="main-roads">')
     for key, r, d, _ in drawn:  # inner-city and Soweto streets: thinner, under the main roads
         if r["kind"] == "street":
@@ -311,16 +361,16 @@ if _main.exists():
         if r["kind"] == "main":
             svg.append(f'<path id="road-{key}" data-name="{esc(r["name"])}" d="{d}" fill="none" stroke="{PAPER}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
     for key, r, d, longest in drawn:  # name along the road, at the middle of its longest stretch
-        if r["kind"] not in ("main", "street"):
+        if r["kind"] != "main":  # arterials are named; the inner-city streets are not
             continue
-        fs = 8 if r["kind"] == "main" else 5.5
+        fs = 8
         a, b = longest.interpolate(0.47, normalized=True), longest.interpolate(0.53, normalized=True)
         ang = math.degrees(math.atan2(b.y - a.y, b.x - a.x))
         if ang > 90 or ang < -90:
             ang -= 180 if ang > 0 else -180
         m = longest.interpolate(0.5, normalized=True)
         mx, my = (m.x - ox) * UNIT, (m.y - oy) * UNIT
-        svg.append(f'<text id="road-label-{key}" x="{mx:.0f}" y="{my + 3:.0f}" transform="rotate({ang:.0f} {mx:.0f} {my:.0f})" font-family="Inter, Arial, sans-serif" font-size="{fs}" '
+        svg.append(f'<text id="road-label-{key}" class="rl" display="none" x="{mx:.0f}" y="{my + 3:.0f}" transform="rotate({ang:.0f} {mx:.0f} {my:.0f})" font-family="Inter, Arial, sans-serif" font-size="{fs}" '
                    f'font-weight="700" text-anchor="middle" fill="{PAPER}" stroke="{FOREST_DARK}" stroke-width="{fs * 0.31:.1f}" paint-order="stroke">{esc(r["label"])}</text>')
     svg.append("</g>")
     svg.append('<g id="freeways">')
@@ -388,7 +438,11 @@ if _roads.exists():
             parts += list(g.geoms) if g.geom_type == "MultiLineString" else [g]
         merged = linemerge(unary_union(parts)).intersection(frame).simplify(0.06)
         segs = list(merged.geoms) if hasattr(merged, "geoms") else [merged]
-        d = " ".join("M" + " L".join(f"{(x - ox) * UNIT:.0f},{(y - oy) * UNIT:.0f}" for x, y in s.coords) for s in segs if s.geom_type == "LineString" and s.length > 0.2)
+        pieces = []  # every piece as it is, so the ring road has no holes where OpenStreetMap splits it into short ways
+        for g in parts:
+            c = g.intersection(frame).simplify(0.06)
+            pieces += [q for q in (c.geoms if hasattr(c, "geoms") else [c]) if q.geom_type == "LineString" and q.length > 0.02]
+        d = road_d(pieces)
         lines_d.append((key, r, d))
         longest = max((s for s in segs if s.geom_type == "LineString"), key=lambda s: s.length)
         _rd = ROOT / "src" / "map" / "source" / "ring_details.json"
@@ -534,12 +588,50 @@ for p, x, y, icon in marks:
     svg.append(f'<circle id="{p["id"]}" data-name="{esc(p["name"])}" class="i-{icon} p-{ICON_ORDER.index(icon)}" cx="{(x - ox) * UNIT:.1f}" cy="{(y - oy) * UNIT:.1f}" r="1"/>')
 svg.append("</g>")
 
-svg.append('<g id="labels">')
+# Names. Region names show at whole-city view. Area names appear as you zoom in, most important first: each area gets the
+# first zoom level (l1 to l3, tested at LABEL_Z of the map in view) where its name clears the names already shown, and
+# keeps it from there on. Areas that never fit (l4) are named under the pointer only. js/map.js sets z1 to z3 on the map.
+LABEL_Z = (0.5, 0.25, 0.12)
+here_n = {}
+for a_ in ATTR:
+    here_n[a_.get("area")] = here_n.get(a_.get("area"), 0) + 1
+svg.append('<g id="region-labels">')
+for rid, r in regions.items():
+    members = [shapes[p["id"]] for p in areas if p["region"] == rid]
+    if members and rid != "outlying":
+        c = unary_union(members).representative_point()
+        svg.append(f'<text id="region-label-{rid}" x="{(c.x - ox) * UNIT:.0f}" y="{(c.y - oy) * UNIT:.0f}" font-family="Inter, Arial, sans-serif" '
+                   f'font-size="12" text-anchor="middle" fill="{PAPER}" stroke="{FOREST_DARK}" stroke-width="3.5" paint-order="stroke">{esc(r.get("short", r["name"]))}</text>')
+svg.append("</g>")
+
+
+def label_box(p, c, z):
+    f = 12 if p["major"] else 9
+    w, h = 0.52 * len(p["name"]) * f * 0.55 * z, 1.15 * f * 0.55 * z
+    return (c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2)
+
+
+def clash(a, b):
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+ranked = sorted(areas, key=lambda p: -(100 * p["major"] + 20 * bool(p["summary"]) + 5 * len(p["tags"]) + 10 * here_n.get(p["id"], 0)))
+level, centre = {}, {p["id"]: shapes[p["id"]].representative_point() for p in areas}
+for p in ranked:
+    level[p["id"]] = 4
+    for k in (1, 2, 3):
+        if all(not clash(label_box(p, centre[p["id"]], LABEL_Z[max(k, level[q["id"]]) - 1]), label_box(q, centre[q["id"]], LABEL_Z[max(k, level[q["id"]]) - 1]))
+               for q in ranked if q["id"] in level and q is not p and level[q["id"]] <= 3):
+            level[p["id"]] = k
+            break
+svg.append('<g id="labels" display="none">')
 for p in areas:
-    c = shapes[p["id"]].representative_point()
-    size, weight = (11, 700) if p["major"] else (8, 400)
-    svg.append(f'<text id="label-{p["id"]}" x="{(c.x - ox) * UNIT:.1f}" y="{(c.y - oy) * UNIT:.1f}" font-family="Inter, Arial, sans-serif" '
-               f'font-size="{size}" font-weight="{weight}" text-anchor="middle" fill="{INK}" stroke="{PAPER}" stroke-width="2.5" paint-order="stroke" stroke-opacity="0.85">{esc(p["name"])}</text>')
+    if level[p["id"]] > 3:
+        continue
+    c = centre[p["id"]]
+    svg.append(f'<text id="label-{p["id"]}" class="l{level[p["id"]]}{" major" if p["major"] else ""}" x="{(c.x - ox) * UNIT:.1f}" y="{(c.y - oy) * UNIT:.1f}" '
+               f'font-family="Inter, Arial, sans-serif" font-size="{12 if p["major"] else 9}" text-anchor="middle" fill="{INK}" stroke="{PAPER}" stroke-width="2.5" '
+               f'paint-order="stroke" stroke-opacity="0.85">{esc(p["name"])}</text>')
 svg.append("</g>")
 
 # View frames: a dashed box per view in map.json, for checking what each view shows. The city view frames the ring road.

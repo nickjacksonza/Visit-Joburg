@@ -36,6 +36,7 @@ name. Names, tags, summaries and guides stay in the JSON, so the SVG never repea
   and, thinner and underneath, the inner-city and Soweto streets: Commissioner, Main, Kerk and Smit Streets, Albertina
   Sisulu Road and Vilakazi Street. Their names crowd at city scale, so they are for the Central and Soweto views.
 - `outlying` holds an arrow on the map's edge for each place outside it. Places whose arrows would land close together share one arrow and one short label, nearest first (`outlying-<first id>`, each name a `tspan` with its place id). Labels on the left and right edges run along the edge.
+- Names: `region-labels` (whole-city view), `labels` (area names, classes `l1` to `l3` by zoom level, decided in `tools/make_map.py` so names do not overlap) and the arterial names (`rl`, hidden until zoomed). The main roads draw every piece OpenStreetMap has; `python3 tools/fetch_map_sources.py --fill-roads` searches each road tile by tile to find pieces the first fetch missed.
 - Region shapes are named `region-<region id>`, labels `label-<place id>`.
 - `data-shape="outline"` means the shape came from an OpenStreetMap outline. `data-shape="rough"` means it is a rough
   cell around a single point: the ground nearer that point than any other, at most 2.5 km out (4 km in the main-areas
