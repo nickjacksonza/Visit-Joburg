@@ -560,29 +560,52 @@ for v in MAPCFG["views"]:
                f'<text x="{x0 + 4:.0f}" y="{y0 - 5:.0f}" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="{PAPER}">View: {esc(v["name"])}</text></g>')
 svg.append("</g>")
 
-# Places outside the map: an arrow on the edge pointing their way, with the distance from the city centre.
+# Places outside the map: an arrow on the edge pointing their way, with the distance from the city centre. Places whose
+# arrows would land close together (such as the East Rand towns) share one arrow and one short label, nearest first.
+# On the left and right edges the label runs up the edge, so it stays off the hexagons.
 svg.append('<g id="outlying">')
 cx, cy = (minx + maxx) / 2, (miny + maxy) / 2
 bx, by = proj(CBD["lng"], CBD["lat"])
-placed = []
+pts = []
 for p in places:
     if p["region"] != "outlying" or p["id"] not in hits:
         continue
     x, y = proj(hits[p["id"]]["lng"], hits[p["id"]]["lat"])
     dx, dy = x - cx, y - cy
-    k = min((maxx - cx + PAD * 0.6) / abs(dx) if dx else 1e9, (maxy - cy + PAD * 0.6) / abs(dy) if dy else 1e9)
+    kx = (maxx - cx + PAD * 0.6) / abs(dx) if dx else 1e9
+    ky = (maxy - cy + PAD * 0.6) / abs(dy) if dy else 1e9
+    k = min(kx, ky)
     ex, ey = cx + dx * k, cy + dy * k
-    km = math.hypot(x - bx, y - by)
-    ang = math.degrees(math.atan2(dy, dx))
-    sx, sy = (ex - ox) * UNIT, (ey - oy) * UNIT
-    down = dy >= 0 or sy < 60  # near the top edge, put the label below the arrow so it stays on the map
-    ty = sy + 24 if down else sy - 16
-    while any(abs(ty - py) < 16 and abs(sx - px) < 220 for px, py in placed):
-        ty += 16 if down else -16
+    pts.append({"p": p, "sx": (ex - ox) * UNIT, "sy": (ey - oy) * UNIT, "ang": math.degrees(math.atan2(dy, dx)),
+                "km": math.hypot(x - bx, y - by), "side": kx <= ky, "right": dx > 0})
+groups = []
+for q in sorted(pts, key=lambda q: q["km"]):
+    g = next((g for g in groups if g[0]["side"] == q["side"] and math.hypot(g[0]["sx"] - q["sx"], g[0]["sy"] - q["sy"]) < 90), None)
+    (g.append(q) if g else groups.append([q]))
+placed = []
+for g in groups:
+    sx = sum(q["sx"] for q in g) / len(g)
+    sy = sum(q["sy"] for q in g) / len(g)
+    ang = math.degrees(math.atan2(sum(math.sin(math.radians(q["ang"])) for q in g), sum(math.cos(math.radians(q["ang"])) for q in g)))
+    parts = [f'<tspan id="{q["p"]["id"]}">{esc(q["p"]["name"])} {q["km"]:.0f} km</tspan>' for q in g]
+    label = " · ".join(parts) if len(g) > 1 else f'<tspan id="{g[0]["p"]["id"]}">{esc(g[0]["p"]["name"])}, {g[0]["km"]:.0f} km from the centre</tspan>'
+    size = 10 if len(g) > 1 else 12
+    arrow = f'<path d="M-10,-7 L10,0 L-10,7 Z" transform="translate({sx:.0f},{sy:.0f}) rotate({ang:.0f})" fill="{PAPER}"/>'
+    gid = "outlying-" + g[0]["p"]["id"]
+    if g[0]["side"]:  # left or right edge: the label runs up (right) or down (left) the edge, centred on the arrow
+        tx = W - 6 if g[0]["right"] else 6
+        rot = -90 if g[0]["right"] else 90
+        ty = min(max(sy, 80), H - 80)
+        svg.append(f'<g id="{gid}">{arrow}<text transform="translate({tx:.0f},{ty:.0f}) rotate({rot})" font-family="Inter, Arial, sans-serif" font-size="{size}" '
+                   f'text-anchor="middle" fill="{PAPER}">{label}</text></g>')
+        continue
+    down = sy < H / 2  # top edge: label below the arrow; bottom edge: above
+    ty = sy + 22 if down else sy - 14
+    while any(abs(ty - py) < 14 and abs(sx - px) < 220 for px, py in placed):
+        ty += 14 if down else -14
     placed.append((sx, ty))
     anchor = "end" if sx > W - 150 else "start" if sx < 150 else "middle"
-    svg.append(f'<g id="{p["id"]}" data-name="{esc(p["name"])}"><path d="M-10,-7 L10,0 L-10,7 Z" transform="translate({sx:.0f},{sy:.0f}) rotate({ang:.0f})" fill="{PAPER}"/>'
-               f'<text x="{sx:.0f}" y="{ty:.0f}" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="{anchor}" fill="{PAPER}">{esc(p["name"])}, {km:.0f} km from the centre</text></g>')
+    svg.append(f'<g id="{gid}">{arrow}<text x="{sx:.0f}" y="{ty:.0f}" font-family="Inter, Arial, sans-serif" font-size="{size}" text-anchor="{anchor}" fill="{PAPER}">{label}</text></g>')
 svg.append("</g>")
 svg.append(f'<g id="credit"><text x="{W - 12:.0f}" y="{H - 12:.0f}" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="end" fill="{PAPER}" fill-opacity="0.75">Base outlines © OpenStreetMap contributors</text></g>')
 svg.append("</svg>")

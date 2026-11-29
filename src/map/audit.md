@@ -314,5 +314,5 @@ From geo_source. Check any that look wrong.
 - 4th Avenue, Parkhurst: OpenStreetMap: 4th Avenue in Parkhurst
 - Joburg Theatre: OpenStreetMap: Johannesburg Theatre Complex
 - Market Theatre: OpenStreetMap: the Market Theatre car park, beside the theatre
-- Oriental Plaza: Owner: the corner of Main Reef Road and Bonanza Street, looked up in OpenStreetMap
+- Oriental Plaza: Wikipedia: Oriental Plaza (38 to 60 Lilian Ngoyi Street, between Lilian Ngoyi Street and Dolly Rathebe Road), the middle of that block in OpenStreetMap
 - Johannesburg Zoo: OpenStreetMap
