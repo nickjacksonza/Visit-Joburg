@@ -30,6 +30,7 @@ setScale();
 cancelAnimationFrame(anim);
 setView(goal?fit(goal,1):full);
 });
+manualZoom();
 svg.addEventListener('click',onTap);
 svg.addEventListener('pointermove',onHover);
 svg.addEventListener('pointerleave',function(){if(hover)hover.setAttribute('class','hover-label');hoverId=null;});
@@ -74,6 +75,95 @@ function frame(box){
 var w=Math.max(box.width*2.2,60),h=Math.max(box.height*2.2,60);
 goal={x:box.x+box.width/2-w/2,y:box.y+box.height/2-h*0.56,width:w,height:h};
 return fit(goal,1);
+}
+var ptrs={},drag=null,pinch=null,moved=false,hintTimer=0,hint=null;
+function toMap(cx,cy){
+var r=svg.getBoundingClientRect();
+return[view[0]+(cx-r.left)/r.width*view[2],view[1]+(cy-r.top)/r.height*view[3]];
+}
+function zoomTarget(f,sx,sy){
+var nw=Math.max(full[2]*0.09,Math.min(full[2],view[2]/f)),k=nw/view[2];
+if(nw>=full[2]*0.999)return full.slice();
+var nx=sx-(sx-view[0])*k,ny=sy-(sy-view[1])*k,nh=view[3]*k,m=full[2]*0.25;
+nx=Math.max(city.x-m-nw/2,Math.min(city.x+city.width+m-nw/2,nx));
+ny=Math.max(city.y-m-nh/2,Math.min(city.y+city.height+m-nh/2,ny));
+return[nx,ny,nw,nh];
+}
+function settle(){
+goal=null;
+out.hidden=false;
+if(view[2]<full[2]*0.4)showFine(view);
+else if(!svg.querySelector('.lift'))svg.classList.remove('fine');
+}
+function nudge(f,cx,cy,smooth){
+var p=cx==null?[view[0]+view[2]/2,view[1]+view[3]/2]:toMap(cx,cy),v=zoomTarget(f,p[0],p[1]);
+if(smooth)zoomTo(v,settle);else{cancelAnimationFrame(anim);setView(v);settle();}
+}
+function pan(dx,dy){
+var r=svg.getBoundingClientRect(),v=view.slice(),m=full[2]*0.25;
+v[0]=Math.max(city.x-m-v[2]/2,Math.min(city.x+city.width+m-v[2]/2,v[0]-dx/r.width*v[2]));
+v[1]=Math.max(city.y-m-v[3]/2,Math.min(city.y+city.height+m-v[3]/2,v[1]-dy/r.height*v[3]));
+cancelAnimationFrame(anim);
+setView(v);
+settle();
+}
+function tell(text){
+if(!hint){hint=document.createElement('div');hint.className='map-hint';hint.setAttribute('role','status');fig.appendChild(hint);}
+hint.textContent=text;hint.hidden=false;
+clearTimeout(hintTimer);
+hintTimer=setTimeout(function(){hint.hidden=true;},1800);
+}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+function manualZoom(){
+svg.setAttribute('tabindex','0');
+svg.addEventListener('wheel',function(e){
+if(!(e.ctrlKey||e.metaKey)){tell('Hold Ctrl (Cmd on a Mac) and scroll to zoom the map');return;}
+e.preventDefault();
+nudge(Math.exp(Math.max(-0.5,Math.min(0.5,-e.deltaY*(e.deltaMode===1?0.05:0.01)))),e.clientX,e.clientY,false);
+},{passive:false});
+svg.addEventListener('pointerdown',function(e){
+ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+var ids=Object.keys(ptrs);
+moved=false;
+if(ids.length===2){pinch={d:dist(ptrs[ids[0]],ptrs[ids[1]]),x:(ptrs[ids[0]].x+ptrs[ids[1]].x)/2,y:(ptrs[ids[0]].y+ptrs[ids[1]].y)/2};drag=null;}
+else if(e.pointerType==='mouse'&&e.button===0)drag={x:e.clientX,y:e.clientY};
+});
+window.addEventListener('pointermove',function(e){
+if(!ptrs[e.pointerId])return;
+ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+var ids=Object.keys(ptrs);
+if(pinch&&ids.length===2){
+var d=dist(ptrs[ids[0]],ptrs[ids[1]]),x=(ptrs[ids[0]].x+ptrs[ids[1]].x)/2,y=(ptrs[ids[0]].y+ptrs[ids[1]].y)/2;
+nudge(d/pinch.d,x,y,false);
+pan(x-pinch.x,y-pinch.y);
+pinch={d:d,x:x,y:y};
+moved=true;
+}else if(drag&&ids.length===1&&(moved||Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5)){
+moved=true;
+pan(e.clientX-drag.x,e.clientY-drag.y);
+drag={x:e.clientX,y:e.clientY};
+}
+});
+function lift_(e){delete ptrs[e.pointerId];if(Object.keys(ptrs).length<2)pinch=null;if(!Object.keys(ptrs).length)drag=null;}
+window.addEventListener('pointerup',lift_);
+window.addEventListener('pointercancel',lift_);
+svg.addEventListener('keydown',function(e){
+var k=e.key,step=0.15,r=svg.getBoundingClientRect();
+if(k==='+'||k==='=')nudge(1.6,null,null,true);
+else if(k==='-'||k==='_')nudge(1/1.6,null,null,true);
+else if(k==='ArrowLeft')pan(r.width*step,0);
+else if(k==='ArrowRight')pan(-r.width*step,0);
+else if(k==='ArrowUp')pan(0,r.height*step);
+else if(k==='ArrowDown')pan(0,-r.height*step);
+else return;
+e.preventDefault();
+});
+}
+var zoomBox=fig.querySelector('.map-zoom');
+if(zoomBox){
+zoomBox.hidden=false;
+document.getElementById('map-zoom-in').addEventListener('click',function(){load().then(function(){nudge(1.6,null,null,true);});});
+document.getElementById('map-zoom-out').addEventListener('click',function(){load().then(function(){nudge(1/1.6,null,null,true);});});
 }
 function hexD(x,y,r){
 var d='';
@@ -383,6 +473,7 @@ info.appendChild(q);
 }
 }
 function onTap(e){
+if(moved){moved=false;return;}
 var g=e.target.closest('[id^="hex-"], [id^="fine-"]');
 var id=g?g.id.replace(/^(hex|fine)-/,''):null;
 if(!id){

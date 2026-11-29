@@ -665,6 +665,7 @@ def map_html(root):
                         f'<div class="map-info" id="map-info" aria-live="polite"></div>',
         "map_figure": f'<figure class="map" id="map"><img src="{root}map/joburg.svg" width="{w}" height="{h}" loading="lazy" decoding="async" '
                       f'alt="Map of Johannesburg: the main suburbs shaded in hexagons, with the ring road of the N1, N3 and N12 around the city, the main roads and the Gautrain line.">'
+                      f'<div class="map-zoom" role="group" aria-label="Zoom the map" hidden><button type="button" id="map-zoom-in" aria-label="Zoom in">+</button><button type="button" id="map-zoom-out" aria-label="Zoom out">&minus;</button></div>'
                       f'<figcaption>Draft map: shapes are approximate. The orange line is the Gautrain. Icons in the hexagons mark attractions. {esc(MAP_CREDIT)}.</figcaption></figure>'
                       f'<script src="{root}js/map.js?v={VERSIONS["map_js"]}" defer></script>'}
 
