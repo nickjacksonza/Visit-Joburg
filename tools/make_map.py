@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Draw the first draft of the base map, src/map/joburg-draft.svg, from open data.
+"""Draw the base map, src/map/joburg.svg, from open data and the positions in the data files.
 
     pip install shapely          # once; only this tool needs it, the site build does not
     python3 tools/fetch_map_sources.py
     python3 tools/make_map.py            # every area and attraction with a position
 
 Reads the positions (geo) in src/data/neighbourhoods.json and src/data/attractions.json, and area outlines from
-src/map/source/nominatim.json. Writes the draft SVG and src/map/audit.md.
-The draft is a starting point to refine in Figma, true to geography (1 km = 10 SVG units):
+src/map/source/nominatim.json. Writes the map SVG and src/map/audit.md.
+The map is true to geography (1 km = 10 SVG units). The site build reads it; edit this tool or the data, never the SVG:
 
 - An area mapped as an outline in OpenStreetMap keeps that outline (data-shape="outline").
 - An area mapped only as a point gets a rough cell: the ground nearer to it than to any other area's point,
@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "src" / "data" / "neighbourhoods.json").read_text(encoding="utf-8"))
 SITE = json.loads((ROOT / "src" / "data" / "site.json").read_text(encoding="utf-8"))
 SRC = json.loads((ROOT / "src" / "map" / "source" / "nominatim.json").read_text(encoding="utf-8"))
-OUT, AUDIT = ROOT / "src" / "map" / "joburg-draft.svg", ROOT / "src" / "map" / "audit.md"
+OUT, AUDIT = ROOT / "src" / "map" / "joburg.svg", ROOT / "src" / "map" / "audit.md"
 UNIT = 10          # SVG units per km
 CELL_KM = 2.5      # a rough cell reaches at most this far from its point
 MAPCFG = json.loads((ROOT / "src" / "data" / "map.json").read_text(encoding="utf-8"))
@@ -216,7 +216,7 @@ def xy(x, y):
 
 
 def path_d(g):
-    g = g.simplify(0.05, preserve_topology=True)  # 50 m: plenty for a draft, and keeps the file small
+    g = g.simplify(0.05, preserve_topology=True)  # 50 m: plenty for the map, and keeps the file small
     polys = [g] if g.geom_type == "Polygon" else list(getattr(g, "geoms", []))
     out = []
     for poly in polys:
@@ -723,7 +723,7 @@ if hex_region:  # the region level as its own file, so the map page can load it 
 
 # ---------------------------------------------------------------- audit
 missing = [p for p in places if p["id"] not in hits]
-lines = ["# Map draft audit", "", "Every area and attraction with a position (geo) is drawn.", "", f"Drawn by tools/make_map.py from the positions in neighbourhoods.json and attractions.json, with outlines from src/map/source/nominatim.json. 1 km = {UNIT} SVG units. The draft is {W / UNIT:.0f} by {H / UNIT:.0f} km.", "",
+lines = ["# Map audit", "", "Every area and attraction with a position (geo) is drawn.", "", f"Drawn by tools/make_map.py from the positions in neighbourhoods.json and attractions.json, with outlines from src/map/source/nominatim.json. 1 km = {UNIT} SVG units. The draft is {W / UNIT:.0f} by {H / UNIT:.0f} km.", "",
          f"- Areas with an OpenStreetMap outline: {sum(v == 'outline' for v in kinds.values())}",
          f"- Areas drawn as rough cells from a point: {sum(v == 'rough' for v in kinds.values())}",
          f"- Places not found: {len(missing)}",

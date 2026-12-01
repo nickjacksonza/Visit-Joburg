@@ -22,7 +22,7 @@ Run the build and the checks before every commit, and commit `docs/` with your c
 | `src/partials/` | The head, header and footer shared by every page. |
 | `src/data/` | Data the developer edits (see below). |
 | `content/` | Data the owner edits in the browser, through the editors at `/editor/`. |
-| `src/map/` | The base map: the draft SVG, its sources and the hexagon data. See [`src/map/README.md`](src/map/README.md). |
+| `src/map/` | The base map: the SVG, its sources and the hexagon data. See [`src/map/README.md`](src/map/README.md). |
 | `css/`, `js/` | Readable sources. The build minifies them and adds a content hash to each URL. |
 | `editor/` | The owner's editors: events and area lists. |
 | `tools/` | Checks, tests, image placeholders and the one-off map tools. |
@@ -37,7 +37,7 @@ Run the build and the checks before every commit, and commit `docs/` with your c
 | `src/data/site.json` | Site settings: name, contact details, nav, city, FAQs, blog posts, analytics ids | Developer |
 | `src/data/neighbourhoods.json` | The tag list, the 9 parts of the city and every area (196): position, summary, tags | Developer |
 | `src/data/attractions.json` | Every attraction once (28). Featured ones get a card and schema on the things-to-do page | Developer |
-| `src/data/map.json` | Map settings: hexagon sizes, the Figma view frames, the landmark and the credit | Developer |
+| `src/data/map.json` | Map settings: hexagon sizes, the view frames, the landmark and the credit | Developer |
 | `src/data/images.json` | Each image, its sizes and alt text | Developer |
 | `content/events.json` | Events | Owner, at `/editor/` |
 | `content/area-lists.json` | Area lists: popular names for groups of suburbs (The Parks, Town) and themes (Nightlife), each with a colour | Owner, at `/editor/area-lists.html` |
@@ -63,11 +63,11 @@ The home page shows the map in a full-width green band.
 - **Zooming in:** the map swaps its 1 km hexagons for 420 m ones.
 - **Loading:** the map and its data load only when someone first uses the map.
 
-The map file is our own SVG, true to geography (1 km = 10 units). `tools/make_map.py` draws the draft from OpenStreetMap data and the positions in the data files. The draft is refined in the Figma file "Visit Joburg Map" and will come back as `src/map/joburg.svg`. Every shape's id is its place id. The map tools need the network and `pip install shapely`; the site build never runs them.
+The map file is our own SVG, true to geography (1 km = 10 units). `tools/make_map.py` draws it from OpenStreetMap data and the positions in the data files; nobody edits the SVG by hand. Every shape's id is its place id. The map tools need the network and `pip install shapely`; the site build never runs them.
 
     python3 tools/fetch_map_sources.py      # look up places without a position, and fill in geo
     python3 tools/fetch_map_sources.py --corner "Waterfall Avenue" "Athole Avenue"   # where two streets meet
-    python3 tools/make_map.py               # redraw the draft map, hexagons and audit (src/map/audit.md)
+    python3 tools/make_map.py               # redraw the map, hexagons and audit (src/map/audit.md)
 
 `src/map/audit.md` lists the places still without a position and the source of every position.
 
@@ -104,7 +104,6 @@ Every page has breadcrumbs, a `.md` twin, and an entry in `sitemap.xml`, `llms.t
 - Set `domain` (and `cname` if needed) in `site.json`, plus the real email, phone, social links and Formspree ID.
 - Set up the editors, replace the sample events and remove `robots: noindex, follow` from `src/pages/events.html`.
 - Replace the placeholder images and `images/og-default.png`.
-- Replace the draft map with the Figma export (`src/map/joburg.svg`).
 - Confirm the About page's statements on who writes the guide and how listings are chosen.
 - Follow the launch checklist in the template's `speed-seo.html`.
 

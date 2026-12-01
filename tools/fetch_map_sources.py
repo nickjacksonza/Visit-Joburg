@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch the open data the draft map is drawn from, once, and keep it in the repo.
+"""Fetch the open data the map is drawn from, once, and keep it in the repo.
 
     python3 tools/fetch_map_sources.py            # only places not yet in the cache
     python3 tools/fetch_map_sources.py --refresh  # fetch every place again
@@ -13,7 +13,7 @@ Looks up every area and attraction without a position (geo) in src/data/neighbou
 OpenStreetMap's Nominatim search, plus the City of Johannesburg boundary, and saves the answers to
 src/map/source/nominatim.json. It then fills in geo for the places it found, with geo_source "OpenStreetMap", skipping
 matches that are too far away or that land on another place's point. Nominatim allows at most one request a
-second, so a full run takes about four minutes. tools/make_map.py then builds the draft SVG from this file
+second, so a full run takes about four minutes. tools/make_map.py then builds the map SVG from this file
 without the network.
 
 The data is © OpenStreetMap contributors, under the Open Database License (ODbL). Keep the credit line on the map,
