@@ -21,7 +21,7 @@ Pick an areaChoose an areaThe ParksSandtonTownGautrain stationsAll of Far North 
 
 ### Area Lists
 
-Draft map: shapes are approximate. The orange line is the Gautrain. Icons in the hexagons mark attractions. Base outlines © OpenStreetMap contributors.
+Shapes are approximate. The orange line is the Gautrain. Icons in the hexagons mark attractions. Base outlines © OpenStreetMap contributors.
 
 ## What to See When You Visit Johannesburg
 

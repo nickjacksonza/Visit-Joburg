@@ -7,7 +7,7 @@
 Boxes are listed in DETAILS below (west, south, east, north). --fetch keeps only the streets (type, name, points) in
 src/map/source/detail-<id>.json. The drawing is the black-and-white poster style turned negative on the forest: every street
 in white, wider for bigger roads, over the base map's colour-wheel hexagons. On top: the hexagon outlines of the areas in the box, the freeways, the attractions and area names.
-1 km = 10 units, the same as joburg-draft.svg, so a detail view lines up with the base map.
+1 km = 10 units, the same as joburg.svg, so a detail view lines up with the base map.
 Street data © OpenStreetMap contributors (ODbL).
 """
 import colorsys, json, math, re, sys, urllib.request
@@ -39,7 +39,7 @@ P = HEX["projection"]
 U = HEX["unit_per_km"]
 DATA = json.loads((ROOT / "src" / "data" / "neighbourhoods.json").read_text())
 places = {p["id"]: p for p in DATA["places"]}
-DRAFT = (ROOT / "src" / "map" / "joburg-draft.svg").read_text()
+DRAFT = (ROOT / "src" / "map" / "joburg.svg").read_text()
 det = json.loads(src.read_text())
 
 

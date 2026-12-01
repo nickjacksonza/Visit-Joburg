@@ -3,7 +3,7 @@
 
     python3 tools/make_hex_view.py [view id] [tag]      # e.g. sandton-rosebank shopping
 
-Reads src/map/hexes.json and src/map/joburg-draft.svg (both from tools/make_map.py), src/data/map.json and
+Reads src/map/hexes.json and src/map/joburg.svg (both from tools/make_map.py), src/data/map.json and
 src/data/neighbourhoods.json. Writes src/map/exploded-<view>.svg.
 
 The city lies flat and faded, seen from the south at a tilt, with the ring road on it. The view's areas are lifted out
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HEX = json.loads((ROOT / "src" / "map" / "hexes.json").read_text())
 MAP = json.loads((ROOT / "src" / "data" / "map.json").read_text())
 DATA = json.loads((ROOT / "src" / "data" / "neighbourhoods.json").read_text())
-DRAFT = (ROOT / "src" / "map" / "joburg-draft.svg").read_text()
+DRAFT = (ROOT / "src" / "map" / "joburg.svg").read_text()
 view_id = sys.argv[1] if len(sys.argv) > 1 else "sandton-rosebank"
 tag = sys.argv[2] if len(sys.argv) > 2 else None
 view = next(v for v in MAP["views"] if v["id"] == view_id)

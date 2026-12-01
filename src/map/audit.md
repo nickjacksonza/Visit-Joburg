@@ -1,4 +1,4 @@
-# Map draft audit
+# Map audit
 
 Every area and attraction with a position (geo) is drawn.
 

@@ -594,9 +594,8 @@ def url_for(rel):
 
 
 # ---------------------------------------------------------------- the map
-# The site uses the Figma export (src/map/joburg.svg) once it exists, and the open-data draft until then. Shape ids are
-# place ids in both, so nothing else changes when the export arrives.
-MAP_SRC = SRC / "map" / ("joburg.svg" if (SRC / "map" / "joburg.svg").exists() else "joburg-draft.svg")
+# The base map, src/map/joburg.svg, is drawn by tools/make_map.py. Shape ids are place ids.
+MAP_SRC = SRC / "map" / "joburg.svg"
 SVG_NS = "http://www.w3.org/2000/svg"
 MAP_CREDIT = json.loads((SRC / "data" / "map.json").read_text(encoding="utf-8"))["credit"]
 MAP = (0, 0, [])
@@ -666,7 +665,7 @@ def map_html(root):
         "map_figure": f'<figure class="map" id="map"><img src="{root}map/joburg.svg" width="{w}" height="{h}" loading="lazy" decoding="async" '
                       f'alt="Map of Johannesburg: the main suburbs shaded in hexagons, with the ring road of the N1, N3 and N12 around the city, the main roads and the Gautrain line.">'
                       f'<div class="map-zoom" role="group" aria-label="Zoom the map" hidden><button type="button" id="map-zoom-in" aria-label="Zoom in">+</button><button type="button" id="map-zoom-out" aria-label="Zoom out">&minus;</button></div>'
-                      f'<figcaption>Draft map: shapes are approximate. The orange line is the Gautrain. Icons in the hexagons mark attractions. {esc(MAP_CREDIT)}.</figcaption></figure>'
+                      f'<figcaption>Shapes are approximate. The orange line is the Gautrain. Icons in the hexagons mark attractions. {esc(MAP_CREDIT)}.</figcaption></figure>'
                       f'<script src="{root}js/map.js?v={VERSIONS["map_js"]}" defer></script>'}
 
 
