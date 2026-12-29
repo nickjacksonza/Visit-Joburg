@@ -240,7 +240,9 @@ def wheel(x, y):
     dx, dy = x - _cbx, y - _cby
     bearing = (math.degrees(math.atan2(dx, -dy)) + 360) % 360
     k = min(1.0, math.hypot(dx, dy) / 14)
-    r, g, b = colorsys.hls_to_rgb(bearing / 360, 0.80 - 0.22 * k, 0.08 + 0.72 * k)
+    # Yellow, green and turquoise look far brighter than red or violet at the same strength, so they are toned down.
+    t = max(0.0, min(1.0, (bearing - 30) / 30, (215 - bearing) / 35)) * k
+    r, g, b = colorsys.hls_to_rgb(bearing / 360, 0.80 - 0.22 * k - 0.07 * t, 0.08 + 0.72 * k - 0.27 * t)
     return "#" + "".join(f"{round(v * 255):02x}" for v in (r, g, b))
 
 
@@ -617,7 +619,7 @@ if _ring.exists():
         lx, ly = x + ux / n * 1.1, y + uy / n * 1.1  # the exit number sits just outside the ring
         sx, sy = (x - ox) * UNIT, (y - oy) * UNIT
         svg.append(f'<g id="{tid}" data-name="{esc(full)}" transform="translate({sx:.1f} {sy:.1f})"><g><circle r="4" fill="#faf8f4" stroke="#1a1c20" stroke-width="2"/>'
-                   + (f'<text x="{(lx - x) * UNIT:.1f}" y="{(ly - y) * UNIT + 3:.1f}" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="{PAPER}" stroke="{FOREST_DARK}" stroke-width="2.5" paint-order="stroke">{esc(refs[0])}</text>' if refs else "")
+                   + (f'<text x="{(lx - x) * UNIT:.1f}" y="{(ly - y) * UNIT + 3:.1f}" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="{PAPER}" stroke="{FOREST_DARK}" stroke-width="2.5" paint-order="stroke" display="none">{esc(refs[0])}</text>' if refs else "")
                    + "</g></g>")
     svg.append("</g>")
     svg.append('<g id="ring-bridges">')

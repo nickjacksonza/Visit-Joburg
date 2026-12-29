@@ -185,6 +185,18 @@ Object.keys(attrs).forEach(function(k){n.setAttribute(k,attrs[k]);});
 if(parent)parent.appendChild(n);
 return n;
 }
+var FADE=3;
+function fadeEdges(b,parent,kind){
+[['l',0,0,1,0],['r',1,0,0,0],['t',0,0,0,1],['b',0,1,0,0]].forEach(function(s){
+var id='fade-'+kind+'-'+s[0],side=s[0]==='l'||s[0]==='r';
+if(!svg.getElementById(id)){
+var g=put('linearGradient',{id:id,'class':'fade-'+kind,x1:s[1],y1:s[2],x2:s[3],y2:s[4]},svg);
+put('stop',{offset:0},g);
+put('stop',{offset:1,'stop-opacity':0},g);
+}
+put('rect',{x:s[0]==='r'?b[0]+b[2]-FADE:b[0],y:s[0]==='b'?b[1]+b[3]-FADE:b[1],width:side?FADE:b[2],height:side?b[3]:FADE,fill:'url(#'+id+')'},parent);
+});
+}
 function fetchStreets(c){
 return c.wait||(c.wait=fetch(base+'streets-'+c.id+'.json').then(function(r){if(!r.ok)throw r;return r.json();}).then(function(d){
 var b=c.box,rect={x:b[0],y:b[1],width:b[2],height:b[3]},clip='clip-'+c.id;
@@ -207,6 +219,10 @@ mask=put('mask',{id:'off-streets',maskUnits:'userSpaceOnUse',x:-1000,y:-1000,wid
 put('rect',{'class':'mask-on',x:-1000,y:-1000,width:3000,height:3000},mask);
 }
 put('rect',rect,mask).setAttribute('class','mask-off');
+fadeEdges(b,mask,'on');
+var fade=put('mask',{id:'edge-'+c.id,maskUnits:'userSpaceOnUse',x:b[0],y:b[1],width:b[2],height:b[3]},svg);
+put('rect',rect,fade).setAttribute('class','mask-on');
+fadeEdges(b,fade,'off');
 svg.getElementById('areas').parentNode.insertBefore(g,svg.getElementById('areas'));
 c.g=g;
 }).catch(function(e){c.wait=null;throw e;}));
@@ -214,6 +230,10 @@ c.g=g;
 function streetCheck(){
 var here=view[2]*NEAR<px0?closeups.filter(function(c){return overlaps(c,view);}):[];
 var ready=here.filter(function(c){return c.g;});
+ready.forEach(function(c){
+var b=c.box,v=view,inside=v[0]>b[0]+FADE&&v[1]>b[1]+FADE&&v[0]+v[2]<b[0]+b[2]-FADE&&v[1]+v[3]<b[1]+b[3]-FADE;
+if(inside)c.g.removeAttribute('mask');else c.g.setAttribute('mask','url(#edge-'+c.id+')');
+});
 here.forEach(function(c){
 if(!c.g&&!c.wait)fetchStreets(c).then(streetCheck,function(){tell('The streets did not load. Check your connection and zoom again.');});
 });

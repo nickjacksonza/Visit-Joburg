@@ -68,7 +68,8 @@ def wheel(x, y):  # the same colour wheel as tools/make_map.py, in SVG units (10
     dx, dy = x - cbx, y - cby
     bearing = (math.degrees(math.atan2(dx, -dy)) + 360) % 360
     k = min(1.0, math.hypot(dx, dy) / 140)
-    rr, gg, bb = colorsys.hls_to_rgb(bearing / 360, 0.80 - 0.22 * k, 0.08 + 0.72 * k)
+    t = max(0.0, min(1.0, (bearing - 30) / 30, (215 - bearing) / 35)) * k
+    rr, gg, bb = colorsys.hls_to_rgb(bearing / 360, 0.80 - 0.22 * k - 0.07 * t, 0.08 + 0.72 * k - 0.27 * t)
     return "#" + "".join(f"{round(v * 255):02x}" for v in (rr, gg, bb))
 
 

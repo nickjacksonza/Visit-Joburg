@@ -221,7 +221,9 @@ display:inline-flex;align-items:center;gap:.45rem;background:var(--map-paper);co
 .map-svg #fine-icons .hex-icon{transform-box:fill-box;transform-origin:center;transform:scale(min(1,calc(var(--u,1) * 8.9)))}
 .map-svg.near #areas,.map-svg.near #regions,.map-svg.near #fine-icons,.map-svg.near .rl,.map-svg.near #gautrain>path{display:none}
 .map-svg.near #main-roads,.map-svg.near #freeways,.map-svg.near #ring-road>path{mask:url(#off-streets)}
-.mask-on{fill:#fff}.mask-off{fill:#000}
+.mask-on{fill:#fff}.mask-off{fill:#000}.fade-on stop{stop-color:#fff}.fade-off stop{stop-color:#000}
+/* The ring road's exit numbers wait for the first zoom step. */
+.map-svg.z1 #ring-turnoffs text{display:inline}
 .sn{font:400 11px var(--display);letter-spacing:.02em;text-anchor:middle;dominant-baseline:central;fill:var(--map-ink);stroke:var(--map-paper);stroke-width:3px;stroke-linejoin:round;paint-order:stroke;transform:scale(var(--u,1))}
 .sn.n2,.sn.n3{display:none}.map-svg.s2 .sn.n2,.map-svg.s3 .sn.n3{display:inline}
 .streets .hex-icon{transform:scale(var(--u,1))}.streets .hex-icon circle{fill:var(--map-paper)}.streets .hex-icon use{stroke:var(--map-ink)}
