@@ -441,22 +441,22 @@
 <path id="line-ns" data-name="Gautrain North-South Line (Hatfield to Park Station)" d="M461,0 L408,153 L393,205 L384,251 L330,278 L318,320 L315,374" fill="none" stroke="#f08c1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <path id="line-ew" data-name="Gautrain East-West / Airport Line (Sandton to O.R. Tambo)" d="M330,278 L384,251 L498,300 L504,305" fill="none" stroke="#f08c1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <g id="gautrain-stations">
-<g id="station-mid" data-name="Midrand Station"><circle cx="408" cy="153" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
-<g id="station-mar" data-name="Marlboro Station"><circle cx="384" cy="251" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
-<g id="station-san" data-name="Sandton Station"><circle cx="330" cy="278" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
-<g id="station-ros" data-name="Rosebank Station"><circle cx="318" cy="320" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
-<g id="station-prk" data-name="Park Station"><circle cx="315" cy="374" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
-<g id="station-rho" data-name="Rhodesfield Station"><circle cx="498" cy="300" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
-<g id="station-ort" data-name="O.R. Tambo International Airport Station"><circle cx="504" cy="305" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
+<g id="station-mid" data-name="Midrand Station"><circle cx="407.6" cy="153.2" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
+<g id="station-mar" data-name="Marlboro Station"><circle cx="384.5" cy="251.1" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
+<g id="station-san" data-name="Sandton Station"><circle cx="330.1" cy="277.5" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
+<g id="station-ros" data-name="Rosebank Station"><circle cx="317.6" cy="320.5" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
+<g id="station-prk" data-name="Park Station"><circle cx="315.0" cy="373.7" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
+<g id="station-rho" data-name="Rhodesfield Station"><circle cx="497.8" cy="300.0" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
+<g id="station-ort" data-name="O.R. Tambo International Airport Station"><circle cx="504.3" cy="305.3" r="5" fill="#faf8f4" stroke="#f08c1a" stroke-width="3"/></g>
 </g>
 <g id="gautrain-labels">
-<text id="station-label-mid" x="416" y="156" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">Midrand</text>
-<text id="station-label-mar" x="392" y="254" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">Marlboro</text>
-<text id="station-label-san" x="338" y="281" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">Sandton</text>
-<text id="station-label-ros" x="326" y="323" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">Rosebank</text>
-<text id="station-label-prk" x="323" y="377" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">Park</text>
-<text id="station-label-rho" x="506" y="303" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">Rhodesfield</text>
-<text id="station-label-ort" x="512" y="308" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">O.R. Tambo Airport</text>
+<g transform="translate(407.6 153.2)"><text id="station-label-mid" x="9" y="3" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">Midrand Station</text></g>
+<g transform="translate(384.5 251.1)"><text id="station-label-mar" x="9" y="3" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">Marlboro Station</text></g>
+<g transform="translate(330.1 277.5)"><text id="station-label-san" x="9" y="3" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">Sandton Station</text></g>
+<g transform="translate(317.6 320.5)"><text id="station-label-ros" x="9" y="3" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">Rosebank Station</text></g>
+<g transform="translate(315.0 373.7)"><text id="station-label-prk" x="9" y="3" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">Park Station</text></g>
+<g transform="translate(497.8 300.0)"><text id="station-label-rho" x="9" y="3" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">Rhodesfield Station</text></g>
+<g transform="translate(504.3 305.3)"><text id="station-label-ort" x="9" y="3" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="#1a1c20" stroke="#faf8f4" stroke-width="2.5" paint-order="stroke">O.R. Tambo Airport</text></g>
 </g>
 </g>
 <g id="ring-road">

@@ -57,6 +57,7 @@ var close=px0/v[2];
 svg.style.setProperty('--deep',Math.max(0,Math.min(1,Math.log(close/4)/Math.log(NEAR/4))).toFixed(3));
 svg.classList.toggle('zoomed',v[2]<full[2]*0.95);
 [0.55,0.28,0.14].forEach(function(t,i){svg.classList.toggle('z'+(i+1),v[2]<full[2]*t*Math.min(1,0.7/kk));});
+placeHills();
 }
 function zoomTo(v,done){
 cancelAnimationFrame(anim);
@@ -186,11 +187,11 @@ if(parent)parent.appendChild(n);
 return n;
 }
 var FADE=3;
-function fadeEdges(b,parent,kind){
+function fadeEdges(b,parent){
 [['l',0,0,1,0],['r',1,0,0,0],['t',0,0,0,1],['b',0,1,0,0]].forEach(function(s){
-var id='fade-'+kind+'-'+s[0],side=s[0]==='l'||s[0]==='r';
+var id='fade-'+s[0],side=s[0]==='l'||s[0]==='r';
 if(!svg.getElementById(id)){
-var g=put('linearGradient',{id:id,'class':'fade-'+kind,x1:s[1],y1:s[2],x2:s[3],y2:s[4]},svg);
+var g=put('linearGradient',{id:id,'class':'fade',x1:s[1],y1:s[2],x2:s[3],y2:s[4]},svg);
 put('stop',{offset:0},g);
 put('stop',{offset:1,'stop-opacity':0},g);
 }
@@ -218,17 +219,18 @@ if(!mask){
 mask=put('mask',{id:'off-streets',maskUnits:'userSpaceOnUse',x:-1000,y:-1000,width:3000,height:3000},svg);
 put('rect',{'class':'mask-on',x:-1000,y:-1000,width:3000,height:3000},mask);
 }
-put('rect',rect,mask).setAttribute('class','mask-off');
-fadeEdges(b,mask,'on');
 var fade=put('mask',{id:'edge-'+c.id,maskUnits:'userSpaceOnUse',x:b[0],y:b[1],width:b[2],height:b[3]},svg);
 put('rect',rect,fade).setAttribute('class','mask-on');
-fadeEdges(b,fade,'off');
+fadeEdges(b,fade);
+var hole=put('rect',rect,mask);
+hole.setAttribute('class','mask-off');
+hole.setAttribute('mask','url(#edge-'+c.id+')');
 svg.getElementById('areas').parentNode.insertBefore(g,svg.getElementById('areas'));
 c.g=g;
 }).catch(function(e){c.wait=null;throw e;}));
 }
 function streetCheck(){
-var here=view[2]*NEAR<px0?closeups.filter(function(c){return overlaps(c,view);}):[];
+var here=view[2]*NEAR<px0&&!svg.classList.contains('heights')?closeups.filter(function(c){return overlaps(c,view);}):[];
 var ready=here.filter(function(c){return c.g;});
 ready.forEach(function(c){
 var b=c.box,v=view,inside=v[0]>b[0]+FADE&&v[1]>b[1]+FADE&&v[0]+v[2]<b[0]+b[2]-FADE&&v[1]+v[3]<b[1]+b[3]-FADE;
@@ -255,7 +257,8 @@ info.appendChild(h);
 info.appendChild(p);
 if(at)most*=2;
 var w=Math.min(b[2],(a.w-a.left)/most),hh=Math.min(b[3],a.h/most);
-var x=at?at[0]:b[0]+b[2]/2,y=at?at[1]:b[1]+b[3]/2;
+at=at||c.opt.getAttribute('data-centre').split(' ').map(Number);
+var x=at[0],y=at[1];
 goal={x:x-w/2,y:y-hh/2,width:w,height:hh};
 var target=fit(goal,1),got=fetchStreets(c);
 zoomTo(target,function(){showFine(target);got.then(streetCheck,function(){tell('The streets did not load. Check your connection and try again.');});});
@@ -355,6 +358,7 @@ return null;
 }
 function clear(){
 streetsOff();
+svg.classList.remove('heights');
 var old=svg.querySelector('.lift');
 if(old)old.parentNode.removeChild(old);
 [].forEach.call(svg.querySelectorAll('.picked'),function(n){n.classList.remove('picked');});
@@ -479,7 +483,7 @@ if(dist<best&&dist<=q.width*0.75){best=dist;near=paths[i];}
 }
 hit=hit||near;
 if(!hit)return;
-var key=hit.getAttribute('d'),nm=t?t.textContent:n.id;
+var key=hit.getAttribute('d'),nm=t?t.textContent.replace(/ Station$/,''):n.id;
 if(seen[key])seen[key].names.push(nm);
 else{seen[key]={path:hit,names:[nm]};found.push(seen[key]);}
 });
@@ -511,6 +515,102 @@ info.appendChild(q);
 goal=null;
 zoomTo(full.slice(),function(){lift(hexes.map(function(x){return x.path;}),'Gautrain stations',0.07,null,true);});
 }
+var HIGH=42,STEPS=10,land=null,hills=[];
+function metres(m){return String(m).replace(/(\d)(\d{3})$/,'$1,$2')+' m';}
+function drawHeights(d){
+var cells=[],rows={},lo=Infinity,hi=-Infinity,r=region.r/0.95,w=r*Math.sqrt(3)/2;
+Object.keys(region.areas).forEach(function(id){
+region.areas[id].forEach(function(c,i){
+var m=d.areas[id][i];
+cells.push([c[0],c[1],m]);
+lo=Math.min(lo,m);hi=Math.max(hi,m);
+});
+});
+var up=function(m){return(m-lo)/(hi-lo)*HIGH;},f=function(n){return n.toFixed(1);};
+cells.forEach(function(c){
+var k=Math.round(c[1]/(r*1.5)),s=Math.min(STEPS-1,Math.floor((c[2]-lo)/(hi-lo)*STEPS)),x=c[0],y=c[1],t=y-up(c[2]);
+var row=rows[k]||(rows[k]={}),p=row[s]||(row[s]=['','']);
+p[0]+='M'+f(x-w)+' '+f(t+r/2)+'L'+f(x)+' '+f(t+r)+'L'+f(x+w)+' '+f(t+r/2)+'V'+f(y+r/2)+'L'+f(x)+' '+f(y+r)+'L'+f(x-w)+' '+f(y+r/2)+'Z';
+p[1]+='M'+f(x)+' '+f(t-r)+'L'+f(x+w)+' '+f(t-r/2)+'V'+f(t+r/2)+'L'+f(x)+' '+f(t+r)+'L'+f(x-w)+' '+f(t+r/2)+'V'+f(t-r/2)+'Z';
+});
+var g=put('g',{id:'heights'});
+Object.keys(rows).map(Number).sort(function(a,b){return a-b;}).forEach(function(k){
+[0,1].forEach(function(part){
+Object.keys(rows[k]).forEach(function(s){put('path',{'class':(part?'ht':'hs')+' h'+s,d:rows[k][s][part]},g);});
+});
+});
+function lifted(x,y){
+var best=Infinity,m=lo;
+cells.forEach(function(c){var e=(c[0]-x)*(c[0]-x)+(c[1]-y)*(c[1]-y);if(e<best){best=e;m=c[2];}});
+return y-up(m);
+}
+['n1','n3','n12'].forEach(function(n){
+var road=svg.getElementById('ring-'+n),dd='';
+if(!road)return;
+for(var i=0,len=road.getTotalLength(),q;i<=Math.ceil(len/3);i++){
+q=road.getPointAtLength(Math.min(len,i*3));
+dd+=(i?'L':'M')+f(q.x)+' '+f(lifted(q.x,q.y));
+}
+put('path',{'class':'hroad edge',d:dd},g);
+put('path',{'class':'hroad',d:dd},g);
+});
+d.hills.forEach(function(h){
+var o=put('g',{transform:'translate('+h[0]+' '+f(lifted(h[0],h[1]))+')'},g),n=put('g',{'class':'hill'},o);
+var stalk=put('path',{},n),name=put('text',{},n),high=put('text',{'class':'metres'},n);
+name.textContent=h[2];
+high.textContent='about '+metres(h[3]);
+hills.push({x:h[0],y:lifted(h[0],h[1]),g:o,stalk:stalk,name:name,high:high,w:0});
+});
+svg.appendChild(g);
+return{lo:lo,hi:hi};
+}
+function placeHills(){
+if(!hills.length||!svg.classList.contains('heights'))return;
+var s=view[2]/full[2]*kk/0.7,used=[];
+hills.forEach(function(h){
+h.w=h.w||Math.max(h.name.getComputedTextLength(),h.high.getComputedTextLength())/2+4;
+var x=h.x/s,y=h.y/s,up=[16,44,72].filter(function(t){
+var mine=[[x-h.w,y-t-26,x+h.w,y-t+1],[x-2,y-t,x+2,y]];
+return!used.some(function(u){return mine.some(function(m){return m[0]<u[2]&&m[2]>u[0]&&m[1]<u[3]&&m[3]>u[1];});});
+})[0];
+h.g.setAttribute('visibility',up?'visible':'hidden');
+if(!up)return;
+used.push([x-h.w,y-up-26,x+h.w,y-up+1],[x-2,y-up,x+2,y]);
+h.stalk.setAttribute('d','M0 0V'+-up);
+h.name.setAttribute('y',-up-12);
+h.high.setAttribute('y',-up-1);
+});
+}
+function pickHeights(){
+clear();
+pressed('heights');
+if(!region){tell('The heights did not load. Check your connection and try again.');return;}
+out.hidden=false;
+info.textContent='';
+var h=document.createElement('h3'),p=document.createElement('p');
+h.textContent='Hills and ridges';
+info.appendChild(h);
+info.appendChild(p);
+goal=null;
+zoomTo(full.slice());
+land=land||fetch(base+'heights.json').then(function(r){if(!r.ok)throw r;return r.json();}).then(drawHeights);
+land.then(function(l){
+if(!p.isConnected)return;
+var tall=Math.round(HIGH/((l.hi-l.lo)/100)),near10=function(m){return metres(Math.round(m/10)*10);};
+p.textContent='Each hexagon stands at its real height above sea level, drawn about '+tall+' times taller than life so you can see it. '+
+'The gold-coloured high ground across the middle is the Witwatersrand, where gold was found in 1886. The white line is the ring road.';
+var key=document.createElement('div'),note=document.createElement('p');
+key.className='height-key';
+[near10(l.lo),near10(l.hi)].forEach(function(t){var s=document.createElement('span');s.textContent=t;key.appendChild(s);});
+note.className='height-note';
+note.textContent='Heights include trees and buildings. Source: Copernicus DEM GLO-30 © DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA.';
+info.appendChild(key);
+info.appendChild(note);
+svg.classList.add('heights');
+placeHills();
+reveal();
+},function(){land=null;tell('The heights did not load. Check your connection and try again.');});
+}
 function union(groups){
 var x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
 groups.forEach(function(g){
@@ -537,6 +637,7 @@ svg.appendChild(hover);
 function pick(id){
 if(id&&id.indexOf('streets:')===0)return pickStreets(closeups.filter(function(c){return'streets:'+c.id===id;})[0]);
 if(id==='gautrain')return pickGautrain();
+if(id==='heights')return pickHeights();
 if(id&&id.indexOf('all:')===0)return pickRegion(id.slice(4));
 if(id&&id.indexOf('group:')===0)return pickGroup(sel.options[sel.selectedIndex]);
 pressed(null);
@@ -605,7 +706,7 @@ lists.forEach(function(b){
 b.addEventListener('click',function(){
 var o=sel.querySelector('option[value="'+b.getAttribute('data-list')+'"]');
 sel.value=o?o.value:'';
-load().then(function(){if(b.getAttribute('data-list')==='gautrain')pickGautrain();else pickGroup(b);reveal();});
+load().then(function(){var k=b.getAttribute('data-list');if(k==='gautrain')pickGautrain();else if(k==='heights')pickHeights();else pickGroup(b);reveal();});
 });
 });
 pressed(null);

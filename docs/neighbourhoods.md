@@ -531,6 +531,14 @@ Also called the CBD, the inner city.
 - Maboneng
 - Yeoville
 
+### Randburg (5 areas)
+
+- Ferndale
+- Bordeaux
+- Fontainebleau
+- Robindale
+- Blairgowrie
+
 ### Tourist Areas (13 areas)
 
 - [Braamfontein](https://example.com/neighbourhoods/braamfontein.html)
