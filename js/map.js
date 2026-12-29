@@ -1,17 +1,19 @@
 // Home-page map. Without script the map is a plain picture. With script, picking a suburb (from the list or by tapping
 // the map) swaps the picture for the same SVG inline, zooms to the suburb, swaps the 1 km hexagons for the 420 m ones
 // and lifts the suburb's hexagons out of the map as columns. "Whole city" zooms back out. The SVG is fetched only when
-// someone first uses the picker or taps the map; the 420 m data (map/region.json) only on the first zoom.
+// someone first uses the picker or taps the map; the 420 m data (map/region.json) only on the first zoom. A few areas
+// have a street close-up (map/streets-<id>.json): real streets and buildings, fetched when someone zooms right in there.
 (function () {
   var sel = document.getElementById('map-area'), fig = document.getElementById('map'), info = document.getElementById('map-info'),
     out = document.getElementById('map-out');
   if (!sel || !fig || !info || !window.fetch || !window.DOMParser) return;
-  var NS = 'http://www.w3.org/2000/svg', kk = 0.7, SLICES = 8, svg = null, loading = null, region = null, full = null, view = null, anim = 0, city = null, goal = null,
+  var NS = 'http://www.w3.org/2000/svg', kk = 0.7, SLICES = 8, svg = null, loading = null, region = null, full = null, view = null, anim = 0, city = null, goal = null, base = '',
     still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function load() {
     if (loading) return loading;
-    var img = fig.querySelector('img'), base = img.getAttribute('src').replace(/[^/]*$/, '');
+    var img = fig.querySelector('img');
+    base = img.getAttribute('src').replace(/[^/]*$/, '');
     var map = fetch(img.getAttribute('src')).then(function (r) { return r.text(); }).then(function (t) {
       var doc = new DOMParser().parseFromString(t, 'image/svg+xml');
       svg = document.importNode(doc.documentElement, true);
@@ -46,8 +48,10 @@
   }
 
   // ---- view and zoom
+  var px0 = 1;  // the map's width on screen, in pixels
   function setScale() {  // symbols and names print at a steady size on screen: larger units on a small map (a phone), smaller on a big one
-    kk = Math.min(1.7, Math.max(0.7, 0.85 / (svg.getBoundingClientRect().width / full[2])));
+    px0 = svg.getBoundingClientRect().width || 1;
+    kk = Math.min(1.7, Math.max(0.7, 0.85 / (px0 / full[2])));
     svg.style.setProperty('--k', kk.toFixed(2));
   }
 
@@ -55,6 +59,7 @@
     view = v;
     svg.setAttribute('viewBox', v.map(function (n) { return n.toFixed(2); }).join(' '));
     svg.style.setProperty('--z', (v[2] / full[2]).toFixed(4));
+    svg.style.setProperty('--u', (v[2] / px0).toFixed(4));  // map units in one screen pixel: street names and close-up icons keep their size
     svg.classList.toggle('zoomed', v[2] < full[2] * 0.95);
     [0.55, 0.28, 0.14].forEach(function (t, i) { svg.classList.toggle('z' + (i + 1), v[2] < full[2] * t * Math.min(1, 0.7 / kk)); });  // names appear level by level, later when they print larger
   }
@@ -100,7 +105,8 @@
   }
 
   function zoomTarget(f, sx, sy) {  // the view after zooming by f about the map point (sx, sy)
-    var nw = Math.max(full[2] * 0.09, Math.min(full[2], view[2] / f)), k = nw / view[2];
+    var least = closeups.some(function (c) { return overlaps(c, view); }) ? Math.min(full[2] * 0.09, px0 / 140) : full[2] * 0.09;  // closer where there are streets to see
+    var nw = Math.max(least, Math.min(full[2], view[2] / f)), k = nw / view[2];
     if (nw >= full[2] * 0.999) return full.slice();
     var nx = sx - (sx - view[0]) * k, ny = sy - (sy - view[1]) * k, nh = view[3] * k, m = full[2] * 0.25;
     nx = Math.max(city.x - m - nw / 2, Math.min(city.x + city.width + m - nw / 2, nx));
@@ -113,6 +119,7 @@
     out.hidden = false;
     if (view[2] < full[2] * 0.4) showFine(view);
     else if (!svg.querySelector('.lift')) svg.classList.remove('fine');
+    streetCheck();
   }
 
   function nudge(f, cx, cy, smooth) {
@@ -191,12 +198,99 @@
     document.getElementById('map-zoom-out').addEventListener('click', function () { load().then(function () { nudge(1 / 1.6, null, null, true); }); });
   }
 
+  // ---- street close-ups: real streets and buildings in a few areas. A close-up shows once 1 km takes 200 pixels or more
+  // on screen. Its drawing is in metres (1 map unit is 100 m), with one path per layer.
+  var NEAR = 20, closeups = [].map.call(sel.querySelectorAll('option[data-box]'), function (o) {
+    return { id: o.value.slice(8), opt: o, box: o.getAttribute('data-box').split(' ').map(Number), g: null, wait: null };
+  });
+
+  function overlaps(c, v) { var b = c.box; return b[0] < v[0] + v[2] && b[0] + b[2] > v[0] && b[1] < v[1] + v[3] && b[1] + b[3] > v[1]; }
+
+  function put(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function fetchStreets(c) {
+    return c.wait || (c.wait = fetch(base + 'streets-' + c.id + '.json').then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (d) {
+      var b = c.box, rect = { x: b[0], y: b[1], width: b[2], height: b[3] }, clip = 'clip-' + c.id;
+      put('rect', rect, put('clipPath', { id: clip }, svg));
+      var g = put('g', { 'class': 'streets', id: 'streets-' + c.id, 'clip-path': 'url(#' + clip + ')' }), m = put('g', { transform: 'scale(.01)' }, g);
+      d.layers.forEach(function (l) {
+        if (l[0] === 's1') put('path', { 'class': 'st-s1 edge', d: l[1] }, m);  // freeways get a dark edge, like the ring road
+        put('path', { 'class': 'st-' + l[0], d: l[1] }, m);
+      });
+      points().forEach(function (pt) {  // attractions at their real spot, no longer in the middle of a hexagon
+        if (pt.x < b[0] || pt.x > b[0] + b[2] || pt.y < b[1] || pt.y > b[1] + b[3]) return;
+        put('g', { transform: 'translate(' + pt.x + ' ' + pt.y + ')' }, g).appendChild(iconEl(0, 0, 20, pt.icon));
+      });
+      d.names.forEach(function (n) {
+        put('text', { 'class': 'sn ' + n[3] }, put('g', { transform: 'translate(' + n[0] / 100 + ' ' + n[1] / 100 + ') rotate(' + n[2] + ')' }, g)).textContent = n[4];
+      });
+      // the city's simplified roads would run beside the real ones, so they stop at the close-up's edge
+      var mask = svg.getElementById('off-streets');
+      if (!mask) {
+        mask = put('mask', { id: 'off-streets', maskUnits: 'userSpaceOnUse', x: -1000, y: -1000, width: 3000, height: 3000 }, svg);
+        put('rect', { 'class': 'mask-on', x: -1000, y: -1000, width: 3000, height: 3000 }, mask);
+      }
+      put('rect', rect, mask).setAttribute('class', 'mask-off');
+      svg.getElementById('areas').parentNode.insertBefore(g, svg.getElementById('areas'));
+      c.g = g;
+    }).catch(function (e) { c.wait = null; throw e; }));
+  }
+
+  function streetCheck() {  // after a zoom or a move: show the close-ups in view when near enough, and hide them when not
+    var here = view[2] * NEAR < px0 ? closeups.filter(function (c) { return overlaps(c, view); }) : [];
+    var ready = here.filter(function (c) { return c.g; });
+    here.forEach(function (c) {
+      if (!c.g && !c.wait) fetchStreets(c).then(streetCheck, function () { tell('The streets did not load. Check your connection and zoom again.'); });
+    });
+    if (ready.length && !svg.classList.contains('near')) clear();  // raised columns would hide the streets
+    svg.classList.toggle('near', ready.length > 0);
+    [[45, 's2'], [90, 's3']].forEach(function (t) { svg.classList.toggle(t[1], ready.length > 0 && view[2] * t[0] < px0); });
+    return ready.length;
+  }
+
+  function streetsOff() { ['near', 's2', 's3'].forEach(function (n) { svg.classList.remove(n); }); }
+
+  function pickStreets(c, at) {  // go to a close-up: all of it if it fits, else its middle, or the suburb at this map point
+    pressed(null);
+    clear();
+    out.hidden = false;
+    info.textContent = '';
+    var h = document.createElement('h3'), p = document.createElement('p'), b = c.box, a = avail(), most = NEAR * 1.1;
+    h.textContent = c.opt.getAttribute('data-name') + ' streets';
+    p.textContent = 'Streets and buildings around ' + c.opt.getAttribute('data-around') + ', from OpenStreetMap. Some buildings are not mapped yet. Zoom in for more street names.';
+    info.appendChild(h);
+    info.appendChild(p);
+    if (at) most *= 2;
+    var w = Math.min(b[2], (a.w - a.left) / most), hh = Math.min(b[3], a.h / most);
+    var x = at ? at[0] : b[0] + b[2] / 2, y = at ? at[1] : b[1] + b[3] / 2;
+    goal = { x: x - w / 2, y: y - hh / 2, width: w, height: hh };
+    var target = fit(goal, 1), got = fetchStreets(c);
+    zoomTo(target, function () { showFine(target); got.then(streetCheck, function () { tell('The streets did not load. Check your connection and try again.'); }); });
+  }
+
+  function streetButton(id) {  // in the notes of a suburb that a close-up covers
+    var g = svg.getElementById('hex-' + id), b = g && g.getBBox(), x = b && b.x + b.width / 2, y = b && b.y + b.height / 2;
+    var c = b && closeups.filter(function (c) { var q = c.box; return x > q[0] && x < q[0] + q[2] && y > q[1] && y < q[1] + q[3]; })[0];
+    if (!c) return;
+    var t = document.createElement('button');
+    t.type = 'button';
+    t.className = 'btn btn-ghost';
+    t.textContent = 'See its streets';
+    t.addEventListener('click', function () { sel.value = 'streets:' + c.id; pickStreets(c, [x, y]); svg.focus(); });  // the map may be off screen on a phone: focus brings it into view
+    info.appendChild(t);
+  }
+
   // ---- the 420 m hexagons
   function hexD(x, y, r) {
     var d = '';
     for (var k = 0; k < 6; k++) {
       var t = Math.PI / 180 * (30 + 60 * k);
-      d += (k ? 'L' : 'M') + (x + r * Math.cos(t)).toFixed(1) + ',' + (y + r * Math.sin(t)).toFixed(1);
+      d += (k ? 'L' : 'M') + (x + r * Math.cos(t)).toFixed(2) + ',' + (y + r * Math.sin(t)).toFixed(2);
     }
     return d + 'Z';
   }
@@ -210,6 +304,7 @@
       var p = document.createElementNS(NS, 'path');
       p.setAttribute('d', hexD(c[0], c[1], region.r));
       p.setAttribute('fill', '#' + c[2]);
+      p.setAttribute('stroke', '#' + c[2]);  // no width until a street close-up, where it narrows the gaps between hexagons
       g.appendChild(p);
     });
     svg.getElementById('fine').appendChild(g);
@@ -283,6 +378,7 @@
 
   // ---- picking and lifting
   function clear() {
+    streetsOff();
     var old = svg.querySelector('.lift');
     if (old) old.parentNode.removeChild(old);
     [].forEach.call(svg.querySelectorAll('.picked'), function (n) { n.classList.remove('picked'); });
@@ -473,6 +569,7 @@
   }
 
   function pick(id) {
+    if (id && id.indexOf('streets:') === 0) return pickStreets(closeups.filter(function (c) { return 'streets:' + c.id === id; })[0]);
     if (id === 'gautrain') return pickGautrain();
     if (id && id.indexOf('all:') === 0) return pickRegion(id.slice(4));
     if (id && id.indexOf('group:') === 0) return pickGroup(sel.options[sel.selectedIndex]);
@@ -486,6 +583,7 @@
     var outline = svg.getElementById(id);
     if (outline) outline.classList.add('picked');
     show(sel.options[sel.selectedIndex]);
+    streetButton(id);
     var target = frame(city.getBBox());
     zoomTo(target, function () {
       var grp = showFine(target) && fineGroup(id);
@@ -531,6 +629,11 @@
     }
     if (!id || !sel.querySelector('option[value="' + id + '"]')) return;
     sel.value = id;
+    if (svg.classList.contains('near')) {  // among the streets, a tap names the suburb and stays put
+      pressed(null);
+      show(sel.options[sel.selectedIndex]);
+      return;
+    }
     pick(id);
   }
 

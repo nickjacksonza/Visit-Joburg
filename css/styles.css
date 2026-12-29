@@ -203,3 +203,15 @@ display:inline-flex;align-items:center;gap:.45rem;background:var(--map-paper);co
 .hl-yellow{--hl:var(--map-hl-yellow)}.hl-orange{--hl:var(--map-hl-orange)}.hl-red{--hl:var(--map-hl-red)}.hl-pink{--hl:var(--map-hl-pink)}.hl-violet{--hl:var(--map-hl-violet)}.hl-blue{--hl:var(--map-hl-blue)}.hl-teal{--hl:var(--map-hl-teal)}.hl-green{--hl:var(--map-hl-green)}
 .map-svg.picking #hexes path.picked{opacity:1}
 .hl-gautrain{--hl:var(--map-gold)}.map-list.hl-gautrain::before{background:linear-gradient(135deg,var(--map-gold),var(--map-purple))}
+/* Street close-ups. The drawing is in metres, so a stroke of 9 is a 9 m road. The hexagons fade to a tint behind it. */
+.map-svg .streets{display:none;pointer-events:none}.map-svg.near .streets{display:inline}
+.streets path{fill:none;stroke:var(--map-paper);stroke-linecap:round;stroke-linejoin:round}
+.streets .st-s1{stroke-width:24}.streets .st-s1.edge{stroke:var(--map-shadow);stroke-width:36}.streets .st-s2{stroke-width:16}.streets .st-s3{stroke-width:11}.streets .st-s4{stroke-width:7}.streets .st-s5{stroke-width:3.5;stroke-opacity:.6}
+.streets .st-park{fill:var(--map-hl-green);fill-opacity:.55;stroke:none}.streets .st-water{fill:var(--map-hl-blue);stroke:none}
+.streets .st-building{fill:var(--map-shadow);fill-opacity:.72;stroke:none}
+.map-svg #fine path{stroke-width:0}.map-svg.near #fine path{stroke-width:.17}.map-svg.near #fine{opacity:.42}.map-svg.near #areas,.map-svg.near #regions,.map-svg.near #fine-icons,.map-svg.near .rl,.map-svg.near #gautrain>path{display:none}
+.map-svg.near #main-roads,.map-svg.near #freeways,.map-svg.near #ring-road>path{mask:url(#off-streets)}
+.mask-on{fill:#fff}.mask-off{fill:#000}
+.sn{font:400 11px var(--display);letter-spacing:.02em;text-anchor:middle;dominant-baseline:central;fill:var(--map-ink);stroke:var(--map-paper);stroke-width:3px;stroke-linejoin:round;paint-order:stroke;transform:scale(var(--u,1))}
+.sn.n2,.sn.n3{display:none}.map-svg.s2 .sn.n2,.map-svg.s3 .sn.n3{display:inline}
+.streets .hex-icon{transform:scale(var(--u,1))}.streets .hex-icon circle{fill:var(--map-paper)}.streets .hex-icon use{stroke:var(--map-ink)}

@@ -11,6 +11,10 @@
     {"level": "region", "hexes_across_ring": 50, "note": "Region views such as Sandton and Rosebank: about 420 m hexagons, about 6,000 in all, in hexes-region.svg."},
     {"level": "detail", "hexes_across_ring": 200, "note": "Zoomed-in detail views only (for example Sandton): about 100 m hexagons, loaded for the part of the map on screen."}
   ],
+  "closeups": [
+    {"id": "town", "name": "Town", "bbox": [28.02, -26.2125, 28.07, -26.175], "note": "Street close-up: Braamfontein to Maboneng and Yeoville. Fetched by tools/closeups.py."},
+    {"id": "randburg", "name": "Randburg", "bbox": [27.97, -26.12, 28.02, -26.07], "note": "Street close-up: Ferndale, Bordeaux, Fontainebleau, Robindale and Blairgowrie."}
+  ],
   "landmark": {"layer": "ring-road", "note": "The ring road (N1 Western, N3 Eastern and N12 Southern Bypass) is always shown, above the area shading, in every view."},
   "credit": "Base outlines © OpenStreetMap contributors"
 }

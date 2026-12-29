@@ -61,12 +61,14 @@ The home page shows the map in a full-width green band.
 - **The picker:** choosing an area list, a part of the city or a single suburb zooms in and lifts that area's hexagons as see-through columns. Tapping a suburb on the map picks it too.
 - **The Area lists panel:** shows the owner's lists as colour-coded buttons.
 - **Zooming in:** the map swaps its 1 km hexagons for 420 m ones.
+- **Street close-ups:** around Town and Randburg, zooming right in shows the real streets and buildings from OpenStreetMap. Each close-up loads only when someone goes there.
 - **Loading:** the map and its data load only when someone first uses the map.
 
 The map file is our own SVG, true to geography (1 km = 10 units). `tools/make_map.py` draws it from OpenStreetMap data and the positions in the data files; nobody edits the SVG by hand. Every shape's id is its place id. The map tools need the network and `pip install shapely`; the site build never runs them.
 
     python3 tools/fetch_map_sources.py      # look up places without a position, and fill in geo
     python3 tools/fetch_map_sources.py --corner "Waterfall Avenue" "Athole Avenue"   # where two streets meet
+    python3 tools/closeups.py               # fetch the street close-ups listed in src/data/map.json
     python3 tools/make_map.py               # redraw the map, hexagons and audit (src/map/audit.md)
 
 `src/map/audit.md` lists the places still without a position and the source of every position.
