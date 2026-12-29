@@ -64,7 +64,7 @@ The home page shows the map in a full-width green band.
 - **Street close-ups:** around Town and Randburg, zooming right in shows the real streets and buildings from OpenStreetMap. Each close-up loads only when someone goes there.
 - **Loading:** the map and its data load only when someone first uses the map.
 
-The map file is our own SVG, true to geography (1 km = 10 units). `tools/make_map.py` draws it from OpenStreetMap data and the positions in the data files; nobody edits the SVG by hand. Every shape's id is its place id. The map tools need the network and `pip install shapely`; the site build never runs them.
+The map file is our own SVG, true to geography (1 km = 10 units). `tools/make_map.py` draws it from OpenStreetMap data and the positions in the data files; nobody edits the SVG by hand. Suburbs and attractions sit where they really are; roads are straightened to run from hexagon corner to hexagon corner, and the street close-ups show the true streets. Every shape's id is its place id. The map tools need the network and `pip install shapely`; the site build never runs them.
 
     python3 tools/fetch_map_sources.py      # look up places without a position, and fill in geo
     python3 tools/fetch_map_sources.py --corner "Waterfall Avenue" "Athole Avenue"   # where two streets meet

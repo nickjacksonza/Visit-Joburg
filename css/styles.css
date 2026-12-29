@@ -139,6 +139,8 @@ h1,h2,h3,.brand{font-family:var(--display);font-weight:600;letter-spacing:.01em}
 .band-map a{color:var(--map-lift)}
 .band-map h2{color:var(--map-paper);margin:0 0 .5rem}
 .map-stage{position:relative;max-width:1920px;margin:0 auto}
+/* On a phone: the picker, then the map, then the area lists (js/map.js puts them in the same order for the keyboard). */
+@media (max-width:59.99em){.map-stage{display:flex;flex-direction:column}.map-side{display:contents}.map-panel-lists{order:1}}
 .map-panel{padding:1.5rem 1rem 1rem}
 .map-panel p{margin:0 0 1rem}
 .map-panel .btn-ghost{color:var(--map-paper);border-color:var(--map-paper)}
@@ -174,7 +176,8 @@ display:inline-flex;align-items:center;gap:.45rem;background:var(--map-paper);co
 .map-zoom button{width:2.75rem;height:2.75rem;border:0;border-radius:8px;background:var(--map-paper);color:var(--map-ink);font:700 1.4rem/1 var(--display);cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0 / .3)}
 .map-zoom button:focus-visible{outline:3px solid var(--map-lift);outline-offset:2px}
 .map-hint{position:absolute;left:50%;top:1rem;transform:translateX(-50%);z-index:2;padding:.4rem .8rem;border-radius:8px;background:var(--map-shadow);color:var(--map-paper);font-size:.85rem;pointer-events:none}.map-hint[hidden]{display:none}
-.map-svg #labels text,.map-svg #ring-turnoffs>g,.map-svg [id^="marker-"],.map-svg #ring-bridges>path,.map-svg #gautrain-stations>g,.map-svg #attractions>*,.map-svg .lift-label{transform-box:fill-box;transform-origin:center;transform:scale(calc(var(--z,1) * var(--k)))}
+.map-svg #labels text,.map-svg [id^="marker-"],.map-svg #ring-bridges>path,.map-svg #gautrain-stations>g,.map-svg #attractions>*,.map-svg .lift-label{transform-box:fill-box;transform-origin:center;transform:scale(calc(var(--z,1) * var(--k)))}
+.map-svg #ring-turnoffs>g>g{transform:scale(calc(var(--z,1) * var(--k)))}  /* from the exit's point, so it stays on the road */
 .map-svg .rl{font-size:calc(8px * var(--z,1) * var(--k));stroke-width:calc(2.5px * var(--z,1) * var(--k))}
 .map-svg.zoomed #regions path,.map-svg.zoomed #areas>*,.map-svg.zoomed #main-roads path,.map-svg.zoomed #freeways path,.map-svg.zoomed #ring-road path,.map-svg.zoomed #gautrain path,.map-svg.zoomed #city-boundary *{vector-effect:non-scaling-stroke}
 .map-svg #areas .picked{stroke:var(--map-lift);stroke-width:1.5}
@@ -188,7 +191,7 @@ display:inline-flex;align-items:center;gap:.45rem;background:var(--map-paper);co
 .map-svg #region-labels text{letter-spacing:.03em;transform-box:fill-box;transform-origin:center;transform:scale(calc(var(--k) / .7))}.map-svg:not(.zoomed) #main-roads{opacity:.5}.map-svg.zoomed #region-labels,.map-svg #credit{display:none}
 .map-svg #labels text{display:none}.map-svg.z1 #labels .l1,.map-svg.z2 #labels .l2,.map-svg.z3 #labels .l3,.map-svg.z1 .rl{display:inline}
 .map-svg #labels,.map-svg #gautrain-labels{display:none}.map-svg.zoomed #labels,.map-svg.zoomed #gautrain-labels{display:inline}
-.map-svg #labels text{transform:scale(calc(var(--z,1) * .55 * var(--k) / .7))}
+.map-svg #labels text{transform:scale(calc(var(--z,1) * .8 * var(--k) / .7))}  /* .8 is LABEL_SIZE in tools/make_map.py */
 .map-svg #gautrain-labels text{transform-box:fill-box;transform-origin:left center;transform:scale(calc(var(--z,1) * .55 * var(--k) / .7))}
 .map-svg #outlying>*{transform-box:fill-box;transform-origin:center;transform:scale(calc(var(--z,1) * var(--k)))}
 .map-pick [hidden]{display:none}
@@ -209,7 +212,14 @@ display:inline-flex;align-items:center;gap:.45rem;background:var(--map-paper);co
 .streets .st-s1{stroke-width:24}.streets .st-s1.edge{stroke:var(--map-shadow);stroke-width:36}.streets .st-s2{stroke-width:16}.streets .st-s3{stroke-width:11}.streets .st-s4{stroke-width:7}.streets .st-s5{stroke-width:3.5;stroke-opacity:.6}
 .streets .st-park{fill:var(--map-hl-green);fill-opacity:.55;stroke:none}.streets .st-water{fill:var(--map-hl-blue);stroke:none}
 .streets .st-building{fill:var(--map-shadow);fill-opacity:.72;stroke:none}
-.map-svg #fine path{stroke-width:0}.map-svg.near #fine path{stroke-width:.17}.map-svg.near #fine{opacity:.42}.map-svg.near #areas,.map-svg.near #regions,.map-svg.near #fine-icons,.map-svg.near .rl,.map-svg.near #gautrain>path{display:none}
+/* The hexagons darken towards the forest and close their gaps bit by bit as you zoom in (--deep, 0 to 1, set by js/map.js),
+   so the city, the suburbs and the streets read as one map. */
+.map-svg #fine{opacity:calc(1 - .58 * var(--deep,0))}.map-svg #fine path{stroke-width:calc(.17 * var(--deep,0))}.map-svg.picking #fine{opacity:1}
+/* Zoomed in, the rough suburb edges go: they are only our estimate, and look like real boundaries. */
+.map-svg.zoomed #areas>*,.map-svg.zoomed #regions path{stroke:none}.map-svg.zoomed #areas .picked{stroke:none}
+/* Attraction icons stop growing at about 28 pixels across. */
+.map-svg #fine-icons .hex-icon{transform-box:fill-box;transform-origin:center;transform:scale(min(1,calc(var(--u,1) * 8.9)))}
+.map-svg.near #areas,.map-svg.near #regions,.map-svg.near #fine-icons,.map-svg.near .rl,.map-svg.near #gautrain>path{display:none}
 .map-svg.near #main-roads,.map-svg.near #freeways,.map-svg.near #ring-road>path{mask:url(#off-streets)}
 .mask-on{fill:#fff}.mask-off{fill:#000}
 .sn{font:400 11px var(--display);letter-spacing:.02em;text-anchor:middle;dominant-baseline:central;fill:var(--map-ink);stroke:var(--map-paper);stroke-width:3px;stroke-linejoin:round;paint-order:stroke;transform:scale(var(--u,1))}

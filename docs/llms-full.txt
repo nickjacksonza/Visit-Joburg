@@ -21,7 +21,7 @@ Pick an areaChoose an areaThe ParksSandtonTownGautrain stationsTown streetsRandb
 
 ### Area Lists
 
-Shapes are approximate. The orange line is the Gautrain. Icons in the hexagons mark attractions. Base outlines © OpenStreetMap contributors.
+Shapes are approximate, and roads are straightened to fit the hexagons. The orange line is the Gautrain. Icons in the hexagons mark attractions. Base outlines © OpenStreetMap contributors.
 
 ## What to See When You Visit Johannesburg
 

@@ -31,6 +31,7 @@ Every shape's `id` is the place's `id` in `neighbourhoods.json`, for example `fo
 - `ring-turnoffs` has one stop per interchange, `turnoff-<road>-<exit number>` (for example `turnoff-n1-100`), showing
   the exit number. The full name is in `data-name` in the SVG. Both directions of traffic are merged into one stop.
   `ring-bridges` marks the bridges on the ring road, `bridge-<road>-<n>`. `audit.md` lists every turnoff to check.
+- Roads, freeways and the ring road run in straight lines between corners of the 420 m hexagons (`hex_road` in `tools/make_map.py`).
 - `main-roads` holds the main roads (`road-<key>`, white over a dark casing, name along the road as `road-label-<key>`)
   and, thinner and underneath, the inner-city and Soweto streets: Commissioner, Main, Kerk and Smit Streets, Albertina
   Sisulu Road and Vilakazi Street. Their names crowd at city scale, so they are for the Central and Soweto views.
