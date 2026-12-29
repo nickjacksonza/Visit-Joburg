@@ -656,7 +656,7 @@ def map_html(root):
             w0, s0, e0, n0 = c["bbox"]
             here = sorted(PLACES[i]["name"] for i in ids if PLACES[i]["geo"] and w0 < PLACES[i]["geo"]["lng"] < e0 and s0 < PLACES[i]["geo"]["lat"] < n0)
             o += (f'<option value="streets:{c["id"]}" data-name="{esc(c["name"])}" data-box="{" ".join(map(str, closeups.box(c, MAP_PROJ)))}" '
-                  f'data-around="{esc(", ".join(here))}">{esc(c["name"])} streets</option>')
+                  f'data-centre="{" ".join(map(str, closeups.centre(c, MAP_PROJ)))}" data-around="{esc(", ".join(here))}">{esc(c["name"])} streets</option>')
         opts.append(f'<optgroup label="Street close-ups">{o}</optgroup>')
     panel = "".join(f'<li><button type="button" class="map-list hl-{l["colour"]}" data-list="group:{l["id"]}" {attrs}>{esc(l["name"])}</button></li>'
                     for l, attrs in lists if l["panel"])

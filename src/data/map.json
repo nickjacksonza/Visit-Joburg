@@ -13,7 +13,9 @@
   ],
   "closeups": [
     {"id": "town", "name": "Town", "bbox": [28.02, -26.2125, 28.07, -26.175], "note": "Street close-up: Braamfontein to Maboneng and Yeoville. Fetched by tools/closeups.py."},
-    {"id": "randburg", "name": "Randburg", "bbox": [27.97, -26.12, 28.02, -26.07], "note": "Street close-up: Ferndale, Bordeaux, Fontainebleau, Robindale and Blairgowrie."}
+    {"id": "randburg", "name": "Randburg", "bbox": [27.97, -26.12, 28.02, -26.07], "note": "Street close-up: Ferndale, Bordeaux, Fontainebleau, Robindale and Blairgowrie."},
+    {"id": "sandton", "name": "Sandton", "bbox": [28.0173, -26.1255, 28.075, -26.085], "centre": [28.054, -26.107], "note": "Street close-up: Sandton City, Sandown, Hyde Park and Craighall Park. Overlaps Randburg and Rosebank by 300 m so they run together. centre is where the view opens."},
+    {"id": "rosebank", "name": "Rosebank", "bbox": [28.01, -26.1777, 28.065, -26.1228], "centre": [28.041, -26.147], "note": "Street close-up: Rosebank, Parkhurst, Greenside, Melrose and Zoo Lake. Overlaps Town and Sandton by 300 m."}
   ],
   "landmark": {"layer": "ring-road", "note": "The ring road (N1 Western, N3 Eastern and N12 Southern Bypass) is always shown, above the area shading, in every view."},
   "credit": "Base outlines © OpenStreetMap contributors"

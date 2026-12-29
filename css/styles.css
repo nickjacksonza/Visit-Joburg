@@ -192,7 +192,7 @@ display:inline-flex;align-items:center;gap:.45rem;background:var(--map-paper);co
 .map-svg #labels text{display:none}.map-svg.z1 #labels .l1,.map-svg.z2 #labels .l2,.map-svg.z3 #labels .l3,.map-svg.z1 .rl{display:inline}
 .map-svg #labels,.map-svg #gautrain-labels{display:none}.map-svg.zoomed #labels,.map-svg.zoomed #gautrain-labels{display:inline}
 .map-svg #labels text{transform:scale(calc(var(--z,1) * .8 * var(--k) / .7))}  /* .8 is LABEL_SIZE in tools/make_map.py */
-.map-svg #gautrain-labels text{transform-box:fill-box;transform-origin:left center;transform:scale(calc(var(--z,1) * .55 * var(--k) / .7))}
+.map-svg #gautrain-labels text{font-family:var(--display);font-weight:400;transform:scale(calc(var(--z,1) * .8 * var(--k) / .7))}  /* from the station's point */
 .map-svg #outlying>*{transform-box:fill-box;transform-origin:center;transform:scale(calc(var(--z,1) * var(--k)))}
 .map-pick [hidden]{display:none}
 
@@ -221,7 +221,7 @@ display:inline-flex;align-items:center;gap:.45rem;background:var(--map-paper);co
 .map-svg #fine-icons .hex-icon{transform-box:fill-box;transform-origin:center;transform:scale(min(1,calc(var(--u,1) * 8.9)))}
 .map-svg.near #areas,.map-svg.near #regions,.map-svg.near #fine-icons,.map-svg.near .rl,.map-svg.near #gautrain>path{display:none}
 .map-svg.near #main-roads,.map-svg.near #freeways,.map-svg.near #ring-road>path{mask:url(#off-streets)}
-.mask-on{fill:#fff}.mask-off{fill:#000}.fade-on stop{stop-color:#fff}.fade-off stop{stop-color:#000}
+.mask-on{fill:#fff}.mask-off{fill:#000}.fade stop{stop-color:#000}
 /* The ring road's exit numbers wait for the first zoom step. */
 .map-svg.z1 #ring-turnoffs text{display:inline}
 .sn{font:400 11px var(--display);letter-spacing:.02em;text-anchor:middle;dominant-baseline:central;fill:var(--map-ink);stroke:var(--map-paper);stroke-width:3px;stroke-linejoin:round;paint-order:stroke;transform:scale(var(--u,1))}

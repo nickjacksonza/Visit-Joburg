@@ -218,13 +218,13 @@
   }
 
   // A close-up fades out over its last 300 m, and the city's simplified roads fade in there. Each edge is a strip that
-  // goes from solid at the edge to clear inside: black strips hide the close-up, white ones bring the city's roads back.
+  // goes from black (hidden) at the edge to clear inside.
   var FADE = 3;
-  function fadeEdges(b, parent, kind) {
+  function fadeEdges(b, parent) {
     [['l', 0, 0, 1, 0], ['r', 1, 0, 0, 0], ['t', 0, 0, 0, 1], ['b', 0, 1, 0, 0]].forEach(function (s) {
-      var id = 'fade-' + kind + '-' + s[0], side = s[0] === 'l' || s[0] === 'r';
+      var id = 'fade-' + s[0], side = s[0] === 'l' || s[0] === 'r';
       if (!svg.getElementById(id)) {
-        var g = put('linearGradient', { id: id, 'class': 'fade-' + kind, x1: s[1], y1: s[2], x2: s[3], y2: s[4] }, svg);
+        var g = put('linearGradient', { id: id, 'class': 'fade', x1: s[1], y1: s[2], x2: s[3], y2: s[4] }, svg);
         put('stop', { offset: 0 }, g);
         put('stop', { offset: 1, 'stop-opacity': 0 }, g);
       }
@@ -254,11 +254,13 @@
         mask = put('mask', { id: 'off-streets', maskUnits: 'userSpaceOnUse', x: -1000, y: -1000, width: 3000, height: 3000 }, svg);
         put('rect', { 'class': 'mask-on', x: -1000, y: -1000, width: 3000, height: 3000 }, mask);
       }
-      put('rect', rect, mask).setAttribute('class', 'mask-off');
-      fadeEdges(b, mask, 'on');
       var fade = put('mask', { id: 'edge-' + c.id, maskUnits: 'userSpaceOnUse', x: b[0], y: b[1], width: b[2], height: b[3] }, svg);
       put('rect', rect, fade).setAttribute('class', 'mask-on');
-      fadeEdges(b, fade, 'off');
+      fadeEdges(b, fade);
+      // the same fade cuts the close-up's shape out of the city's roads, so close-ups that overlap run together
+      var hole = put('rect', rect, mask);
+      hole.setAttribute('class', 'mask-off');
+      hole.setAttribute('mask', 'url(#edge-' + c.id + ')');
       svg.getElementById('areas').parentNode.insertBefore(g, svg.getElementById('areas'));
       c.g = g;
     }).catch(function (e) { c.wait = null; throw e; }));
@@ -282,7 +284,7 @@
 
   function streetsOff() { ['near', 's2', 's3'].forEach(function (n) { svg.classList.remove(n); }); }
 
-  function pickStreets(c, at) {  // go to a close-up: all of it if it fits, else its middle, or the suburb at this map point
+  function pickStreets(c, at) {  // go to a close-up: as much as fits around its centre, or around the suburb at this map point
     pressed(null);
     clear();
     out.hidden = false;
@@ -294,7 +296,8 @@
     info.appendChild(p);
     if (at) most *= 2;
     var w = Math.min(b[2], (a.w - a.left) / most), hh = Math.min(b[3], a.h / most);
-    var x = at ? at[0] : b[0] + b[2] / 2, y = at ? at[1] : b[1] + b[3] / 2;
+    at = at || c.opt.getAttribute('data-centre').split(' ').map(Number);
+    var x = at[0], y = at[1];
     goal = { x: x - w / 2, y: y - hh / 2, width: w, height: hh };
     var target = fit(goal, 1), got = fetchStreets(c);
     zoomTo(target, function () { showFine(target); got.then(streetCheck, function () { tell('The streets did not load. Check your connection and try again.'); }); });
@@ -535,7 +538,7 @@
       }
       hit = hit || near;
       if (!hit) return;
-      var key = hit.getAttribute('d'), nm = t ? t.textContent : n.id;
+      var key = hit.getAttribute('d'), nm = t ? t.textContent.replace(/ Station$/, '') : n.id;
       if (seen[key]) seen[key].names.push(nm);  // two stations can share a hexagon, such as Rhodesfield and the airport
       else { seen[key] = { path: hit, names: [nm] }; found.push(seen[key]); }
     });

@@ -170,6 +170,16 @@ def box(spec, proj):
     return [round(v, 2) for v in (x(w), y(n), x(e) - x(w), y(s) - y(n))]
 
 
+
+def centre(spec, proj):
+    """Where the view opens, in map units: "centre" (longitude, latitude) in map.json, or the middle of the box."""
+    x, y, w, h = box(spec, proj)
+    if "centre" not in spec:
+        return [round(x + w / 2, 2), round(y + h / 2, 2)]
+    lng, lat = spec["centre"]
+    return box({"bbox": (lng, lat, lng, lat)}, proj)[:2]
+
+
 if __name__ == "__main__":
     specs = json.loads((ROOT / "src" / "data" / "map.json").read_text(encoding="utf-8"))["closeups"]
     want = sys.argv[1:]

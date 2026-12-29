@@ -536,12 +536,12 @@ if _gt.exists():
         svg.append(f'<path id="{ln["id"].lower()}" data-name="{esc(ln["name"])}" d="{d}" fill="none" stroke="{GOLD}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
     svg.append('<g id="gautrain-stations">')
     for st, sx, sy in gstations:
-        svg.append(f'<g id="station-{st["id"][4:].lower()}" data-name="{esc(st["name"])}"><circle cx="{sx:.0f}" cy="{sy:.0f}" r="5" fill="{PAPER}" stroke="{GOLD}" stroke-width="3"/></g>')
+        svg.append(f'<g id="station-{st["id"][4:].lower()}" data-name="{esc(st["name"])}"><circle cx="{sx:.1f}" cy="{sy:.1f}" r="5" fill="{PAPER}" stroke="{GOLD}" stroke-width="3"/></g>')
     svg.append("</g>")
     svg.append('<g id="gautrain-labels">')
     for st, sx, sy in gstations:
-        name = st["name"].replace(" International Airport Station", " Airport").replace(" Station", "")
-        svg.append(f'<text id="station-label-{st["id"][4:].lower()}" x="{sx + 8:.0f}" y="{sy + 3:.0f}" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="{INK}" stroke="{PAPER}" stroke-width="2.5" paint-order="stroke">{esc(name)}</text>')
+        name = st["name"].replace(" International Airport Station", " Airport")
+        svg.append(f'<g transform="translate({sx:.1f} {sy:.1f})"><text id="station-label-{st["id"][4:].lower()}" x="9" y="3" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" fill="{INK}" stroke="{PAPER}" stroke-width="2.5" paint-order="stroke">{esc(name)}</text></g>')
     svg.append("</g>")
     svg.append("</g>")
 
