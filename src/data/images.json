@@ -127,93 +127,191 @@
   {
     "name": "attr-constitution-hill",
     "dir": "attractions",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Constitution Hill",
-    "alt": "Placeholder image for Constitution Hill",
-    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)"
+    "alt": "Inside the Constitutional Court, with wooden benches, brick walls and the South African flag",
+    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Constitutional_Court_of_South_Africa.jpg/1280px-Constitutional_Court_of_South_Africa.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Constitutional_Court_of_South_Africa.jpg",
+      "by": "Stefan Schäfer, Lich",
+      "profile": "https://commons.wikimedia.org/wiki/User:Stefan2901",
+      "site": "Wikimedia Commons",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "focus": [
+        0.5,
+        0.6
+      ]
+    }
   },
   {
     "name": "attr-vilakazi-street",
     "dir": "attractions",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Vilakazi Street, Soweto",
-    "alt": "Placeholder image for Vilakazi Street, Soweto",
-    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)"
+    "alt": "The street sign at the corner of Vilakazi Street in Soweto",
+    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Vilakazi_St_sign.jpg/1280px-Vilakazi_St_sign.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Vilakazi_St_sign.jpg",
+      "by": "jit bag",
+      "profile": "https://www.flickr.com/photos/jitbag/",
+      "site": "Wikimedia Commons",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
   },
   {
     "name": "attr-hector-pieterson",
     "dir": "attractions",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Hector Pieterson Memorial and Museum",
-    "alt": "Placeholder image for Hector Pieterson Memorial and Museum",
-    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)"
+    "alt": "The Hector Pieterson Memorial in Soweto, with its memorial stone, paving and dark stone walls",
+    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/The_Hector_Pieterson_Memorial_%284611836835%29.jpg/1280px-The_Hector_Pieterson_Memorial_%284611836835%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Hector_Pieterson_Memorial_%284611836835%29.jpg",
+      "by": "Jorge Láscar",
+      "profile": "https://www.flickr.com/people/8721758@N06",
+      "site": "Wikimedia Commons",
+      "licence": "CC BY 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by/2.0/",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
   },
   {
     "name": "attr-cradle",
     "dir": "attractions",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Cradle of Humankind",
-    "alt": "Placeholder image for Cradle of Humankind",
-    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)"
+    "alt": "The Maropeng visitor centre, a round, grass-covered mound with a tall entrance, at the Cradle of Humankind",
+    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Maropeng_visitor_centre%2C_Cradle_of_Humankind%2C_South_Africa.jpg/1280px-Maropeng_visitor_centre%2C_Cradle_of_Humankind%2C_South_Africa.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Maropeng_visitor_centre%2C_Cradle_of_Humankind%2C_South_Africa.jpg",
+      "by": "Olga Ernst",
+      "profile": "https://commons.wikimedia.org/wiki/User:Olga_Ernst",
+      "site": "Wikimedia Commons",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
   },
   {
     "name": "attr-botanical-garden",
     "dir": "attractions",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Johannesburg Botanical Garden",
-    "alt": "Placeholder image for Johannesburg Botanical Garden",
-    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)"
+    "alt": "Emmarentia Dam in autumn, with orange trees reflected in the water",
+    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Emmarentia_Dam_in_Autumn.jpg/1280px-Emmarentia_Dam_in_Autumn.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Emmarentia_Dam_in_Autumn.jpg",
+      "by": "George Thomas Stevenson",
+      "profile": "https://commons.wikimedia.org/wiki/User:Setzor",
+      "site": "Wikimedia Commons",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
   },
   {
     "name": "attr-origins-centre",
     "dir": "attractions",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Origins Centre",
-    "alt": "Placeholder image for Origins Centre",
-    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)"
+    "alt": "The front of the Origins Centre at Wits University, with its name and round logo on the wall",
+    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Wits_Origins_Centre.jpg/1280px-Wits_Origins_Centre.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Wits_Origins_Centre.jpg",
+      "by": "Derek J Moore",
+      "profile": "https://commons.wikimedia.org/wiki/User:Derek_J_Moore",
+      "site": "Wikimedia Commons",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    }
   },
   {
     "name": "attr-liliesleaf",
     "dir": "attractions",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Liliesleaf",
-    "alt": "Placeholder image for Liliesleaf",
-    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)"
+    "alt": "The main house at Liliesleaf, with its steep tiled roof, lawns and brick paths",
+    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Liliesleaf_main_house.jpg/1280px-Liliesleaf_main_house.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Liliesleaf_main_house.jpg",
+      "by": "Martinvl",
+      "profile": "https://commons.wikimedia.org/wiki/User:Martinvl",
+      "site": "Wikimedia Commons",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
   },
   {
     "name": "post-first-day",
@@ -243,15 +341,29 @@
   {
     "name": "attr-mandela-house",
     "dir": "attractions",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Mandela House",
-    "alt": "Placeholder image for Mandela House",
-    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)"
+    "alt": "Mandela House in Soweto, a small red-brick house with a memorial stone to Nelson Mandela outside",
+    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Mandela_house_in_Soweto.jpg/1280px-Mandela_house_in_Soweto.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mandela_house_in_Soweto.jpg",
+      "by": "Fata)(Morgana",
+      "profile": "https://www.flickr.com/people/34527049@N08/",
+      "site": "Wikimedia Commons",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
   },
   {
     "name": "attr-zoo-lake",

@@ -13,7 +13,7 @@ shown when someone shares a link (social sites need JPG or PNG).
 To use your own photo, save it at the full size as images/<dir>/<name>.webp and run with --no-fetch.
 The width list must match the files on disk: a srcset that names a missing file is ignored.
 """
-import io, json, sys, urllib.parse, urllib.request
+import io, json, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 from PIL import Image, ImageOps
 
@@ -24,11 +24,19 @@ COLORS = ["1f5f5b", "6927da", "b54708", "3b4a6b", "18794e"]
 
 
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "visit-joburg-images/0.1"}), timeout=60) as r:
-        return Image.open(io.BytesIO(r.read()))
+    for wait in (10, 20, 40, 0):  # Wikimedia Commons limits how fast you may download
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "visit-joburg-images/0.1 (static site build tool)"}), timeout=60) as r:
+                return Image.open(io.BytesIO(r.read()))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or not wait:
+                raise
+            time.sleep(wait)
 
 
 def original(photo):
+    if photo["site"] == "Wikimedia Commons":  # photo.file is already a 1280-pixel copy
+        return ImageOps.exif_transpose(get(photo["file"])).convert("RGB")
     size = "fm=jpg&q=90&w=2400&fit=max" if photo["site"] == "Unsplash" else "auto=compress&cs=tinysrgb&w=2400"
     return ImageOps.exif_transpose(get(f"{photo['file']}?{size}")).convert("RGB")
 

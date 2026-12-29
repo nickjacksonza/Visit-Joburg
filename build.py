@@ -219,7 +219,13 @@ def photo_credits_html():
     for i in IMAGES.values():
         if i.get("photo"):
             seen.setdefault(i["photo"]["page"], (i["photo"], i["alt"]))
-    rows = "".join(f'<li>{esc(alt)}: <a href="{p["page"]}" rel="noopener">photo</a> by <a href="{p["profile"]}" rel="noopener">{esc(p["by"])}</a> on {p["site"]}</li>' for p, alt in seen.values())
+    rows = ""
+    for p, alt in seen.values():
+        if p["site"] == "Wikimedia Commons" and not (p.get("licence") and p.get("licence_url")):
+            sys.exit(f"images.json: {p['page']} needs licence and licence_url")
+        by = f'<a href="{p["profile"]}" rel="noopener">{esc(p["by"])}</a>' if p.get("profile") else esc(p["by"])
+        lic = f', <a href="{p["licence_url"]}" rel="license noopener">{esc(p["licence"])}</a>, cropped' if p.get("licence") else ""
+        rows += f'<li>{esc(alt)}: <a href="{p["page"]}" rel="noopener">photo</a> by {by} on {p["site"]}{lic}</li>'
     return f'<ul>{rows}</ul>' if rows else ""
 
 

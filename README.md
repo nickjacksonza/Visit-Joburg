@@ -107,7 +107,6 @@ Every page has breadcrumbs, a `.md` twin, and an entry in `sitemap.xml`, `llms.t
 
 - Set `domain` (and `cname` if needed) in `site.json`, plus the real email, phone, social links and Formspree ID.
 - Set up the editors, replace the sample events and remove `robots: noindex, follow` from `src/pages/events.html`.
-- Replace the last placeholder images: entries in `src/data/images.json` without a `photo`.
 - Confirm the About page's statements on who writes the guide and how listings are chosen.
 - Follow the launch checklist in the template's `speed-seo.html`.
 

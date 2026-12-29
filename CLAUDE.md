@@ -89,7 +89,7 @@ A place is defined in one file and referred to everywhere else by `id`. Files in
 ## Photos
 
 - `src/data/images.json` lists every image. A real photo has `photo`: `file` (the original's address), `page`, `by`, `profile`, `site` and `focus` (where the crop centres, across and down, 0 to 1). `tools/make_images.py` downloads the original, crops it and writes each width as WebP and AVIF. An entry without `photo` is a placehold.co placeholder.
-- Use only photos whose licence allows it (free Unsplash or Pexels photos; never Unsplash+), and whose own page says they show the place. Never use a stand-in for a named attraction. `alt` describes what is in the picture. Credits show on the About page, built from the same data.
+- Use only photos whose licence allows it (free Unsplash or Pexels photos; never Unsplash+; Wikimedia Commons photos under CC BY, CC BY-SA or CC0), and whose own page says they show the place. Never use a stand-in for a named attraction. `alt` describes what is in the picture. Credits show on the About page, built from the same data. A Commons photo also needs `licence` and `licence_url` (the build stops without them), and its `file` is the 1280-pixel copy. Commons limits download speed, so make only the images you changed.
 
 ## Content
 
