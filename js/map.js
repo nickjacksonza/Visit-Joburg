@@ -35,7 +35,9 @@
         full = fit(city, 1.06);
         setScale();
         cancelAnimationFrame(anim);
-        setView(goal ? fit(goal, 1) : full);
+        var r = svg.getBoundingClientRect(), h = view[2] * r.height / (r.width || 1);
+        setView(goal ? fit(goal, 1) : svg.classList.contains('zoomed') ? [view[0], view[1] + (view[3] - h) / 2, view[2], h] : full);  // a view zoomed by hand keeps its place
+        if (!svg.querySelector('.lift')) streetCheck();
       });
       manualZoom();
       svg.addEventListener('click', onTap);
