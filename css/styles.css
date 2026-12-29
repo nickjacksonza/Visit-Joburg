@@ -7,7 +7,7 @@
 --offblack:#1a1c20;--offwhite:#faf8f4;--grey:#5f646d;
 --ink:var(--offblack);--paper:var(--offwhite);--muted:var(--grey);--soft:#f1eee7;--line:#ddd8cd;--brand:var(--blue);--brand-ink:var(--offwhite);--radius:14px;
 --map-forest:#1c4a2e;--map-shadow:#10291a;--map-lift:#f5c400;--map-wall:#8a5a00;--map-ink:#1a1c20;--map-paper:#faf8f4;
---map-hl-yellow:#f5c400;--map-hl-orange:#f08c1a;--map-hl-red:#f4777a;--map-hl-pink:#f17fb0;--map-hl-violet:#b694e6;--map-hl-blue:#79aef9;--map-hl-teal:#3cc6b4;--map-hl-green:#7cc36e;--map-gold:#f5b800;--map-purple:#8a4fe0}
+--map-hl-yellow:#f5c400;--map-hl-orange:#f08c1a;--map-hl-red:#f4777a;--map-hl-pink:#f17fb0;--map-hl-violet:#b694e6;--map-hl-blue:#79aef9;--map-hl-teal:#3cc6b4;--map-hl-green:#7cc36e;--map-gold:#f5b800;--map-purple:#8a4fe0;--map-low:#2f6b45}
 @media (prefers-color-scheme:dark){:root{--red:#ff8a7a;--orange:#ffa25c;--yellow:#ffd84d;--green:#5fd39a;--blue:#7cb4ff;--violet:#b79cff;
 --offblack:#16181c;--offwhite:#f3f1ec;--grey:#a1a6ae;--ink:var(--offwhite);--paper:var(--offblack);--soft:#202329;--line:#33373f;--brand-ink:var(--offblack)}}
 *{box-sizing:border-box}
@@ -227,3 +227,15 @@ display:inline-flex;align-items:center;gap:.45rem;background:var(--map-paper);co
 .sn{font:400 11px var(--display);letter-spacing:.02em;text-anchor:middle;dominant-baseline:central;fill:var(--map-ink);stroke:var(--map-paper);stroke-width:3px;stroke-linejoin:round;paint-order:stroke;transform:scale(var(--u,1))}
 .sn.n2,.sn.n3{display:none}.map-svg.s2 .sn.n2,.map-svg.s3 .sn.n3{display:inline}
 .streets .hex-icon{transform:scale(var(--u,1))}.streets .hex-icon circle{fill:var(--map-paper)}.streets .hex-icon use{stroke:var(--map-ink)}
+/* Hills and ridges: low ground dark green, high ground gold. The flat map makes way. */
+.map-svg #heights{display:none;pointer-events:none}.map-svg.heights #heights{display:inline}
+.map-svg.heights>g:not(#heights):not(#outlying):not(#city-boundary){display:none}
+#heights .ht{fill:var(--h);stroke:var(--map-shadow);stroke-width:.25;stroke-opacity:.45}#heights .hs{fill:color-mix(in srgb,var(--h) 55%,var(--map-shadow))}
+.h0{--h:color-mix(in srgb,var(--map-hl-green) 0%,var(--map-low))}.h1{--h:color-mix(in srgb,var(--map-hl-green) 22%,var(--map-low))}.h2{--h:color-mix(in srgb,var(--map-hl-green) 44%,var(--map-low))}.h3{--h:color-mix(in srgb,var(--map-hl-green) 67%,var(--map-low))}.h4{--h:color-mix(in srgb,var(--map-hl-green) 89%,var(--map-low))}.h5{--h:color-mix(in srgb,var(--map-gold) 11%,var(--map-hl-green))}.h6{--h:color-mix(in srgb,var(--map-gold) 33%,var(--map-hl-green))}.h7{--h:color-mix(in srgb,var(--map-gold) 56%,var(--map-hl-green))}.h8{--h:color-mix(in srgb,var(--map-gold) 78%,var(--map-hl-green))}.h9{--h:color-mix(in srgb,var(--map-gold) 100%,var(--map-hl-green))}
+.hroad{fill:none;stroke:var(--map-paper);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}.hroad.edge{stroke:var(--map-shadow);stroke-width:5.4}
+.hill{transform:scale(calc(var(--z,1) * var(--k) / .7))}.hill path{stroke:var(--map-ink);stroke-width:1.6}
+.hill text{font:400 12px var(--display);text-anchor:middle;fill:var(--map-ink);stroke:var(--map-paper);stroke-width:3px;stroke-linejoin:round;paint-order:stroke}.hill .metres{font:600 9px system-ui,sans-serif}
+.height-key{display:flex;justify-content:space-between;padding:.2rem .6rem;border-radius:6px;font-size:.8rem;font-weight:600;color:var(--map-ink);margin-bottom:.5rem}
+.height-key span:first-child{color:var(--map-paper)}.height-key{background:linear-gradient(90deg,var(--map-low) 25%,var(--map-hl-green) 55%,var(--map-gold))}
+.map-info .height-note{font-size:.8rem}
+.hl-heights{--hl:var(--map-gold)}.map-list.hl-heights::before{background:linear-gradient(0deg,var(--map-low),var(--map-hl-green),var(--map-gold))}

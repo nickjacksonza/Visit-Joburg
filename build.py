@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "tools"))
 import closeups  # noqa: E402
+import heights  # noqa: E402
 from html2md import main_to_markdown  # noqa: E402
 from minify import minify_css, minify_js  # noqa: E402
 
@@ -628,6 +629,9 @@ def build_map():
         (out / "region.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     for c in CLOSEUPS:  # streets and buildings of a few areas, loaded only when a visitor zooms right in there
         (out / f"streets-{c['id']}.json").write_text(json.dumps(closeups.web(c, MAP_PROJ), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if heights.SOURCE.exists() and reg:  # ground heights, loaded only for the "Hills and ridges" view
+        hills = json.loads((SRC / "data" / "map.json").read_text(encoding="utf-8")).get("hills", [])
+        (out / "heights.json").write_text(json.dumps(heights.web(hx, hills), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     hexes = tree.find(f"{{{SVG_NS}}}g[@id='hexes']")
     ids = [g.get("id")[4:] for g in hexes] if hexes is not None else []
     w, h = (round(float(x)) for x in tree.get("viewBox").split()[2:])
@@ -650,6 +654,8 @@ def map_html(root):
         opts.append(f'<optgroup label="Popular areas">{"".join(popular)}</optgroup>')
     if (SRC / "map" / "source" / "gautrain.json").exists():  # the hexagons that hold a Gautrain station, raised in a gold to purple gradient
         opts.append(f'<optgroup label="Transport"><option value="gautrain" data-name="Gautrain stations" data-href="{root}gautrain.html">Gautrain stations</option></optgroup>')
+    if heights.SOURCE.exists():
+        opts.append('<optgroup label="Landscape"><option value="heights" data-name="Hills and ridges">Hills and ridges</option></optgroup>')
     if CLOSEUPS:
         o = ""
         for c in CLOSEUPS:
@@ -662,6 +668,8 @@ def map_html(root):
                     for l, attrs in lists if l["panel"])
     if (SRC / "map" / "source" / "gautrain.json").exists():
         panel += '<li><button type="button" class="map-list hl-gautrain" data-list="gautrain" data-name="Gautrain stations">Gautrain stations</button></li>'
+    if heights.SOURCE.exists():
+        panel += '<li><button type="button" class="map-list hl-heights" data-list="heights" data-name="Hills and ridges">Hills and ridges</button></li>'
     for rid, r in REGIONS.items():
         here = sorted((PLACES[i] for i in ids if PLACES[i]["region"] == rid), key=lambda p: p["name"])
         if not here:
