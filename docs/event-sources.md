@@ -32,7 +32,7 @@ These are the best places to confirm a date.
 - [Rand Show](https://randshow.co.za/). The Easter show at Nasrec.
 - [Rosebank Sunday Market](https://rosebanksundaymarket.co.za). The rooftop market.
 - [Bryanston Organic Market](https://www.bryanstonmarket.co.za). The Thursday and Saturday market.
-- [Fourways Farmers Market](https://ffmarket.co.za). The weekend market in Modderfontein.
+- [Fourways Farmers Market](https://www.4waysfarmersmarket.com/). The weekend market in Modderfontein.
 - [Art under the Sun](https://www.artunderthesun.co.za). The monthly art market.
 - [parkrun South Africa](https://www.parkrun.co.za/delta/). The Saturday run at Delta Park.
 

@@ -44,8 +44,8 @@ We’re connected: the person who runs this site is an unpaid member of Dlala Nj
 - [Times and booking: Maboneng walking tour](https://dlalanje.org/book-tour/real-jozi-maboneng-guided-walking-tour/)
 ### 5101 Sundowners
 
-- Ask which days it runs. Starts at Ponte City, Berea.
-- Sunset drinks on the 51st floor of Ponte City. Ask which evenings it runs.
+- Thursday, Friday, Saturday and Sunday, from 16:00. Starts at Ponte City, Berea.
+- Sunset drinks on the 51st floor of Ponte City. For ages 14 and up.
 - In this guide: [Ponte City](https://example.com/places/ponte-city.html).
 - [Times and booking: 5101 Sundowners](https://dlalanje.org/book-tour/epic-ponte-sundowners-best-view-joburg/)
 

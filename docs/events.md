@@ -215,7 +215,7 @@ These run a few times a year. Ask Dlala Nje and they’ll send you the next date
 - Every Saturday and Sunday, 08:00 to 18:00
 - Modderfontein Reserve. R20 for adults
 - Food stalls and picnic lawns. Despite the name, it is in Modderfontein, east of Sandton.
-- [Check before you go: Fourways Farmers Market](https://ffmarket.co.za)
+- [Check before you go: Fourways Farmers Market](https://www.4waysfarmersmarket.com/)
 ### Melville Food and Farmers Market
 
 - Every Saturday, 09:00 to 14:00

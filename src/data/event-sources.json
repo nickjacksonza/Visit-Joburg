@@ -16,7 +16,7 @@
     {"id": "rand-show", "name": "Rand Show", "url": "https://randshow.co.za/", "kind": "organiser", "covers": "The Easter show at Nasrec"},
     {"id": "rosebank-sunday-market", "name": "Rosebank Sunday Market", "url": "https://rosebanksundaymarket.co.za", "kind": "organiser", "covers": "The rooftop market"},
     {"id": "bryanston-market", "name": "Bryanston Organic Market", "url": "https://www.bryanstonmarket.co.za", "kind": "organiser", "covers": "The Thursday and Saturday market"},
-    {"id": "fourways-market", "name": "Fourways Farmers Market", "url": "https://ffmarket.co.za", "kind": "organiser", "covers": "The weekend market in Modderfontein"},
+    {"id": "fourways-market", "name": "Fourways Farmers Market", "url": "https://www.4waysfarmersmarket.com/", "kind": "organiser", "covers": "The weekend market in Modderfontein"},
     {"id": "art-under-the-sun", "name": "Art under the Sun", "url": "https://www.artunderthesun.co.za", "kind": "organiser", "covers": "The monthly art market"},
     {"id": "parkrun", "name": "parkrun South Africa", "url": "https://www.parkrun.co.za/delta/", "kind": "organiser", "covers": "The Saturday run at Delta Park"},
     {"id": "whats-on-in-joburg", "name": "What’s On in Joburg", "url": "https://whatsoninjoburg.com/live-events/", "kind": "listing", "covers": "Concerts, theatre, markets and family events by month"},
