@@ -213,6 +213,16 @@ def img(name, root, eager=False, cls=""):
     return f'<picture><source type="image/avif" srcset="{avif}" sizes="{i["sizes"]}">{tag}</picture>'
 
 
+def photo_credits_html():
+    """The photographers behind the site's photos, once per photo, for the About page."""
+    seen = {}
+    for i in IMAGES.values():
+        if i.get("photo"):
+            seen.setdefault(i["photo"]["page"], (i["photo"], i["alt"]))
+    rows = "".join(f'<li>{esc(alt)}: <a href="{p["page"]}" rel="noopener">photo</a> by <a href="{p["profile"]}" rel="noopener">{esc(p["by"])}</a> on {p["site"]}</li>' for p, alt in seen.values())
+    return f'<ul>{rows}</ul>' if rows else ""
+
+
 def img_url(name):
     i = IMAGES[name]
     return f'{D}/images/{i["dir"] + "/" if i["dir"] else ""}{name}.webp'
@@ -403,7 +413,7 @@ def events_html():
 def org_node(full=False):
     n = {"@type": "Organization", "@id": ORG, "name": site["name"], "url": f"{D}/",
          "logo": {"@type": "ImageObject", "url": f"{D}/images/logo.svg", "width": 112, "height": 112},
-         "image": f"{D}/images/og-default.png", "description": site["description"], "email": site["email"],
+         "image": f"{D}/images/og-default.jpg", "description": site["description"], "email": site["email"],
          "telephone": site["phone_e164"], "sameAs": list(site["social"].values())}
     if full:
         n.update({"foundingDate": site["founded"], "slogan": site["tagline"], "areaServed": {"@id": DEST},
@@ -470,7 +480,7 @@ def faq_node(url):
 def event_node(e, url):
     return {"@type": "Event", "@id": f"{url}#{e['id']}", "name": e["name"], "description": e["description"], "startDate": e["start_iso"], "endDate": e["end_iso"],
             "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-            "image": [f"{D}/images/og-default.png"], "url": e["url"],
+            "image": [f"{D}/images/og-default.jpg"], "url": e["url"],
             "location": {"@type": "Place", "name": e["place"], "address": addr(e["street"]), "containedInPlace": {"@id": DEST}},
             "offers": {"@type": "Offer", "price": f'{e["price"]:.2f}', "priceCurrency": EVENTS["currency"], "availability": "https://schema.org/InStock", "url": e["url"]}}
 
@@ -482,7 +492,7 @@ def graph(page):
     webpage = {"@type": wp_type, "@id": f"{url}#webpage", "url": url, "name": page["title"], "description": page["description"],
                "inLanguage": LANG, "dateModified": page["modified"], "isPartOf": {"@id": WEB}, "about": {"@id": DEST},
                "publisher": {"@id": ORG},
-               "primaryImageOfPage": {"@type": "ImageObject", "url": f"{D}/images/og-default.png", "width": 1200, "height": 630}}
+               "primaryImageOfPage": {"@type": "ImageObject", "url": f"{D}/images/og-default.jpg", "width": 1200, "height": 630}}
     nodes = [org_node(kind == "about"), {"@type": "WebSite", "@id": WEB, "url": f"{D}/", "name": site["name"], "inLanguage": LANG, "publisher": {"@id": ORG}},
              webpage, destination_node(kind in ("home", "attractions"))]
 
@@ -723,7 +733,7 @@ def build_context(meta, body, rel, root, modified):
         "lang": LANG, "og_locale": site.get("og_locale", "en_US"), "chrome_lang": "", "hreflang": "",
         "font_preload": f'<link rel="preload" href="{root}fonts/cal-sans/cal-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>',
         "root": root, "canonical": canonical, "date_modified": fmt_date(modified), "title_full": f'{meta["title"]} | {site["name"]}',
-        "og_image": f"{D}/images/og-default.png", "md_href": Path(rel).stem + ".md",
+        "og_image": f"{D}/images/og-default.jpg", "md_href": Path(rel).stem + ".md",
         "body_class": meta.get("body_class", ""), "nav": nav_html(root, rel if "/" not in rel else ""),
         "jsonld": json.dumps(graph(page), ensure_ascii=False, separators=(",", ":")),
         "css_v": VERSIONS["css"], "js_v": VERSIONS["js"], "analytics": analytics(),
@@ -738,6 +748,7 @@ def build_context(meta, body, rel, root, modified):
         "area_count": len(PLACES), "region_count": len(REGIONS), "mapped_count": sum(1 for p in PLACES.values() if p["geo"]),
         "info_box": info_box(Path(rel).stem, root) if rel.startswith("neighbourhoods/") else "",
         **{f"info_box_{pid}": info_box(pid, root, level=3) for pid, p in PLACES.items() if p["summary"]},
+        "photo_credits": photo_credits_html(),
         "img_hero": img("hero", root, eager=True), "img_card_history": img("card-history", root),
         "img_card_neighbourhoods": img("card-neighbourhoods", root), "img_card_outdoors": img("card-outdoors", root),
         "img_post": img(post["img"], root, eager=True) if post else "",

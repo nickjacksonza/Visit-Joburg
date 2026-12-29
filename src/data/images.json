@@ -10,60 +10,119 @@
       1200
     ],
     "text": "Johannesburg Skyline",
-    "alt": "Placeholder image for the Johannesburg skyline",
-    "sizes": "(min-width: 56em) 470px, calc(100vw - 2rem)"
+    "alt": "The Hillbrow Tower rising above the high-rise flats of central Johannesburg, under a blue sky with white clouds",
+    "sizes": "(min-width: 56em) 470px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://images.unsplash.com/photo-1602578984228-c98a9b995f3e",
+      "page": "https://unsplash.com/photos/city-skyline-under-blue-and-white-cloudy-sky-during-daytime-ybjhQsdXxzY",
+      "by": "Tebogo Losaba",
+      "profile": "https://unsplash.com/@tebophotos",
+      "site": "Unsplash",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
   },
   {
     "name": "card-history",
     "dir": "",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "History",
-    "alt": "Placeholder image for history in Johannesburg",
-    "sizes": "(min-width: 48em) 450px, calc(100vw - 2rem)"
+    "alt": "A paved walkway at the Apartheid Museum, with tall mirrored panels that show life-size photos of people seen from behind",
+    "sizes": "(min-width: 48em) 450px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://images.unsplash.com/photo-1604614948385-51f6a414145a",
+      "page": "https://unsplash.com/photos/people-walking-on-sidewalk-during-daytime-IR-64Oe8S7A",
+      "by": "Michael Schofield",
+      "profile": "https://unsplash.com/@coachpotatoes",
+      "site": "Unsplash",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
   },
   {
     "name": "card-neighbourhoods",
     "dir": "",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Neighbourhoods",
-    "alt": "Placeholder image for neighbourhoods in Johannesburg",
-    "sizes": "(min-width: 48em) 450px, calc(100vw - 2rem)"
+    "alt": "Brick buildings and tower blocks in Johannesburg's city centre, lit by a golden sunset",
+    "sizes": "(min-width: 48em) 450px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://images.unsplash.com/photo-1636706519609-988babca3dd5",
+      "page": "https://unsplash.com/photos/_h-L45TSmGM",
+      "by": "Simon Hurry",
+      "profile": "https://unsplash.com/@bullterriere",
+      "site": "Unsplash",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
   },
   {
     "name": "card-outdoors",
     "dir": "",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Outdoors",
-    "alt": "Placeholder image for outdoors in Johannesburg",
-    "sizes": "(min-width: 48em) 450px, calc(100vw - 2rem)"
+    "alt": "People rowing small boats on Zoo Lake, with autumn trees and city towers behind",
+    "sizes": "(min-width: 48em) 450px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://images.unsplash.com/photo-1787496774221-16c9904622ce",
+      "page": "https://unsplash.com/photos/people-in-rowboats-on-lake-hHY6J25HSMI",
+      "by": "Yikai Sun",
+      "profile": "https://unsplash.com/@yikaisun_0831",
+      "site": "Unsplash",
+      "focus": [
+        0.5,
+        0.86
+      ]
+    }
   },
   {
     "name": "attr-apartheid-museum",
     "dir": "attractions",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Apartheid Museum",
-    "alt": "Placeholder image for Apartheid Museum",
-    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)"
+    "alt": "A paved walkway at the Apartheid Museum, with tall mirrored panels that show life-size photos of people seen from behind",
+    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://images.unsplash.com/photo-1604614948385-51f6a414145a",
+      "page": "https://unsplash.com/photos/people-walking-on-sidewalk-during-daytime-IR-64Oe8S7A",
+      "by": "Michael Schofield",
+      "profile": "https://unsplash.com/@coachpotatoes",
+      "site": "Unsplash",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
   },
   {
     "name": "attr-constitution-hill",
@@ -167,8 +226,19 @@
       1200
     ],
     "text": "Your First Day",
-    "alt": "Placeholder image for a first day in Johannesburg",
-    "sizes": "(min-width: 60rem) 928px, calc(100vw - 2rem)"
+    "alt": "The Hillbrow Tower and the Johannesburg skyline above leafy streets, under a dark blue sky",
+    "sizes": "(min-width: 60rem) 928px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://images.unsplash.com/photo-1654575998971-4f467c8a89c1",
+      "page": "https://unsplash.com/photos/a-view-of-a-city-with-tall-buildings-LuiwD6fnKM8",
+      "by": "Simon Hurry",
+      "profile": "https://unsplash.com/@bullterriere",
+      "site": "Unsplash",
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
   },
   {
     "name": "attr-mandela-house",
@@ -186,27 +256,51 @@
   {
     "name": "attr-zoo-lake",
     "dir": "attractions",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Zoo Lake",
-    "alt": "Placeholder image for Zoo Lake",
-    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)"
+    "alt": "Rowing boats moored on Zoo Lake, with the fountain and autumn trees behind",
+    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://images.unsplash.com/photo-1787512969105-12d3adcab1a4",
+      "page": "https://unsplash.com/photos/rowboats-on-lake-in-johannesburg-hYU9mgpfgnk",
+      "by": "Yikai Sun",
+      "profile": "https://unsplash.com/@yikaisun_0831",
+      "site": "Unsplash",
+      "focus": [
+        0.5,
+        0.66
+      ]
+    }
   },
   {
     "name": "attr-lion-safari-park",
     "dir": "attractions",
-    "w": 600,
-    "h": 400,
+    "w": 900,
+    "h": 600,
     "widths": [
       320,
-      600
+      600,
+      900
     ],
     "text": "Lion & Safari Park",
-    "alt": "Placeholder image for Lion & Safari Park",
-    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)"
+    "alt": "Close-up of a lioness resting at the Lion and Safari Park",
+    "sizes": "(min-width: 960px) 288px, calc(100vw - 2rem)",
+    "photo": {
+      "file": "https://images.unsplash.com/photo-1764550760818-58fe1253baa0",
+      "page": "https://unsplash.com/photos/U3yXMa7n3lc",
+      "by": "Amanda Swanepoel",
+      "profile": "https://unsplash.com/@amandaswanepoel",
+      "site": "Unsplash",
+      "focus": [
+        0.5,
+        0.13
+      ]
+    }
   }
 ]

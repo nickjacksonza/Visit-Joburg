@@ -24,7 +24,7 @@ A place is defined in one file and referred to everywhere else by `id`. Files in
     python3 tools/check_schema_vocab.py     # schema.org names (needs network)
     node tools/test_editor.js               # after editor or events JSON changes
     cd docs && python3 -m http.server 3057  # preview
-    pip install pillow && python3 tools/make_images.py   # placehold.co WebP/AVIF placeholders into images/
+    pip install pillow && python3 tools/make_images.py [name ...]   # photos and placeholders into images/ as WebP and AVIF
 
 ## Rules
 
@@ -85,6 +85,11 @@ A place is defined in one file and referred to everywhere else by `id`. Files in
 - Braamfontein Spruit Trail (`trail` in the picker and the Area lists panel): `tools/trail.py` (network, standard library only) joins the stretches mapped as the trail in OpenStreetMap, and the paths between them, into `src/map/source/trail.json` with the parks they pass. `build.py` adds it to the web copy of the map as layer `trail`, under the Gautrain; it isn't in `src/map/joburg.svg`. The line shows at every zoom; its parks and their names show only when picked (`trail-on`). Our line is about 32 km and Jozi Trails gives about 37 km for its network, so the note says both. Never trace the line from the Jozi Trails or Trailforks maps.
 - Hills and ridges (`heights` in the picker and the Area lists panel, built into `js/map.js`): every 420 m hexagon stands at its real height, about 9 times taller than life, coloured green (low) to gold (high) with the `--map-low`, `--map-hl-green` and `--map-gold` tokens. `tools/heights.py` (network, `pip install rasterio numpy`) reads the Copernicus GLO-30 survey into `src/map/source/heights.json`; `build.py` turns that into `docs/map/heights.json`, loaded only when someone picks the view. `hills` in `map.json` names the hills, most important first; each label sits on the highest ground within `reach` km (0.5 if not given) and names that don't fit wait for a zoom. The survey includes trees and buildings, so heights are shown as "about". Keep the Copernicus credit in the note.
 - Keep the credit "Base outlines © OpenStreetMap contributors". Public map services (Google Maps, OpenStreetMap, Wikipedia) may be used to look up an address or a place's position; record where it came from in `geo_source`. Never trace or copy shapes, artwork or tiles from someone else's map.
+
+## Photos
+
+- `src/data/images.json` lists every image. A real photo has `photo`: `file` (the original's address), `page`, `by`, `profile`, `site` and `focus` (where the crop centres, across and down, 0 to 1). `tools/make_images.py` downloads the original, crops it and writes each width as WebP and AVIF. An entry without `photo` is a placehold.co placeholder.
+- Use only photos whose licence allows it (free Unsplash or Pexels photos; never Unsplash+), and whose own page says they show the place. Never use a stand-in for a named attraction. `alt` describes what is in the picture. Credits show on the About page, built from the same data.
 
 ## Content
 
