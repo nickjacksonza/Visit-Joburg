@@ -257,8 +257,9 @@ def regular_when(e):
 
 
 def regular_li(e, root):
+    pause = f'<p class="when" data-end="{e["back"]}">On a break until {day_name(datetime.date.fromisoformat(e["back"]))}</p>' if e.get("back", "") >= datetime.date.today().isoformat() else ""
     return (f'<li id="{e["id"]}" data-ev="{e["id"]}"><h3>{esc(e["name"])}</h3><p class="when">{regular_when(e)}, {esc(e["time"][0].lower() + e["time"][1:])}</p>'
-            f'<p class="soft">{esc(e["where"])}. {esc(e["cost"])}</p><p>{esc(e["description"])}</p><div class="row">{map_btn(e, root)}{event_link(e)}</div></li>')
+            f'{pause}<p class="soft">{esc(e["where"])}. {esc(e["cost"])}</p><p>{esc(e["description"])}</p><div class="row">{map_btn(e, root)}{event_link(e)}</div></li>')
 
 
 def on_here(ids, root):
@@ -685,7 +686,7 @@ def write_data(out):
                 x["page"] = 1
             pls.append(x)
     evs = [{"id": e["id"], "n": e["name"], "from": e["start"][:10], "to": e["end"][:10], **({"days": e["days"]} if e.get("days") else {}), **({"at": e["at"]} if e.get("at") else {})} for e in B["upcoming_events"]()]
-    evs += [{"id": e["id"], "n": e["name"], **{k: e[k] for k in ("weekly", "monthly", "skip_months", "at") if e.get(k)}} for e in REGULAR["events"]]
+    evs += [{"id": e["id"], "n": e["name"], **{k: e[k] for k in ("weekly", "monthly", "skip_months", "back", "at") if e.get(k)}} for e in REGULAR["events"]]
     trs = [{"id": t["id"], "n": t["name"], "u": t["url"], "l": t["length"], "days": t["days"] or [], "places": t["places"]} for t in TOURS["tours"]]
     dump("guide.json", {"areas": ars, "places": pls, "events": evs, "tours": trs, "days": [{k: d[k] for k in ("id", "name", "stops", "start", "weekday")} for d in DAYPLANS],
                         "pages": [[m["name"], f'things-to-do/{m["id"]}.html', "Mood", " ".join(m.get("tags", []))] for m in MOODS + extra_lists()]

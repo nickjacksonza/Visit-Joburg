@@ -113,7 +113,7 @@ A place is defined in one file and referred to everywhere else by `id`. Files in
 ## Content
 
 - Facts about places must be checkable and slow to change. Do not list opening hours or prices for attractions; tell visitors to check with the place. Closing days are the exception, because the planner needs them, and each links to its source.
-- Every event links to a page where its date can be checked. When you recheck the listings, update `checked` in `regular-events.json`.
+- Every event links to a page where its date can be checked. A regular event on a break gets `back`, the date it starts again. When you recheck the listings, update `checked` in `regular-events.json`.
 - Never invent reviews, ratings, awards or events. The site is not an official tourism body and must not suggest it is.
 - Attractions use `TouristAttraction`, with a second type (`Museum`, `Park`, `LandmarksOrHistoricalBuildings`) when one fits. All places link to the `TouristDestination` node by `@id`.
 

@@ -38,7 +38,7 @@ function plus(s,n){return new Date(+noon(s)+n*864e5).toISOString().slice(0,10);}
 function fmt(s,o){o.timeZone='UTC';return new Intl.DateTimeFormat('en-GB',o).format(noon(s));}
 function long(s){return fmt(s,{weekday:'long',day:'numeric',month:'long'});}
 function runs(e,s){
-var d=noon(s),w=d.getUTCDay();
+var d=noon(s),w=d.getUTCDay();if(e.back&&s<e.back)return false;
 if(e.weekly)return e.weekly.indexOf(w)>=0;
 if(e.monthly)return w===e.monthly[0]&&Math.ceil(d.getUTCDate()/7)===e.monthly[1]&&(e.skip_months||[]).indexOf(d.getUTCMonth()+1)<0;
 return s>=e.from&&s<=e.to&&(!e.days||e.days.indexOf(w)>=0);
