@@ -30,7 +30,7 @@ import colorsys, json, math, sys
 from pathlib import Path
 from shapely.geometry import MultiPoint, Point, mapping, shape
 from shapely.geometry import LineString, MultiLineString
-from shapely.ops import linemerge, unary_union, voronoi_diagram
+from shapely.ops import linemerge, substring, unary_union, voronoi_diagram
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "src" / "data" / "neighbourhoods.json").read_text(encoding="utf-8"))
@@ -240,7 +240,9 @@ def wheel(x, y):
     dx, dy = x - _cbx, y - _cby
     bearing = (math.degrees(math.atan2(dx, -dy)) + 360) % 360
     k = min(1.0, math.hypot(dx, dy) / 14)
-    r, g, b = colorsys.hls_to_rgb(bearing / 360, 0.80 - 0.22 * k, 0.08 + 0.72 * k)
+    # Yellow, green and turquoise look far brighter than red or violet at the same strength, so they are toned down.
+    t = max(0.0, min(1.0, (bearing - 30) / 30, (215 - bearing) / 35)) * k
+    r, g, b = colorsys.hls_to_rgb(bearing / 360, 0.80 - 0.22 * k - 0.07 * t, 0.08 + 0.72 * k - 0.27 * t)
     return "#" + "".join(f"{round(v * 255):02x}" for v in (r, g, b))
 
 
@@ -261,7 +263,7 @@ svg.append("</g>")
 
 svg.append('<g id="hexes">')
 for p in areas:  # one group per area, one hexagon each, coloured by the wheel; the forest shows through the gaps
-    hx = "".join(f'<path d="M{" L".join(f"{(x - ox) * UNIT:.1f},{(y - oy) * UNIT:.1f}" for x, y in hexagon(cx, cy, HEX_KM * 0.94))}Z" fill="{wheel(cx, cy)}"/>'
+    hx = "".join(f'<path d="M{" L".join(f"{(x - ox) * UNIT:.2f},{(y - oy) * UNIT:.2f}" for x, y in hexagon(cx, cy, HEX_KM * 0.94))}Z" fill="{wheel(cx, cy)}"/>'
                  for cx, cy in hex_of[p["id"]])
     svg.append(f'<g id="hex-{p["id"]}" data-place="{p["id"]}">{hx}</g>')
 svg.append("</g>")
@@ -278,75 +280,192 @@ svg.append("</g>")
 
 
 
-def road_d(pieces):
-    """A compact path for a road made of many short pieces: points rounded to the map's grid (1 unit = 100 m, which also
-    closes gaps under 100 m), pieces that meet end to end chained into one line, repeated pieces dropped, and relative
-    coordinates. Every piece is kept, so the road has no holes where OpenStreetMap splits it into short ways."""
-    lines, seen = [], set()
-    for q in pieces:
-        pts = []
-        for x, y in q.coords:
-            pt = (round((x - ox) * UNIT), round((y - oy) * UNIT))
-            if not pts or pts[-1] != pt:
-                pts.append(pt)
-        key = tuple(pts)
-        if len(pts) < 2 or key in seen or key[::-1] in seen:
+# Roads run in straight lines from hexagon corner to hexagon corner, on the 420 m grid, so they look like part of the
+# hexagon map. A road moves a few hundred metres at most (printed at the end); street close-ups show the true streets.
+RCORNER = HEX_KM_REGION or HEX_KM
+_gx, _gy = (lambda b: (b[0] - math.sqrt(3) * RCORNER, b[1] - 1.5 * RCORNER))(unary_union(list(shapes.values())).bounds)
+_net, _moved = [], []   # lines drawn so far, biggest roads first; how far each road moved
+
+
+def corner(x, y):
+    """The nearest corner of a 420 m hexagon (the same grid as build_level)."""
+    w, best = math.sqrt(3) * RCORNER, None
+    row = round((y - _gy) / (1.5 * RCORNER))
+    for r in (row - 1, row, row + 1):
+        x0 = _gx + (w / 2 if r % 2 else 0)
+        col = round((x - x0) / w)
+        for c in (col - 1, col, col + 1):
+            for q in hexagon(x0 + c * w, _gy + r * 1.5 * RCORNER, RCORNER):
+                d = math.hypot(q[0] - x, q[1] - y)
+                if best is None or d < best[0] - 1e-9:
+                    best = (d, (round(q[0], 3), round(q[1], 3)))
+    return best[1]
+
+
+def shortest(graph, starts):
+    """Distance from the nearest start to every point that can be reached, and the step before each."""
+    import heapq
+    dist, prev, heap = {n: 0 for n in starts}, {}, [(0, n) for n in starts]
+    while heap:
+        d, n = heapq.heappop(heap)
+        if d > dist[n]:
             continue
-        seen.add(key)
-        lines.append(pts)
-    ends = {}
-    for i, l in enumerate(lines):
-        ends.setdefault(l[0], []).append(i)
-        ends.setdefault(l[-1], []).append(i)
-    used, chains = set(), []
-    for i in range(len(lines)):
-        if i in used:
+        for m, e in graph[n].items():
+            if d + e < dist.get(m, 1e9):
+                dist[m], prev[m] = d + e, n
+                heapq.heappush(heap, (d + e, m))
+    return dist, prev
+
+
+def walk(prev, n):
+    out = [n]
+    while out[-1] in prev:
+        out.append(prev[out[-1]])
+    return out
+
+
+def hex_road(pieces, merge_with=(), straight=1.5):
+    """One road as a few lines between hexagon corners. The road's pieces become steps between corners, gaps under 1.2 km
+    where OpenStreetMap changes the road's name or type are closed, and two carriageways become one line. Branches
+    shorter than about 700 m are left out. Stretches beside a line in merge_with are left out too, so close parallel
+    streets share a line. straight is how far, in hexagon sides, a corner may lie off a line and still be skipped: higher
+    gives longer straights."""
+    graph = {}
+    def link(a, b):
+        if a != b:
+            graph.setdefault(a, {})[b] = graph.setdefault(b, {})[a] = math.dist(a, b)
+    for g in pieces:
+        seq = [corner(*g.interpolate(t).coords[0]) for t in [k * RCORNER / 4 for k in range(int(g.length / (RCORNER / 4)) + 1)] + [g.length]]
+        graph.setdefault(seq[0], {})
+        for a, b in zip(seq, seq[1:]):
+            link(a, b)
+    nodes, group = sorted(graph), {}
+    def find(n):
+        while group.get(n, n) != n:
+            n = group[n]
+        return n
+    for a in nodes:
+        for b in graph[a]:
+            group[find(a)] = find(b)
+    for d, a, b in sorted((math.dist(a, b), a, b) for k, a in enumerate(nodes) for b in nodes[k + 1:] if abs(a[0] - b[0]) < 1.2 and abs(a[1] - b[1]) < 1.2):
+        if d <= 1.2 and find(a) != find(b):
+            group[find(a)] = find(b)
+            link(a, b)
+    comps = {}
+    for n in nodes:
+        comps.setdefault(find(n), []).append(n)
+    paths = []
+    for comp in comps.values():
+        far = max(sorted(comp), key=shortest(graph, [comp[0]])[0].get)
+        dist, prev = shortest(graph, [far])
+        tip = max(sorted(comp), key=dist.get)
+        if dist[tip] < 0.7 and len(comps) > 1:
             continue
-        used.add(i)
-        chain = list(lines[i])
-        for end in (0, 1):  # grow the chain forward, then (reversed) the other way
-            while True:
-                tip = chain[-1]
-                nxt = next((j for j in ends.get(tip, []) if j not in used), None)
-                if nxt is None:
-                    break
-                used.add(nxt)
-                l = lines[nxt]
-                chain += (l[1:] if l[0] == tip else l[::-1][1:])
-            chain.reverse()
-        chains.append(chain)
+        found = [walk(prev, tip)]
+        while len(found) < 8:  # branches, such as a road that forks
+            on = sorted({n for p in found for n in p})
+            lines = unary_union([LineString(p) for p in found if len(p) > 1]) if dist[tip] else Point(tip)
+            away = [n for n in sorted(comp) if lines.distance(Point(n)) > 3 * RCORNER]
+            if not away:
+                break
+            d2, p2 = shortest(graph, on)
+            found.append(walk(p2, max(away, key=d2.get)))
+        paths += [p for p in found if len(p) > 1]
+    if merge_with:
+        near = unary_union(list(merge_with))
+        kept = []
+        for p in paths:
+            run = []
+            for n in p + [None]:
+                if n is not None and near.distance(Point(n)) > 1.3 * RCORNER:
+                    run.append(n)
+                elif run:
+                    kept.append(run)
+                    run = []
+        paths = [p for p in kept if len(p) > 1 and LineString(p).length > 0.7]
+    return [list(LineString(p).simplify(straight * RCORNER).coords) for p in paths]
+
+
+def join_ends(paths):
+    """End a road on the road it meets: carry a loose end up to 800 m on, or cut a stub that sticks out past the crossing."""
+    for p in paths:
+        for tip in (0, -1):
+            line = LineString(p)
+            hits = [line.project(q) for l in _net for q in getattr(line.intersection(l), "geoms", [line.intersection(l)]) if q.geom_type == "Point" and not q.is_empty]
+            stub = [t for t in hits if 0.001 < (t if tip == 0 else line.length - t) < 0.6]
+            if stub:
+                at = max(stub) if tip == 0 else min(stub)
+                p[:] = list(substring(line, at, line.length).coords if tip == 0 else substring(line, 0, at).coords)
+        for tip in (0, -1):
+            line, end = LineString(p), Point(p[tip])
+            near = min((l for l in _net if l.distance(end) < 0.8), key=lambda l: l.distance(end), default=None)
+            if near is None or near.distance(line) < 1e-6:
+                continue
+            q = near.interpolate(near.project(end)).coords[0]
+            p.insert(0, q) if tip == 0 else p.append(q)
+    return paths
+
+
+def road_line(pieces, merge_with=(), straight=1.5):
+    """The road's lines on the grid, remembered so later roads can join them. Returns the SVG path and the lines."""
+    paths = join_ends(hex_road(pieces, merge_with, straight))
+    lines = [LineString(p) for p in paths]
+    _net.extend(lines)
+    if lines:
+        whole = unary_union(lines)
+        _moved.extend(whole.distance(g.interpolate(0.5, normalized=True)) for g in pieces)
+    return " ".join("M" + " L".join(f"{(x - ox) * UNIT:.2f},{(y - oy) * UNIT:.2f}" for x, y in p) for p in paths), lines
+
+
+def true_longest(r):
+    """The longest unbroken stretch of the true road, for placing its sign."""
+    m = linemerge(unary_union(road_pieces(r)))
+    return max(m.geoms if hasattr(m, "geoms") else [m], key=lambda s: s.length)
+
+
+def longest_straight(lines):
+    return max((LineString(s) for l in lines for s in zip(l.coords, l.coords[1:])), key=lambda s: s.length)
+
+
+_frame = shape({"type": "Polygon", "coordinates": [[(ox, oy), (ox + W / UNIT, oy), (ox + W / UNIT, oy + H / UNIT), (ox, oy + H / UNIT), (ox, oy)]]})
+
+
+def road_pieces(r):
     out = []
-    for c in chains:
-        out.append(f"M{c[0][0]},{c[0][1]}l" + " ".join(f"{b[0] - a[0]},{b[1] - a[1]}" for a, b in zip(c, c[1:])))
-    return " ".join(out)
+    for seg in r["segments"]:
+        g = proj_geom(seg)
+        if g is not None:
+            g = g.intersection(_frame)
+            out += [q for q in (g.geoms if hasattr(g, "geoms") else [g]) if q.geom_type == "LineString" and q.length > 0.02]
+    return out
+
+
+# The ring road is placed first, so every other road joins it, but it is drawn further down, on top of them.
+_roads = ROOT / "src" / "map" / "source" / "roads.json"
+RING_LINES = {}
+if _roads.exists():
+    ROADS = json.loads(_roads.read_text(encoding="utf-8"))
+    for key, r in ROADS.items():
+        RING_LINES[key] = road_line(road_pieces(r))
 
 
 # Other freeways and main roads, under the ring road so the ring stays the most prominent line.
 _main = ROOT / "src" / "map" / "source" / "main_roads.json"
 if _main.exists():
     MR = json.loads(_main.read_text(encoding="utf-8"))
-    _frame = shape({"type": "Polygon", "coordinates": [[(ox, oy), (ox + W / UNIT, oy), (ox + W / UNIT, oy + H / UNIT), (ox, oy + H / UNIT), (ox, oy)]]})
-    drawn = []
-    for key, r in MR.items():
-        parts = []
-        for seg in r["segments"]:
-            g = proj_geom(seg)
-            if g is not None:
-                parts += list(g.geoms) if g.geom_type == "MultiLineString" else [g]
-        if not parts:
+    drawn, streets = [], []
+    for key, r in sorted(MR.items(), key=lambda kv: ("freeway", "main", "street").index(kv[1]["kind"])):
+        d, lines = road_line(road_pieces(r), *((streets, 1) if r["kind"] == "street" else ()))
+        if not lines:
             continue
-        # Every piece is drawn as it is, so the road has no holes where OpenStreetMap splits it into short ways. The
-        # merged line is used only to find the longest stretch, where the name goes.
-        merged = linemerge(unary_union(parts)).intersection(_frame).simplify(0.05)
-        merged_segs = [s for s in (merged.geoms if hasattr(merged, "geoms") else [merged]) if s.geom_type == "LineString"]
-        pieces = []
-        for g in parts:
-            c = g.intersection(_frame).simplify(0.05)
-            pieces += [q for q in (c.geoms if hasattr(c, "geoms") else [c]) if q.geom_type == "LineString" and q.length > 0.02]
-        if not pieces or not merged_segs:
-            continue
-        d = road_d(pieces)
-        drawn.append((key, r, d, max(merged_segs, key=lambda s: s.length)))
+        if r["kind"] == "street":
+            streets += lines
+        if r["kind"] == "freeway":  # its sign: the middle of the true road, moved on to the line
+            at = unary_union(lines)
+            m = at.interpolate(at.project(true_longest(r).interpolate(0.5, normalized=True))) if at.geom_type == "LineString" else at.centroid
+            drawn.append((key, r, d, LineString([m, m])))
+        else:
+            drawn.append((key, r, d, longest_straight(lines)))
     svg.append('<g id="main-roads">')
     for key, r, d, _ in drawn:  # inner-city and Soweto streets: thinner, under the main roads
         if r["kind"] == "street":
@@ -370,7 +489,7 @@ if _main.exists():
             ang -= 180 if ang > 0 else -180
         m = longest.interpolate(0.5, normalized=True)
         mx, my = (m.x - ox) * UNIT, (m.y - oy) * UNIT
-        svg.append(f'<text id="road-label-{key}" class="rl" display="none" x="{mx:.0f}" y="{my + 3:.0f}" transform="rotate({ang:.0f} {mx:.0f} {my:.0f})" font-family="Inter, Arial, sans-serif" font-size="{fs}" '
+        svg.append(f'<text id="road-label-{key}" class="rl" display="none" x="{mx:.1f}" y="{my:.1f}" dy=".35em" transform="rotate({ang:.0f} {mx:.1f} {my:.1f})" font-family="Inter, Arial, sans-serif" font-size="{fs}" '
                    f'font-weight="700" text-anchor="middle" fill="{PAPER}" stroke="{FOREST_DARK}" stroke-width="{fs * 0.31:.1f}" paint-order="stroke">{esc(r["label"])}</text>')
     svg.append("</g>")
     svg.append('<g id="freeways">')
@@ -426,25 +545,12 @@ if _gt.exists():
     svg.append("</g>")
     svg.append("</g>")
 
-_roads = ROOT / "src" / "map" / "source" / "roads.json"
 if _roads.exists():
-    ROADS = json.loads(_roads.read_text(encoding="utf-8"))
-    frame = shape({"type": "Polygon", "coordinates": [[(ox, oy), (ox + W / UNIT, oy), (ox + W / UNIT, oy + H / UNIT), (ox, oy + H / UNIT), (ox, oy)]]})
     lines_d, markers = [], []
     for key, r in ROADS.items():
-        parts = []
-        for seg in r["segments"]:
-            g = proj_geom(seg)
-            parts += list(g.geoms) if g.geom_type == "MultiLineString" else [g]
-        merged = linemerge(unary_union(parts)).intersection(frame).simplify(0.06)
-        segs = list(merged.geoms) if hasattr(merged, "geoms") else [merged]
-        pieces = []  # every piece as it is, so the ring road has no holes where OpenStreetMap splits it into short ways
-        for g in parts:
-            c = g.intersection(frame).simplify(0.06)
-            pieces += [q for q in (c.geoms if hasattr(c, "geoms") else [c]) if q.geom_type == "LineString" and q.length > 0.02]
-        d = road_d(pieces)
+        d, lines = RING_LINES[key]
         lines_d.append((key, r, d))
-        longest = max((s for s in segs if s.geom_type == "LineString"), key=lambda s: s.length)
+        longest = true_longest(r)
         _rd = ROOT / "src" / "map" / "source" / "ring_details.json"
         stops = [Point(proj(j["lng"], j["lat"])) for j in json.loads(_rd.read_text(encoding="utf-8"))["junctions"]] if _rd.exists() else []
         cands = [longest.interpolate(f / 20, normalized=True) for f in range(3, 18)]
@@ -467,6 +573,14 @@ if _roads.exists():
 
 _ring = ROOT / "src" / "map" / "source" / "ring_details.json"
 turnoffs, bridges = [], []
+_ring_line = unary_union([l for _, ls in RING_LINES.values() for l in ls]) if RING_LINES else None
+
+
+def on_ring(x, y):  # the ring road runs on hexagon corners, so its turnoffs and bridges move onto that line
+    q = _ring_line.interpolate(_ring_line.project(Point(x, y))) if _ring_line is not None else Point(x, y)
+    return q.x, q.y
+
+
 if _ring.exists():
     RD = json.loads(_ring.read_text(encoding="utf-8"))
     dist = lambda a, b: math.hypot((a["lng"] - b["lng"]) * KX, (a["lat"] - b["lat"]) * KY)
@@ -492,7 +606,7 @@ if _ring.exists():
     for c in turnoffs:
         pts = c[0].get("_pts", [c[0]])
         lat = sum(q["lat"] for q in pts) / len(pts); lng = sum(q["lng"] for q in pts) / len(pts)
-        x, y = proj(lng, lat)
+        x, y = on_ring(*proj(lng, lat))
         refs, names = exit_label(c)
         slug = lambda s: "-".join("".join(ch if ch.isalnum() else " " for ch in s.lower()).split())
         tid = f'turnoff-{c[0]["road"]}-{refs[0].lower() if refs else (slug(names[0]) if names else "unnamed")}'
@@ -504,13 +618,13 @@ if _ring.exists():
         n = math.hypot(ux, uy) or 1
         lx, ly = x + ux / n * 1.1, y + uy / n * 1.1  # the exit number sits just outside the ring
         sx, sy = (x - ox) * UNIT, (y - oy) * UNIT
-        svg.append(f'<g id="{tid}" data-name="{esc(full)}"><circle cx="{sx:.0f}" cy="{sy:.0f}" r="4" fill="#faf8f4" stroke="#1a1c20" stroke-width="2"/>'
-                   + (f'<text x="{(lx - ox) * UNIT:.0f}" y="{(ly - oy) * UNIT + 3:.0f}" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="{PAPER}" stroke="{FOREST_DARK}" stroke-width="2.5" paint-order="stroke">{esc(refs[0])}</text>' if refs else "")
-                   + "</g>")
+        svg.append(f'<g id="{tid}" data-name="{esc(full)}" transform="translate({sx:.1f} {sy:.1f})"><g><circle r="4" fill="#faf8f4" stroke="#1a1c20" stroke-width="2"/>'
+                   + (f'<text x="{(lx - x) * UNIT:.1f}" y="{(ly - y) * UNIT + 3:.1f}" font-family="Inter, Arial, sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="{PAPER}" stroke="{FOREST_DARK}" stroke-width="2.5" paint-order="stroke" display="none">{esc(refs[0])}</text>' if refs else "")
+                   + "</g></g>")
     svg.append("</g>")
     svg.append('<g id="ring-bridges">')
     for i, b in enumerate(bridges, 1):
-        x, y = proj(b["lng"], b["lat"])
+        x, y = on_ring(*proj(b["lng"], b["lat"]))
         sx, sy = (x - ox) * UNIT, (y - oy) * UNIT
         svg.append(f'<path id="bridge-{b["road"]}-{i}" d="M{sx:.0f},{sy - 3:.0f} L{sx + 3:.0f},{sy:.0f} L{sx:.0f},{sy + 3:.0f} L{sx - 3:.0f},{sy:.0f}Z" fill="#1a1c20"/>')
     svg.append("</g>")
@@ -592,6 +706,7 @@ svg.append("</g>")
 # first zoom level (l1 to l3, tested at LABEL_Z of the map in view) where its name clears the names already shown, and
 # keeps it from there on. Areas that never fit (l4) are named under the pointer only. js/map.js sets z1 to z3 on the map.
 LABEL_Z = (0.5, 0.25, 0.12)
+LABEL_SIZE = 0.8  # names print at this share of their font size (the same number in css/styles.css, #labels text)
 here_n = {}
 for a_ in ATTR:
     here_n[a_.get("area")] = here_n.get(a_.get("area"), 0) + 1
@@ -607,7 +722,8 @@ svg.append("</g>")
 
 def label_box(p, c, z):
     f = 12 if p["major"] else 9
-    w, h = 0.52 * len(p["name"]) * f * 0.55 * z, 1.15 * f * 0.55 * z
+    k = f * LABEL_SIZE * z / UNIT * 1.15  # the letter height in km at this zoom, with a little room round the name
+    w, h = 0.56 * len(p["name"]) * k, 1.2 * k
     return (c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2)
 
 
@@ -717,7 +833,7 @@ if hex_region:  # the region level as its own file, so the map page can load it 
     "areas": {pid: [[round((x - ox) * UNIT, 1), round((y - oy) * UNIT, 1)] for x, y in cs] for pid, cs in hex_of.items()},
     "colours": {pid: [wheel(x, y) for x, y in cs] for pid, cs in hex_of.items()},
     "levels": {"region": {"hex_radius": round(HEX_KM_REGION * UNIT, 2),
-                          "areas": {pid: [[round((x - ox) * UNIT, 1), round((y - oy) * UNIT, 1)] for x, y in cs] for pid, cs in hex_region.items()},
+                          "areas": {pid: [[round((x - ox) * UNIT, 2), round((y - oy) * UNIT, 2)] for x, y in cs] for pid, cs in hex_region.items()},
                           "colours": {pid: [wheel(x, y) for x, y in cs] for pid, cs in hex_region.items()}}} if hex_region else {},
 }, separators=(",", ":")) + "\n", encoding="utf-8")
 
@@ -745,3 +861,6 @@ lines += [f"- {p['name']}: {p['geo_source']}" for p in places if p["id"] in hits
 AUDIT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB), {AUDIT.relative_to(ROOT)}")
 print(f"outlines {sum(v == 'outline' for v in kinds.values())}, rough {sum(v == 'rough' for v in kinds.values())}, missing {len(missing)}")
+if _moved:
+    _moved.sort()
+    print(f"roads moved to hexagon corners: half by under {_moved[len(_moved) // 2] * 1000:.0f} m, 95% by under {_moved[int(len(_moved) * 0.95)] * 1000:.0f} m")

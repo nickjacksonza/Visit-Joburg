@@ -12,6 +12,7 @@ file, plus `src/data/neighbourhoods.json`, `content/area-lists.json` and `src/da
 | `source/roads.json` | The ring road's motorway segments (N1 Western, N3 Eastern and N12 Southern Bypass), fetched with `tools/fetch_map_sources.py --roads`. |
 | `source/ring_details.json` | The ring road's turnoffs (motorway junction points, with name and exit number) and bridges, from OpenStreetMap's main data API with `tools/fetch_map_sources.py --ring`. |
 | `source/gautrain.json` | The Gautrain's stations and its two rail lines, from the owner's GeoJSON file. The lines run straight from station to station, so they show the order of stops, not the true track. The file's bus routes (schematic loops) are left out. |
+| `source/streets-<id>.json` | Streets, buildings, parks and water for a street close-up, from OpenStreetMap with `tools/closeups.py`, in hundred-thousandths of a degree from the box's south-west corner. The boxes are in `src/data/map.json`. |
 | `joburg.svg` | The map, drawn by `tools/make_map.py` from every area and attraction with a position (`geo` in `src/data/neighbourhoods.json` and `attractions.json`), with arrows to places outside the city. 1 km = 10 units. Do not edit by hand: redraw it. The site reads this file. |
 | `audit.md` | Outlines found, places still without a position, the ring road turnoffs to check, and where each position came from. |
 
@@ -30,6 +31,7 @@ Every shape's `id` is the place's `id` in `neighbourhoods.json`, for example `fo
 - `ring-turnoffs` has one stop per interchange, `turnoff-<road>-<exit number>` (for example `turnoff-n1-100`), showing
   the exit number. The full name is in `data-name` in the SVG. Both directions of traffic are merged into one stop.
   `ring-bridges` marks the bridges on the ring road, `bridge-<road>-<n>`. `audit.md` lists every turnoff to check.
+- Roads, freeways and the ring road run in straight lines between corners of the 420 m hexagons (`hex_road` in `tools/make_map.py`).
 - `main-roads` holds the main roads (`road-<key>`, white over a dark casing, name along the road as `road-label-<key>`)
   and, thinner and underneath, the inner-city and Soweto streets: Commissioner, Main, Kerk and Smit Streets, Albertina
   Sisulu Road and Vilakazi Street. Their names crowd at city scale, so they are for the Central and Soweto views.

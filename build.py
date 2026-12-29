@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "tools"))
+import closeups  # noqa: E402
 from html2md import main_to_markdown  # noqa: E402
 from minify import minify_css, minify_js  # noqa: E402
 
@@ -598,6 +599,8 @@ def url_for(rel):
 MAP_SRC = SRC / "map" / "joburg.svg"
 SVG_NS = "http://www.w3.org/2000/svg"
 MAP_CREDIT = json.loads((SRC / "data" / "map.json").read_text(encoding="utf-8"))["credit"]
+MAP_PROJ = json.loads((SRC / "map" / "hexes.json").read_text(encoding="utf-8"))["projection"]
+CLOSEUPS = [c for c in json.loads((SRC / "data" / "map.json").read_text(encoding="utf-8")).get("closeups", []) if closeups.path_of(c["id"]).exists()]
 MAP = (0, 0, [])
 
 
@@ -623,6 +626,8 @@ def build_map():
         data = {"r": round(reg["hex_radius"] * 0.95, 2),
                 "areas": {pid: [[x, y, c[1:]] for (x, y), c in zip(cs, reg["colours"][pid])] for pid, cs in reg["areas"].items()}}
         (out / "region.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
+    for c in CLOSEUPS:  # streets and buildings of a few areas, loaded only when a visitor zooms right in there
+        (out / f"streets-{c['id']}.json").write_text(json.dumps(closeups.web(c, MAP_PROJ), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     hexes = tree.find(f"{{{SVG_NS}}}g[@id='hexes']")
     ids = [g.get("id")[4:] for g in hexes] if hexes is not None else []
     w, h = (round(float(x)) for x in tree.get("viewBox").split()[2:])
@@ -645,6 +650,14 @@ def map_html(root):
         opts.append(f'<optgroup label="Popular areas">{"".join(popular)}</optgroup>')
     if (SRC / "map" / "source" / "gautrain.json").exists():  # the hexagons that hold a Gautrain station, raised in a gold to purple gradient
         opts.append(f'<optgroup label="Transport"><option value="gautrain" data-name="Gautrain stations" data-href="{root}gautrain.html">Gautrain stations</option></optgroup>')
+    if CLOSEUPS:
+        o = ""
+        for c in CLOSEUPS:
+            w0, s0, e0, n0 = c["bbox"]
+            here = sorted(PLACES[i]["name"] for i in ids if PLACES[i]["geo"] and w0 < PLACES[i]["geo"]["lng"] < e0 and s0 < PLACES[i]["geo"]["lat"] < n0)
+            o += (f'<option value="streets:{c["id"]}" data-name="{esc(c["name"])}" data-box="{" ".join(map(str, closeups.box(c, MAP_PROJ)))}" '
+                  f'data-around="{esc(", ".join(here))}">{esc(c["name"])} streets</option>')
+        opts.append(f'<optgroup label="Street close-ups">{o}</optgroup>')
     panel = "".join(f'<li><button type="button" class="map-list hl-{l["colour"]}" data-list="group:{l["id"]}" {attrs}>{esc(l["name"])}</button></li>'
                     for l, attrs in lists if l["panel"])
     if (SRC / "map" / "source" / "gautrain.json").exists():
@@ -665,7 +678,7 @@ def map_html(root):
         "map_figure": f'<figure class="map" id="map"><img src="{root}map/joburg.svg" width="{w}" height="{h}" loading="lazy" decoding="async" '
                       f'alt="Map of Johannesburg: the main suburbs shaded in hexagons, with the ring road of the N1, N3 and N12 around the city, the main roads and the Gautrain line.">'
                       f'<div class="map-zoom" role="group" aria-label="Zoom the map" hidden><button type="button" id="map-zoom-in" aria-label="Zoom in">+</button><button type="button" id="map-zoom-out" aria-label="Zoom out">&minus;</button></div>'
-                      f'<figcaption>Shapes are approximate. The orange line is the Gautrain. Icons in the hexagons mark attractions. {esc(MAP_CREDIT)}.</figcaption></figure>'
+                      f'<figcaption>Shapes are approximate, and roads are straightened to fit the hexagons. The orange line is the Gautrain. Icons in the hexagons mark attractions. {esc(MAP_CREDIT)}.</figcaption></figure>'
                       f'<script src="{root}js/map.js?v={VERSIONS["map_js"]}" defer></script>'}
 
 
