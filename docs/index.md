@@ -39,26 +39,34 @@ Real streets and buildings for the four parts of the city visitors use most.
 - Rock art, the Constitutional Court and a show in Newtown. Use a guide or a driver between stops.
 - [Origins Centre](https://example.com/places/origins-centre.html), [Constitution Hill](https://example.com/places/constitution-hill.html), [Nelson Mandela Bridge](https://example.com/places/nelson-mandela-bridge.html), [Market Theatre](https://example.com/places/market-theatre.html)
 
+## See Joburg with a local guide
+
+- [**Ponte Tower Experience**Every day, about 90 minutes. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/ponte-tower-experience-johannesburg-tour/)
+- [**Soweto walking tour**Every day, three hours. Starts at Vilakazi Street, Orlando West.](https://dlalanje.org/book-tour/amazing-soweto-tour-with-a-local/)
+- [**Ultimate Joburg full-day tour**Every day, about eight hours. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/ultimate-joburg-full-day-tour/)
+
+Tours by Dlala Nje, our first choice. Book on their site. [How we’re connected](https://example.com/about.html#dlala-nje). [See all their tours](https://example.com/tours.html).
+
 ## On next in Johannesburg
 
 ### Festival of Lights
 
-- 31 December 2026 to 3 January 2027, from 19:00
+- 2 January to 3 January 2027, from 19:00
 - [Johannesburg Zoo](https://example.com/places/johannesburg-zoo.html), Saxonwold. From R75
 - The zoo lawns lit up after dark, with live music and dance.
-- [Check before you go: Festival of Lights](https://www.sowetotheatre.com/)
-### The Queen Show, Mzansi Ballet
+- [Check before you go: Festival of Lights](https://www.joburgtheatre.com/festival-of-lights-at-joburg-zoo/)
+### Planetarium shows at the Wits Digital Dome
 
-- 13 January to 31 January 2027, from 19:30
-- [Pieter Toerien Main Theatre, Montecasino](https://example.com/places/montecasino.html), Fourways. From R200
-- Ballet set to the songs of Queen. Evening and matinee shows from Wednesday to Sunday, so check the time for your day.
-- [Check before you go: The Queen Show, Mzansi Ballet](https://www.citizen.co.za/lifestyle/entertainment/what-to-do-here-are-joburgs-best-theatre-productions-running-from-january-2027/)
-### Rugby: Lions v Exeter Chiefs
+- 8 January to 30 January 2027, from 19:00
+- Wits Anglo American Digital Dome, Yale Road, Braamfontein. Price not listed
+- Space films on a 360-degree screen, on Friday evenings and Saturdays. See the Dome’s page for each day’s shows.
+- [Check before you go: Planetarium shows at the Wits Digital Dome](https://digitaldome.wits.ac.za/)
+### Football: Kaizer Chiefs v Durban City
 
-- Saturday 16 January 2027, 15:00 to 17:00
-- [Ellis Park Stadium](https://example.com/places/ellis-park-stadium.html), Ellis Park. From R70
-- The home side at the ground that hosted the 1995 World Cup final.
-- [Check before you go: Rugby: Lions v Exeter Chiefs](https://saeventfind.co.za/locations/johannesburg)
+- Sunday 10 January 2027, 18:00 to 20:00
+- [FNB Stadium](https://example.com/places/soccer-city.html), Nasrec. Price not listed
+- A Betway Premiership match at the stadium that hosted the 2010 World Cup final.
+- [Check before you go: Football: Kaizer Chiefs v Durban City](https://stadiummanagement.co.za/event_category/fnb-stadium/)
 
 [See what’s on by date](https://example.com/events.html)
 
@@ -81,7 +89,7 @@ Johannesburg is often a stop on the way to somewhere else. These are the reasons
 
 1. Give the city two or three days. Add one for the [Cradle of Humankind](https://example.com/places/cradle-of-humankind.html) or Pretoria.
 2. Stay close to the Gautrain, in [Rosebank](https://example.com/neighbourhoods/rosebank.html) or [Sandton](https://example.com/neighbourhoods/sandton.html), for an easy first trip.
-3. Book a local guide for Soweto and Town. Guides know the stories and the streets.
+3. Book [a local guide](https://example.com/tours.html) for Soweto and Town. Guides know the stories and the streets.
 4. Ride instead of walking after dark, and keep your phone out of sight on the street.
 
 ## Questions about visiting Johannesburg
@@ -105,6 +113,10 @@ Two or three days covers the main museums, Soweto and one or two neighbourhoods.
 ### Is Johannesburg safe for visitors?
 
 Most visits pass without trouble if you take sensible care. Use ride-hailing or the Gautrain instead of walking at night, keep phones and bags out of sight, and go with a local guide in areas you do not know.
+
+### Should I book a guided tour in Johannesburg?
+
+Yes, for Town, Hillbrow, Yeoville and Soweto. A local guide knows the streets and the stories. We recommend Dlala Nje first. It runs walking tours from Ponte City and in Soweto. The person who runs this site is an unpaid member of its advisory board.
 
 ### Do I need a car in Johannesburg?
 

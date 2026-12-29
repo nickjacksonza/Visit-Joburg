@@ -20,10 +20,10 @@ Hours and prices change, so check with the place before you go.
 
 ### Festival of Lights
 
-- 31 December 2026 to 3 January 2027, from 19:00
+- 2 January to 3 January 2027, from 19:00
 - [Johannesburg Zoo](https://example.com/places/johannesburg-zoo.html), Saxonwold. From R75
 - The zoo lawns lit up after dark, with live music and dance.
-- [Check before you go: Festival of Lights](https://www.sowetotheatre.com/)
+- [Check before you go: Festival of Lights](https://www.joburgtheatre.com/festival-of-lights-at-joburg-zoo/)
 
 ## Closest to it
 

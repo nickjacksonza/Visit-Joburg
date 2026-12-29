@@ -11,7 +11,7 @@ We haven’t written about Southcrest yet. Here is what’s closest.
 - [The Glen**5.9 km away, in Oakdene](https://example.com/places/the-glen.html)
 - [Ellis Park Stadium**7.8 km away, in Yeoville](https://example.com/places/ellis-park-stadium.html)
 - [Eastgate**8.3 km away, in Bedfordview](https://example.com/places/eastgate.html)
-- [Market Theatre**9.6 km away, in Newtown](https://example.com/places/market-theatre.html)
+- [Ponte City**8.7 km away, in Berea](https://example.com/places/ponte-city.html)
 
 ## Nearest Gautrain
 

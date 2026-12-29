@@ -422,7 +422,7 @@ def event_node(e, url):
 def graph(page):
     url, kind = page["canonical"], page.get("kind", "page")
     wp_type = {"about": "AboutPage", "contact": "ContactPage", "blog": "CollectionPage", "events": "CollectionPage",
-               "attractions": "CollectionPage", "mood": "CollectionPage", "neighbourhoods": "CollectionPage", "faq": "FAQPage"}.get(kind, "WebPage")
+               "attractions": "CollectionPage", "mood": "CollectionPage", "neighbourhoods": "CollectionPage", "faq": "FAQPage", "tours": "CollectionPage"}.get(kind, "WebPage")
     webpage = {"@type": wp_type, "@id": f"{url}#webpage", "url": url, "name": page["title"], "description": page["description"],
                "inLanguage": LANG, "dateModified": page["modified"], "isPartOf": {"@id": WEB}, "about": {"@id": DEST},
                "publisher": {"@id": ORG},
@@ -461,6 +461,11 @@ def graph(page):
         evs = upcoming_events()
         nodes += [event_node(e, url) for e in evs]
         webpage["mainEntity"] = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@id": f"{url}#{e['id']}"}} for i, e in enumerate(evs, 1)]}
+    elif kind == "tours":
+        op, ts = guide.TOURS["operator"], guide.TOURS["tours"]
+        nodes.append({"@type": "Organization", "@id": f"{url}#dlala-nje", "name": op["name"], "url": op["url"]})
+        nodes += [{"@type": "TouristTrip", "@id": f"{url}#{x['id']}", "name": x["name"], "description": x["summary"], "url": x["url"], "provider": {"@id": f"{url}#dlala-nje"}} for x in ts]
+        webpage["mainEntity"] = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@id": f"{url}#{x['id']}"}} for i, x in enumerate(ts, 1)]}
     elif kind == "blog":
         webpage["mainEntity"] = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{D}/blog/{p['slug']}.html", "name": p["title"]} for i, p in enumerate(site["posts"], 1)]}
     elif kind == "post":
@@ -531,7 +536,7 @@ NAV_ICONS = {
     "train": '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.500 21l2-4M15.500 21l-2-4M8.500 14h.01M15.500 14h.01"/>',
     "day": '<circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H15a3.300 3.300 0 000-6.600H9a3.300 3.300 0 010-6.500h6.500"/>',
 }
-SECTION = {"gautrain.html": "getting-around.html", "faq.html": "getting-around.html"}  # pages under a nav item other than Explore
+SECTION = {"gautrain.html": "getting-around.html", "faq.html": "getting-around.html", "event-sources.html": "events.html"}  # pages under a nav item other than Explore
 
 
 def nav_html(root, current):
@@ -628,6 +633,10 @@ def build_context(meta, body, rel, root, modified):
         "map_js": VERSIONS["map_js"], "map_v": VERSIONS["data"], "map_credit": esc(MAP_CREDIT), "layers": "".join(f'<a href="{root}streets/{c["id"]}.html">{esc(c["name"])}</a>' for c in CLOSEUPS),
         "moods_html": guide.moods_html(root), "more_lists_html": guide.more_lists_html(root), "days_html": guide.days_html(root), "events_next": guide.events_html(root, 3),
         "events_html": guide.events_html(root), "regular_html": guide.regular_html(root), "places_html": guide.all_places_html(root), "directory_html": guide.directory_html(root),
+        "guided_home": guide.guided([x for x in guide.TOURS["tours"] if x["id"] in ("ponte-tower", "soweto-walk", "ultimate-joburg")], root, "See Joburg with a local guide"),
+        "guided_events": guide.guided(guide.TOURS["tours"], root, "Tours you can book most days", 5), "tours_html": guide.tours_html(root), "undated_html": guide.undated_html(root),
+        "tours_checked": fmt_date(guide.TOURS["checked"]), "sources_organiser": guide.sources_html("organiser"), "sources_listing": guide.sources_html("listing"), "sources_tickets": guide.sources_html("tickets"), "sources_ideas": guide.sources_html("ideas"),
+        "closures_html": guide.closures_html(root),
         "groups_html": guide.groups_html(root), "streets_html": guide.streets_html(root), "arrivals_html": guide.arrivals_html(root), "near_trail": guide.near_trail_html(root), "trail_parks": guide.trail_parks_html(),
         "trail_km": f'{trail.web(MAP_PROJ)["km"]:.0f}', "checked": fmt_date(guide.REGULAR["checked"]),
         "place_count": len(guide.guide_places()), "area_count": len(PLACES), "region_count": len(REGIONS), "mapped_count": sum(1 for p in PLACES.values() if p["geo"]),
@@ -646,7 +655,7 @@ def render(t, ctx):
     return t
 
 
-SITEMAP_ORDER = ["index.html", "things-to-do.html", "neighbourhoods.html", "events.html", "getting-around.html", "gautrain.html", "green-route.html", "my-day.html", "faq.html", "blog.html", "about.html", "contact.html", "accessibility.html"]
+SITEMAP_ORDER = ["index.html", "things-to-do.html", "neighbourhoods.html", "events.html", "tours.html", "getting-around.html", "gautrain.html", "green-route.html", "my-day.html", "faq.html", "blog.html", "event-sources.html", "about.html", "contact.html", "accessibility.html"]
 
 
 def write_sitemap(mod, meta, mds):

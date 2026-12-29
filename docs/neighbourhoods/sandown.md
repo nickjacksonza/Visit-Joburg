@@ -17,6 +17,21 @@ The part of Sandton around Sandton City and Nelson Mandela Square. Shops, restau
 - [The MARC**A shopping, dining and office development in Sandton's centre, a short walk from Sandton City.](https://example.com/places/the-marc.html)
 - [The Leonardo**A tower of homes, offices and a hotel on Maude Street in Sandton, and one of the tallest buildings in Africa.](https://example.com/places/the-leonardo.html)
 
+## What’s on here
+
+### NETPHLIX, Sophie Joans
+
+- 19 January to 23 January 2027, from 19:30
+- [Theatre on the Square, Nelson Mandela Square](https://example.com/places/nelson-mandela-square.html), Sandton. Price not listed
+- A one-woman comedy about the world of streaming.
+- [Check before you go: NETPHLIX, Sophie Joans](https://theatreonthesquare.co.za/)
+### Lunch-hour concert: Janet Dancer, piano
+
+- Friday 22 January 2027, 13:00 to 14:00
+- [Theatre on the Square, Nelson Mandela Square](https://example.com/places/nelson-mandela-square.html), Sandton. From R100
+- An hour of piano music in the middle of the day.
+- [Check before you go: Lunch-hour concert: Janet Dancer, piano](https://theatreonthesquare.co.za/)
+
 ## Nearest Gautrain
 
 Sandton, 2 km from the middle of Sandown in a straight line.

@@ -122,7 +122,7 @@ South Africa drives on the left. A car helps for day trips such as the Cradle of
 
 - Keep your phone, camera and bag out of sight on the street and in the car.
 - After dark, ride instead of walking, even for short trips.
-- Go with a local guide in Town and in Soweto.
+- Go with [a local guide](https://example.com/tours.html) in Town, Hillbrow and Soweto. Dlala Nje also answers a common question: [is Hillbrow safe to visit?](https://dlalanje.org/is-hillbrow-safe-to-visit/)
 - At traffic lights, keep car doors locked and windows up.
 - In an emergency, call 10111 for the police, or 112 from a mobile phone.
 

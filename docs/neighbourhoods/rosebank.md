@@ -21,6 +21,12 @@ A compact business and shopping district with its own Gautrain station, a weeken
 - Rosebank Mall rooftop. Free entry
 - Crafts, food and gifts on the roof of Rosebank Mall. The easiest market to reach by Gautrain.
 - [Check before you go: Rosebank Sunday Market](https://rosebanksundaymarket.co.za)
+### First Thursdays at Keyes Art Mile
+
+- First Thursday of the month, 17:00 to 21:00
+- Keyes Avenue, Rosebank. Free
+- Galleries around Keyes Avenue stay open late, with food and music. The evening is also called Keyes Art Night.
+- [Check before you go: First Thursdays at Keyes Art Mile](https://whatsoninjoburg.com/event/first-thursdays-at-keyes-art-mile/)
 
 ## Nearest Gautrain
 

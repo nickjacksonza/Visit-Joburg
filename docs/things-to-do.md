@@ -24,6 +24,7 @@ Every place in the guide, by mood. Press + to add one to your day.
 - [**Liliesleaf**Rivonia](https://example.com/places/liliesleaf.html)
 - [**Mandela House**Orlando West](https://example.com/places/mandela-house.html)
 - [Melville Koppies**Melville](https://example.com/places/melville-koppies.html)
+- [Ponte City**Berea](https://example.com/places/ponte-city.html)
 
 ## Eat out
 
@@ -92,7 +93,7 @@ Every place in the guide, by mood. Press + to add one to your day.
 
 - Some museums close on Mondays. Check before you plan your week.
 - The Apartheid Museum and Gold Reef City are next to each other, so you can visit both on one day.
-- Soweto is best with a local guide. Walking and cycling tours start near Vilakazi Street.
+- Soweto is best with a local guide. Dlala Nje’s [Soweto walking tour](https://dlalanje.org/book-tour/amazing-soweto-tour-with-a-local/) starts on Vilakazi Street. [See all their tours](https://example.com/tours.html).
 - Leave a full day for the Cradle of Humankind. You need a car or a tour to get there.
 
 Source: https://example.com/things-to-do.html

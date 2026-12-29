@@ -11,7 +11,7 @@ We haven’t written about Alberante yet. Here is what’s closest.
 - [The Glen**5.5 km away, in Oakdene](https://example.com/places/the-glen.html)
 - [Ellis Park Stadium**9 km away, in Yeoville](https://example.com/places/ellis-park-stadium.html)
 - [Eastgate**9.8 km away, in Bedfordview](https://example.com/places/eastgate.html)
-- [**Apartheid Museum**10 km away, in Ormonde](https://example.com/places/apartheid-museum.html)
+- [Ponte City**9.8 km away, in Berea](https://example.com/places/ponte-city.html)
 
 ## Nearest Gautrain
 

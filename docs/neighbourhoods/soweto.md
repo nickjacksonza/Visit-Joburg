@@ -9,6 +9,13 @@ South Africa's best-known township and the heart of much of the country's histor
 - [History](https://example.com/things-to-do/history.html)
 - [Eat out](https://example.com/things-to-do/eat-out.html)
 
+## Go with a local guide
+
+- [**Soweto walking tour**Every day, three hours. Starts at Vilakazi Street, Orlando West.](https://dlalanje.org/book-tour/amazing-soweto-tour-with-a-local/)
+- [**Ultimate Joburg full-day tour**Every day, about eight hours. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/ultimate-joburg-full-day-tour/)
+
+Tours by Dlala Nje, our first choice. Book on their site. [How we’re connected](https://example.com/about.html#dlala-nje). [See all their tours](https://example.com/tours.html).
+
 ## In Soweto
 
 - [**Vilakazi Street, Soweto**Orlando West](https://example.com/places/vilakazi-street.html)
@@ -18,6 +25,12 @@ South Africa's best-known township and the heart of much of the country's histor
 
 ## What’s on here
 
+### Football: Kaizer Chiefs v Durban City
+
+- Sunday 10 January 2027, 18:00 to 20:00
+- [FNB Stadium](https://example.com/places/soccer-city.html), Nasrec. Price not listed
+- A Betway Premiership match at the stadium that hosted the 2010 World Cup final.
+- [Check before you go: Football: Kaizer Chiefs v Durban City](https://stadiummanagement.co.za/event_category/fnb-stadium/)
 ### Milk + Cookies Festival
 
 - Sunday 31 January 2027, 14:00 to 23:00
@@ -35,7 +48,7 @@ South Africa's best-known township and the heart of much of the country's histor
 - Saturday 13 March 2027, 15:30 to 17:30
 - [FNB Stadium](https://example.com/places/soccer-city.html), Nasrec. Price not listed
 - The Soweto derby. Go with people who know the ground.
-- [Check before you go: Football: Kaizer Chiefs v Orlando Pirates](https://saeventfind.co.za/locations/johannesburg)
+- [Check before you go: Football: Kaizer Chiefs v Orlando Pirates](https://psl.co.za/news/article/5615294-psl-confirms-the-202627-season-calend)
 ### Rand Show
 
 - 25 March to 29 March 2027, from 09:00

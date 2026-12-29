@@ -4,12 +4,14 @@
   <url><loc>https://example.com/things-to-do.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/neighbourhoods.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/events.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://example.com/tours.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/getting-around.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/gautrain.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/green-route.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/my-day.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/faq.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/blog.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://example.com/event-sources.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/about.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/contact.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/accessibility.html</loc><lastmod>2026-12-29</lastmod></url>
@@ -91,6 +93,7 @@
   <url><loc>https://example.com/places/northgate-the-dome.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/places/oriental-plaza.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/places/origins-centre.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://example.com/places/ponte-city.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/places/sandton-city.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/places/sandton-gate.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://example.com/places/sandton-station.html</loc><lastmod>2026-12-29</lastmod></url>

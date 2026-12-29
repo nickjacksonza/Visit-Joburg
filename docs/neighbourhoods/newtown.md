@@ -27,6 +27,12 @@ A cultural quarter in the west of the city centre, home to the Market Theatre an
 - [Market Theatre](https://example.com/places/market-theatre.html), Newtown. Price not listed
 - A return season for the South African playwright’s work. See the theatre’s page for show times.
 - [Check before you go: Bitter Winter, by Paul Slabolepszy](https://markettheatre.co.za/)
+### Hamlet
+
+- 15 April to 2 May 2027
+- [Market Theatre](https://example.com/places/market-theatre.html), Newtown. Price not listed
+- Shakespeare’s play in the John Kani Theatre. See the theatre’s page for show times.
+- [Check before you go: Hamlet](https://markettheatre.co.za/)
 
 ## Nearest Gautrain
 

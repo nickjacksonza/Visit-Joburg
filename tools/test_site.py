@@ -66,11 +66,16 @@ with sync_playwright() as p:
         if g.locator('[data-date="2027-01-16"]').count():
             tap('[data-date="2027-01-16"]'); ok("Exeter" in text("#day-list"), "16 January lists the rugby"); tap("#day-list li:has-text('Exeter') [data-show]"); ok("on" in g.evaluate("getComputedStyle(document.querySelector('#stage')).display + 'on'"), "an event shows on the map")
 
+        ok("Tours on" in text("main .guided") and g.locator("main .guided a[href*='dlalanje.org']").count() >= 3, "what's on shows the day's tours")
+        go("places/ponte-city.html"); ok("Ponte Tower Experience" in text(".guided"), "Ponte City leads to its tour"); tap(".guided a[href*='about.html']"); ok("advisory board" in text("main") and "#dlala-nje" in g.url, "and to our connection with the guides")
+        go(); g.fill("#q", "hillbrow walking"); ok("Tour with Dlala Nje" in text("#found"), "search finds a tour")
+        go("event-sources.html"); ok(g.locator("main .plain a[href^='https://']").count() > 20, "the event sources are listed")
+
         go("getting-around.html"); g.select_option("#stay", "rosebank"); ok("Ride one stop to Rosebank" in text(".way:visible"), "the way in to Rosebank"); g.select_option("#stay", "fourways"); ok("no Gautrain station close to Fourways" in text(".way:visible"), "it's honest about Fourways")
 
         go("my-day.html"); ok(g.locator(".stops > li").count() == 1, "the planner kept the stop"); go()
         tap("[data-ready=first-day]"); ok("Replace" in text("[data-ready=first-day]"), "it asks before replacing a day"); tap("[data-ready=first-day]"); ok(g.locator(".stops > li").count() == 5, "a ready-made day loads five stops")
-        tap("[data-wd='1']"); ok("closed on Mondays" in text(".stops"), "it warns that the museum is closed on Mondays"); tap("[data-down='0']"); ok(text(".stops a").startswith("Vilakazi"), "stops can be reordered")
+        ok("Goes to" in text("#planner .guided"), "the planner suggests a tour that goes to your stops"); tap("[data-wd='1']"); ok("closed on Mondays" in text(".stops"), "it warns that the museum is closed on Mondays"); tap("[data-down='0']"); ok(text(".stops a").startswith("Vilakazi"), "stops can be reordered")
         tap("[data-short]"); ok(text("[data-short]") in ("Order changed", "Already the shortest"), "it finds a shorter order"); tap("[data-copy]"); ok("Constitution Hill" in g.evaluate("navigator.clipboard.readText()"), "the day can be copied")
         g.reload(); ready(); ok(g.locator(".stops > li").count() == 5, "the day survives a reload")
         tap(".stops .hop a"); g.wait_for_timeout(2600); ok("street by street" in H() and g.evaluate("joburgMap.state().near") == 1, "a stop opens its streets")

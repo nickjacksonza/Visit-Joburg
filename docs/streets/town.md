@@ -9,12 +9,21 @@ Real streets, buildings and parks. Move the map with a finger or the mouse, and 
 - [Rosebank](https://example.com/streets/rosebank.html)
 - [Randburg](https://example.com/streets/randburg.html)
 
+## Go with a local guide
+
+- [**Ponte Tower Experience**Every day, about 90 minutes. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/ponte-tower-experience-johannesburg-tour/)
+- [**This is Hillbrow walking tour**Every day, about three hours. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/this-is-hillbrow-walking-tour-johannesburg/)
+- [**Ultimate Joburg full-day tour**Every day, about eight hours. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/ultimate-joburg-full-day-tour/)
+
+Tours by Dlala Nje, our first choice. Book on their site. [How we’re connected](https://example.com/about.html#dlala-nje). [See all their tours](https://example.com/tours.html).
+
 ## Places on these streets
 
 - [**Constitution Hill**Braamfontein](https://example.com/places/constitution-hill.html)
 - [**Origins Centre**Braamfontein](https://example.com/places/origins-centre.html)
 - [Ellis Park Stadium**Yeoville](https://example.com/places/ellis-park-stadium.html)
 - [Nelson Mandela Bridge**Braamfontein](https://example.com/places/nelson-mandela-bridge.html)
+- [Ponte City**Berea](https://example.com/places/ponte-city.html)
 - [Joburg Theatre**Braamfontein](https://example.com/places/joburg-theatre.html)
 - [Market Theatre**Newtown](https://example.com/places/market-theatre.html)
 - [Oriental Plaza**Fordsburg](https://example.com/places/oriental-plaza.html)

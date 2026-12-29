@@ -6,6 +6,13 @@ From above, much of Joburg is treetops. These are the places to get under them, 
 
 [Read about the Green Route](https://example.com/green-route.html)
 
+## Go with a local guide
+
+- [**Ponte Tower Experience**Every day, about 90 minutes. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/ponte-tower-experience-johannesburg-tour/)
+- [**5101 Sundowners**Ask which days it runs. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/epic-ponte-sundowners-best-view-joburg/)
+
+Tours by Dlala Nje, our first choice. Book on their site. [How we’re connected](https://example.com/about.html#dlala-nje). [See all their tours](https://example.com/tours.html).
+
 ## Places
 
 - [**Johannesburg Botanical Garden**Emmarentia](https://example.com/places/botanical-garden.html)

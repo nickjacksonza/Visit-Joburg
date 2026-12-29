@@ -4,6 +4,14 @@
 
 Gold, apartheid and the people who ended it. Most of it happened in three clusters: Soweto, Town and Rivonia.
 
+## Go with a local guide
+
+- [**Ponte Tower Experience**Every day, about 90 minutes. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/ponte-tower-experience-johannesburg-tour/)
+- [**This is Hillbrow walking tour**Every day, about three hours. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/this-is-hillbrow-walking-tour-johannesburg/)
+- [**Soweto walking tour**Every day, three hours. Starts at Vilakazi Street, Orlando West.](https://dlalanje.org/book-tour/amazing-soweto-tour-with-a-local/)
+
+Tours by Dlala Nje, our first choice. Book on their site. [How we’re connected](https://example.com/about.html#dlala-nje). [See all their tours](https://example.com/tours.html).
+
 ## Places
 
 - [**Apartheid Museum**Ormonde](https://example.com/places/apartheid-museum.html)
@@ -14,6 +22,7 @@ Gold, apartheid and the people who ended it. Most of it happened in three cluste
 - [**Liliesleaf**Rivonia](https://example.com/places/liliesleaf.html)
 - [**Mandela House**Orlando West](https://example.com/places/mandela-house.html)
 - [Melville Koppies**Melville](https://example.com/places/melville-koppies.html)
+- [Ponte City**Berea](https://example.com/places/ponte-city.html)
 
 ## Out of town
 

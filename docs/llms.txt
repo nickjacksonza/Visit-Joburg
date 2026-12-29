@@ -10,12 +10,14 @@ Every page is also available as Markdown at the same address with `.md` in place
 - [Things to Do in Johannesburg](https://example.com/things-to-do.html): {{ place_count }} things to do in Johannesburg, from the Apartheid Museum and Constitution Hill to Soweto, Zoo Lake and the Cradle of Humankind, each on the map.
 - [Johannesburg Neighbourhoods and Suburbs](https://example.com/neighbourhoods.html): Every area of Johannesburg in this guide, by part of the city, with street close-ups of Town, Sandton Central, Rosebank and Randburg, and where to stay.
 - [What’s On in Johannesburg](https://example.com/events.html): Events and weekly markets in Johannesburg by date, from rugby at Ellis Park to the Rosebank Sunday Market, each with a link to check before you go.
+- [Johannesburg Tours With a Local Guide](https://example.com/tours.html): Walking tours of Ponte City, Hillbrow, Yeoville, Maboneng and Soweto with local guides from Dlala Nje, with the days they run and links to book.
 - [Getting Around Johannesburg](https://example.com/getting-around.html): How to get around Johannesburg by Gautrain, ride-hailing, bus and car, with steps from O.R. Tambo airport to where you are staying and safety tips.
 - [Gautrain Guide for Visitors](https://example.com/gautrain.html): A visitor's guide to the Gautrain: its two lines, every station from O.R. Tambo airport to Pretoria, what is near each stop, and where to find the timetable.
 - [The Green Route: Braamfontein Spruit Trail](https://example.com/green-route.html): Walk, run or cycle the Braamfontein Spruit Trail, the green route through northern Johannesburg, with the parks it passes and how to use it safely.
 - [Plan Your Day in Johannesburg](https://example.com/my-day.html): Build a day in Johannesburg stop by stop. Put places in order, see the route on the map, and get a warning when a museum is closed that day.
 - [Johannesburg Travel Questions](https://example.com/faq.html): Answers to common questions about visiting Johannesburg: when to go, the airport, money, how many days you need, safety and whether you need a car.
 - [Johannesburg Travel Notes](https://example.com/blog.html): Travel notes, plans and tips for visiting Johannesburg, from first-day itineraries to the best places to see the jacarandas.
+- [Where Our Johannesburg Event Dates Come From](https://example.com/event-sources.html): The theatres, markets, sports bodies and listings sites we use for Johannesburg event dates, how we check them, and the closing days we have confirmed.
 - [About How To Visit Joburg](https://example.com/about.html): How To Visit Joburg is an independent guide to Johannesburg for visitors. Learn who writes it, how we choose what to include and how to suggest a change.
 - [Contact How To Visit Joburg](https://example.com/contact.html): Contact the How To Visit Joburg team to suggest a place, correct a listing or ask a question about visiting Johannesburg. We reply within two working days.
 - [Accessibility Statement](https://example.com/accessibility.html): How How To Visit Joburg works to meet WCAG 2.2 level AA, what we check on every page, and how to tell us about a problem with the site.
@@ -97,6 +99,7 @@ Every page is also available as Markdown at the same address with `.md` in place
 - [Northgate and The Dome](https://example.com/places/northgate-the-dome.html): A shopping centre in the north-west of the city, next to The Dome, a large venue for concerts and events.
 - [Oriental Plaza](https://example.com/places/oriental-plaza.html): A large market-style shopping centre in Fordsburg, with fabric, clothing and spice shops.
 - [Origins Centre](https://example.com/places/origins-centre.html): A museum at Wits University about the origins of modern humans, with a large collection of southern African rock art.
+- [Ponte City](https://example.com/places/ponte-city.html): Ponte City: A round, hollow block of flats from 1975, about 173 metres tall. Where it is on the map, how to get there and what is close by.
 - [Sandton City](https://example.com/places/sandton-city.html): A large shopping centre in Sandton, opened in 1973. A walkway links it to Nelson Mandela Square and the Sandton Gautrain station.
 - [Sandton Gate](https://example.com/places/sandton-gate.html): A shopping centre on the west side of Sandton, at the corner of Mattie Avenue and Minerva Avenue.
 - [Sandton Station](https://example.com/places/sandton-station.html): The Gautrain station in Sandton, on the corner of Rivonia Road and West Street. It links Sandton to O.R.

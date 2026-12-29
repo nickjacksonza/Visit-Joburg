@@ -19,8 +19,8 @@ Hours and prices change, so check with the place before you go.
 ## Closest to it
 
 - [Ellis Park Stadium**5.9 km away](https://example.com/places/ellis-park-stadium.html)
+- [Ponte City**6.1 km away](https://example.com/places/ponte-city.html)
 - [Killarney Mall**6.4 km away](https://example.com/places/killarney-mall.html)
 - [**Constitution Hill**7.5 km away](https://example.com/places/constitution-hill.html)
-- [Joburg Theatre**7.9 km away](https://example.com/places/joburg-theatre.html)
 
 Source: https://example.com/places/eastgate.html

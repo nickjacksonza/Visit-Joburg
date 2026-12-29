@@ -37,6 +37,12 @@ Lonehill, Dainfern and Kyalami are close by. Further south, Bryanston and Sandto
 - [Pieter Toerien Main Theatre, Montecasino](https://example.com/places/montecasino.html), Fourways. From R200
 - Ballet set to the songs of Queen. Evening and matinee shows from Wednesday to Sunday, so check the time for your day.
 - [Check before you go: The Queen Show, Mzansi Ballet](https://www.citizen.co.za/lifestyle/entertainment/what-to-do-here-are-joburgs-best-theatre-productions-running-from-january-2027/)
+### Oliver! the musical
+
+- 29 January to 7 March 2027, from 19:30
+- [Teatro, Montecasino](https://example.com/places/montecasino.html), Fourways. From R220
+- Lionel Bart’s musical, from Wednesday to Sunday. There are matinees too, so check the time for your day.
+- [Check before you go: Oliver! the musical](https://www.tsogosun.com/whatson/montecasino-oliver/)
 
 ## Nearest Gautrain
 

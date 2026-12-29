@@ -11,6 +11,8 @@ An independent visitor's guide to Johannesburg, built from the my-site schema, S
 | Every attraction | `src/data/attractions.json` | Each once; `featured` ones get a card and schema |
 | Moods, ready-made days | `src/data/moods.json` | Each mood uses an area list and place tags |
 | Weekly and monthly events | `src/data/regular-events.json` | `checked` is the date all listings were last checked |
+| Tours we recommend | `src/data/tours.json` | Dlala Nje's tours and undated events; `checked` as above |
+| Event sources | `src/data/event-sources.json` | Sites the weekly check reads; shown on the Event sources page |
 | Map settings | `src/data/map.json` | Hexagon sizes, view frames, landmark, credit |
 | Images | `src/data/images.json` | |
 | Events | `content/events.json` | Owner edits at `/editor/` |
@@ -33,7 +35,7 @@ A place is defined in one file and referred to everywhere else by `id`. Files in
 
 - `docs/` is generated and committed. Rebuild and commit it with every change to `src/`, `content/`, `css/`, `js/`, `editor/`, `images/` or `downloads/`. Never edit `docs/` by hand.
 - Visible lists and their JSON-LD are built from the same data, so they stay in step. `build.py` checks every data file and fails the build on a bad entry.
-- Pages are `src/pages/**.html` with front matter (`title`, `description`, `kind`, optional `robots`, `crumb`, `body_class`, and `map`, the page's map note as JSON). `kind` picks the schema built in `graph()` in `build.py`: `home`, `attractions`, `neighbourhoods`, `events`, `faq`, `blog`, `about`, `contact`, and for pages made from data `place` and `mood`. Pages under `blog/` are posts and need a matching entry in `posts`. Pages under `neighbourhoods/` are area guides and need a matching entry with a summary in `neighbourhoods.json`.
+- Pages are `src/pages/**.html` with front matter (`title`, `description`, `kind`, optional `robots`, `crumb`, `body_class`, and `map`, the page's map note as JSON). `kind` picks the schema built in `graph()` in `build.py`: `home`, `attractions`, `neighbourhoods`, `events`, `faq`, `blog`, `tours`, `about`, `contact`, and for pages made from data `place` and `mood`. Pages under `blog/` are posts and need a matching entry in `posts`. Pages under `neighbourhoods/` are area guides and need a matching entry with a summary in `neighbourhoods.json`.
 - Every internal link and asset path is relative to the page depth (`{{ root }}`). Never hardcode a leading `/`.
 - No inline `style=""` attributes and no inline event handlers: the Content Security Policy blocks them. Inline `<script>` blocks are allowed only because `build.py` hashes them into the policy.
 - `example.com` appears only in `site.json` (`domain`, `email`, placeholder URLs); static files use `__DOMAIN__`, `__EMAIL__` and `__CSP__`, which `build.py` fills in.
@@ -59,6 +61,14 @@ A place is defined in one file and referred to everywhere else by `id`. Files in
 - `editor/` is the owner's editor (static, served at `/editor/`, noindex, not in the sitemap or the `tools/check.py` page checks). It holds only `editor/sealed.json`, the encrypted token. Never commit a token.
 - After changing `editor/editor-lib.js` or the JSON layout, run `node tools/test_editor.js`. It checks that saving does not reformat the file.
 - Saves commit the JSON to `main`; `rebuild-docs.yml` rebuilds `docs/` and publishes. The workflow name must stay "Rebuild docs" because the editor follows that run.
+
+## Tours and event sources
+
+- We favour Dlala Nje on purpose: its tours come first on place, area, mood and street pages, on What's on, on the home page and in the planner. The owner is an unpaid member of its advisory board, so every block of its tours links to `about.html#dlala-nje`, and the tours page says it at the top. Never show the tours without that link, and never call the recommendation neutral.
+- `tours.json`: `tours` run on known weekdays (`days`, 0 is Sunday, null when not known) and go to `places`, `areas` and `moods`. `undated` holds events with no date yet. When Dlala Nje sets a date, add the event to `content/events.json`; never invent one. Don't print tour prices or start times on tour cards; link to the booking page.
+- Links to dlalanje.org belong in page text where they help. Keep them out of the footer.
+- `event-sources.json`: `kind` is `organiser`, `listing`, `tickets` (sites the check can't read) or `ideas`. Prefer the organiser's page as an event's link. The build prints a note when an event links to a site that isn't listed.
+- The build shows a source or tour as soon as it is in the file. `guided()` in `tools/guide.py` draws the tour block; `guides()` in `js/scripts.js` does it for a chosen day.
 
 ## Area lists
 

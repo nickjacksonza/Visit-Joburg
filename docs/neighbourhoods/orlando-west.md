@@ -9,6 +9,12 @@ The part of Soweto that most visitors see first. Vilakazi Street, Mandela House 
 - [History](https://example.com/things-to-do/history.html)
 - [Eat out](https://example.com/things-to-do/eat-out.html)
 
+## Go with a local guide
+
+- [**Soweto walking tour**Every day, three hours. Starts at Vilakazi Street, Orlando West.](https://dlalanje.org/book-tour/amazing-soweto-tour-with-a-local/)
+
+Tours by Dlala Nje, our first choice. Book on their site. [How we’re connected](https://example.com/about.html#dlala-nje). [See all their tours](https://example.com/tours.html).
+
 ## In Orlando West
 
 - [**Vilakazi Street, Soweto**The only street in the world where two Nobel Peace Prize winners lived: Nelson Mandela and Archbishop Desmond .](https://example.com/places/vilakazi-street.html)

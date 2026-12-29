@@ -4,6 +4,13 @@
 
 The homes, hideouts and courtrooms of one life, from a room in Alexandra to the house in Houghton.
 
+## Go with a local guide
+
+- [**Soweto walking tour**Every day, three hours. Starts at Vilakazi Street, Orlando West.](https://dlalanje.org/book-tour/amazing-soweto-tour-with-a-local/)
+- [**Ultimate Joburg full-day tour**Every day, about eight hours. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/ultimate-joburg-full-day-tour/)
+
+Tours by Dlala Nje, our first choice. Book on their site. [How we’re connected](https://example.com/about.html#dlala-nje). [See all their tours](https://example.com/tours.html).
+
 ## Places
 
 - [**Mandela House**Orlando West](https://example.com/places/mandela-house.html)

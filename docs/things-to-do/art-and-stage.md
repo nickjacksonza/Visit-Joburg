@@ -4,6 +4,12 @@
 
 Galleries cluster in Rosebank and Parkwood. Theatre and street art are in Town.
 
+## Go with a local guide
+
+- [**Maboneng walking tour**Monday to Saturday, about two hours. Starts at 286 Fox Street, Maboneng.](https://dlalanje.org/book-tour/real-jozi-maboneng-guided-walking-tour/)
+
+Tours by Dlala Nje, our first choice. Book on their site. [How we’re connected](https://example.com/about.html#dlala-nje). [See all their tours](https://example.com/tours.html).
+
 ## Places
 
 - [**Origins Centre**Braamfontein](https://example.com/places/origins-centre.html)

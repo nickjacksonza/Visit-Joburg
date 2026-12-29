@@ -312,6 +312,7 @@ From geo_source. Check any that look wrong.
 - Melville Koppies: OpenStreetMap
 - Nelson Mandela Bridge: OpenStreetMap
 - 4th Avenue, Parkhurst: OpenStreetMap: 4th Avenue in Parkhurst
+- Ponte City: Wikipedia: Ponte City Apartments
 - Joburg Theatre: OpenStreetMap: Johannesburg Theatre Complex
 - Market Theatre: OpenStreetMap: the Market Theatre car park, beside the theatre
 - Oriental Plaza: Wikipedia: Oriental Plaza (38 to 60 Lilian Ngoyi Street, between Lilian Ngoyi Street and Dolly Rathebe Road), the middle of that block in OpenStreetMap

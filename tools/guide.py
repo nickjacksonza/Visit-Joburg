@@ -11,7 +11,7 @@ B = None  # build.py's module globals, set by setup()
 DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 STATIONS = {}
 GEO = {}
-MOODS = DAYPLANS = REGULAR = None
+MOODS = DAYPLANS = REGULAR = TOURS = SOURCES = None
 COLOUR = {}
 SHORT_STATION = {"O.R. Tambo International Airport": "O.R. Tambo Airport", "Park": "Park Station"}
 FAR_STATIONS = ("hat", "pta", "cen")
@@ -44,7 +44,7 @@ def lum(c):
 
 
 def setup(b):
-    global B, MOODS, DAYPLANS, REGULAR
+    global B, MOODS, DAYPLANS, REGULAR, TOURS, SOURCES
     B = b
     src = B["SRC"]
     GEO.update(json.loads((src / "map" / "hexes.json").read_text(encoding="utf-8")))
@@ -78,8 +78,40 @@ def setup(b):
             fail(f"{e['name']}: {e['at']!r} is not a place or area with a position")
         if e["url"][:8] != "https://":
             fail(f"{e['name']}: link must start with https://")
+    TOURS = json.loads((src / "data" / "tours.json").read_text(encoding="utf-8"))
+    SOURCES = json.loads((src / "data" / "event-sources.json").read_text(encoding="utf-8"))["sources"]
+    check_tours()
+    check_sources()
     for pid, cs in GEO["colours"].items():
         COLOUR[pid] = cs[len(cs) // 2]
+
+
+def check_tours():
+    seen, moods = set(), {m["id"] for m in MOODS}
+    for x in TOURS["tours"] + TOURS["undated"]:
+        w = f"tours.json: {x.get('name') or x.get('id')}"
+        if not x.get("id") or x["id"] in seen or not x.get("name") or not x.get("summary") or not x.get("url", "").startswith(TOURS["operator"]["url"]):
+            fail(f"{w}: needs its own id, a name, a summary and a link to the operator's site")
+        seen.add(x["id"])
+        if any(p not in B["ATT"] for p in x.get("places", [])) or any(a not in B["PLACES"] and a not in B["LISTS"] for a in x.get("areas", [])) or any(m not in moods for m in x.get("moods", [])):
+            fail(f"{w}: unknown place, area or mood")
+        if x.get("days") is not None and not all(isinstance(d, int) and 0 <= d <= 6 for d in x["days"]):
+            fail(f"{w}: days is a list of weekdays (0 is Sunday), or null when they are not known")
+
+
+def host(u):
+    return u.split("/")[2].removeprefix("www.")
+
+
+def check_sources():
+    ids = [s["id"] for s in SOURCES]
+    for s in SOURCES:
+        if s["kind"] not in ("organiser", "listing", "tickets", "ideas") or not s["url"].startswith("https://") or not s["covers"] or ids.count(s["id"]) > 1:
+            fail(f"event-sources.json: {s['id']}: needs its own id, an https link, covers, and a kind (organiser, listing, tickets or ideas)")
+    known = {host(s["url"]) for s in SOURCES}
+    for e in REGULAR["events"] + B["EVENTS"]["events"]:  # a note only, so the owner's editor can still publish a new event
+        if host(e["url"]) not in known:
+            print(f"  note: {e['name']} links to {host(e['url'])}, which is not in event-sources.json")
 
 
 def at(i):
@@ -221,7 +253,7 @@ def event_li(e, root):
 def regular_when(e):
     if e.get("weekly"):
         return "Every " + " and ".join(DAYS[d] for d in e["weekly"])
-    return f'First {DAYS[e["monthly"][0]]} of the month'
+    return f'{["First", "Second", "Third", "Fourth"][e["monthly"][1] - 1]} {DAYS[e["monthly"][0]]} of the month'
 
 
 def regular_li(e, root):
@@ -234,6 +266,76 @@ def on_here(ids, root):
     here = set(ids) | {a["id"] for a in B["ATTRACTIONS"] if a["area"] in ids}
     rows = [event_li(e, root) for e in B["upcoming_events"]() if e.get("at") in here] + [regular_li(e, root) for e in REGULAR["events"] if e.get("at") in here]
     return f'<h2>What’s on here</h2><ul class="ev">{"".join(rows)}</ul>' if rows else ""
+
+
+def tour_days(t):
+    d = t.get("days")
+    if not d:
+        return "Ask which days it runs"
+    if len(d) == 7:
+        return "Every day"
+    if sorted(d) == [1, 2, 3, 4, 5, 6]:
+        return "Monday to Saturday"
+    n = [DAYS[x] for x in sorted(d, key=lambda x: (x + 6) % 7)]
+    return ", ".join(n[:-1]) + " and " + n[-1] if len(n) > 1 else n[0]
+
+
+def tour_facts(t):
+    return tour_days(t) + (f', {t["length"]}' if t["length"] else "") + f'. Starts at {t["start"]}.'
+
+
+def tours_for(places=(), areas=(), mood=None):
+    """The operator's tours that go to any of these places or areas, or suit a mood. The order in tours.json is kept."""
+    ps, ars = set(places), set(areas)
+    return [t for t in TOURS["tours"] if ps & set(t["places"]) or ars & set(t["areas"]) or mood in t["moods"]]
+
+
+def guided(ts, root, title="Go with a local guide", n=3, lead=""):
+    """Our recommended tours, with links to book. The link to our connection with the operator always goes with them."""
+    if not ts:
+        return ""
+    rows = "".join(f'<li><a href="{esc(t["url"])}" rel="noopener"><span class="t"><b>{esc(t["name"])}</b><span>{esc(tour_facts(t))}</span></span></a></li>' for t in ts[:n])
+    return (f'<section class="guided"><h2>{esc(title)}</h2>{lead}<ul class="list">{rows}</ul><p class="small">Tours by Dlala Nje, our first choice. Book on their site. '
+            f'<a href="{root}about.html#dlala-nje">How we’re connected</a>. <a href="{root}tours.html">See all their tours</a>.</p></section>')
+
+
+def tour_li(t, root):
+    where_ = [B["ATT"][p] for p in t["places"]]
+    links = ", ".join(f'<a href="{root}places/{a["id"]}.html">{esc(a["name"])}</a>' for a in where_)
+    return (f'<li id="{t["id"]}"><h3>{esc(t["name"])}</h3><p class="when">{esc(tour_facts(t))}</p><p>{esc(t["summary"])}</p>' + (f'<p class="soft">In this guide: {links}.</p>' if links else "")
+            + f'<div class="row"><a class="btn" href="{esc(t["url"])}" rel="noopener">Times and booking<span class="visually-hidden">: {esc(t["name"])}</span></a></div></li>')
+
+
+def tours_html(root):
+    return f'<ul class="ev">{"".join(tour_li(t, root) for t in TOURS["tours"])}</ul>'
+
+
+def undated_html(root):
+    """The operator's events with no date yet. They are never given one here, and they stay out of the schema."""
+    rows = "".join(f'<li id="{t["id"]}"><h3>{esc(t["name"])}</h3><p class="when">Date to be announced</p><p>{esc(t["summary"])}</p><div class="row"><a href="{esc(t["url"])}" rel="noopener">Ask for the next date<span class="visually-hidden">: {esc(t["name"])}</span></a></div></li>' for t in TOURS["undated"])
+    return f'<ul class="ev">{rows}</ul>'
+
+
+def undated_here(i):
+    ts = [t for t in TOURS["undated"] if i in t["places"]]
+    return ('<ul class="plain">' + "".join(f'<li><a href="{esc(t["url"])}" rel="noopener">{esc(t["name"])}</a>. {esc(t["summary"])} Date to be announced.</li>' for t in ts) + "</ul>") if ts else ""
+
+
+def sources_html(kind):
+    rows = "".join(f'<li id="{s["id"]}"><a href="{esc(s["url"])}" rel="noopener">{esc(s["name"])}</a>. {esc(s["covers"])}.</li>' for s in SOURCES if s["kind"] == kind)
+    return f'<ul class="plain">{rows}</ul>'
+
+
+def closures_html(root):
+    """Every closing day we have checked, with the page it came from."""
+    today = datetime.date.today().isoformat()
+    rows = ""
+    for a in B["ATTRACTIONS"]:
+        if a.get("closed_source"):
+            days = "Closed on " + " and ".join(DAYS[d] + "s" for d in a["closed"]) + ". " if a.get("closed") else ""
+            now = f'<span data-end="{a["notice"]["until"]}">{esc(a["notice"]["text"])} </span>' if a.get("notice") and a["notice"]["until"] >= today else ""
+            rows += f'<li><a href="{root}places/{a["id"]}.html">{esc(a["name"])}</a>. {days}{now}<a href="{esc(a["closed_source"])}" rel="noopener">Where we checked<span class="visually-hidden">: {esc(a["name"])}</span></a></li>'
+    return f'<ul class="plain">{rows}</ul>'
 
 
 def back(href, label):
@@ -276,7 +378,9 @@ def place_page(a):
     rows = [("Address", esc(a["street"]))] if a.get("street") else []
     rows += [("Gautrain", rail), ("Hours", "Hours and prices change, so check with the place before you go.")]
     body += '<dl class="facts">' + "".join(f"<div><dt>{x}</dt><dd>{y}</dd></div>" for x, y in rows) + "</dl>"
-    body += on_here([a["id"]], root) + "<h2>Closest to it</h2>" + places_ul([place_li(q, root, say(x) + " away") for x, q in near], root)
+    ud = undated_here(a["id"])
+    body += guided(tours_for([a["id"]]), root, "Go with a local guide") + on_here([a["id"]], root)
+    body += (f"<h2>With Dlala Nje, on special days</h2>{ud}" if ud else "") + "<h2>Closest to it</h2>" + places_ul([place_li(q, root, say(x) + " away") for x, q in near], root)
     m = {"sel": a["id"], "pins": [q["id"] for x, q in near if x < 6], "fit": [a["id"]] + [q["id"] for x, q in near[:3] if x < 4]} if a["area"] else {"sel": a["id"], "fit": [a["id"], "hillbrow"]}
     return {"title": a["name"], "crumb": a["name"], "kind": "place", "place": a["id"],
             "description": describe(a["name"], a["summary"], "Where it is on the map, how to get there and what is close by.")}, body, m
@@ -301,6 +405,7 @@ def area_parts(i, root="../"):
         lead = f'We haven’t written about {p["name"]} yet.' + (" Here is what’s closest." if near else "")
     moods = [m for m in MOODS if set(m.get("tags", [])) & set(p["tags"])]
     tags = f'<ul class="tags">{"".join(f"""<li><a href="{root}things-to-do/{m["id"]}.html">{esc(m["name"])}</a></li>""" for m in moods)}</ul>' if moods else ""
+    tags += guided(tours_for(areas=[i]), root)
     if here:
         tags += f'<h2>In {esc(p["name"])}</h2>' + places_ul([place_li(a, root, clip(a["summary"], 110) if a["area"] == i else where(a)) for a in here], root)
     if near:
@@ -342,6 +447,7 @@ def group_page(l):
     c = next((c for c in B["CLOSEUPS"] if c["id"] == l["id"]), None)
     if c:
         body += f'<p><a class="btn" href="{root}streets/{c["id"]}.html">See the streets of {esc(c["name"])}</a></p>'
+    body += guided(tours_for(areas=[l["id"]]), root)
     body += (f'<h2>In {esc(l["name"])}</h2>' + places_ul([place_li(a, root) for a in here], root) if here else "") + "<h2>Its suburbs</h2>" + places_ul([area_li(a, root) for a in l["areas"]], root) + on_here(up, root)
     return {"title": f'{l["name"]}, Johannesburg', "crumb": l["name"], "kind": "page", "description": clip(f'{lead} See them on the map, with the places to visit in each.')}, body, {"areas": up, "pins": [a["id"] for a in here], "fit": up}
 
@@ -370,6 +476,7 @@ def mood_page(m):
     body = back(root + "index.html", "All moods") + f'<h1>{esc(m["name"])}</h1><p class="lead">{esc(m["text"])}</p>'
     if m.get("trail"):
         body += f'<p><a class="btn two" href="{root}green-route.html">Read about the Green Route</a></p>'
+    body += guided(tours_for(mood=m["id"]), root)
     if inside:
         body += "<h2>Places</h2>" + places_ul([place_li(a, root) for a in inside], root)
     if out:
@@ -391,6 +498,7 @@ def street_page(c):
     body = back(root + "neighbourhoods.html", "All areas") + f"<h1>{esc(name)}, street by street</h1>"
     body += f'<p class="lead">Real streets, buildings and parks. Move the map with a finger or the mouse, and zoom in to read the smaller street names.</p>'
     body += '<ul class="tags">' + "".join(f'<li><a href="{root}streets/{o["id"]}.html"{" aria-current=page" if o is c else ""}>{esc(o["name"])}</a></li>' for o in B["CLOSEUPS"]) + "</ul>"
+    body += guided(tours_for(areas=[c["id"]]), root)
     if here:
         body += "<h2>Places on these streets</h2>" + places_ul([place_li(a, root) for a in here], root)
     if st:
@@ -578,9 +686,12 @@ def write_data(out):
             pls.append(x)
     evs = [{"id": e["id"], "n": e["name"], "from": e["start"][:10], "to": e["end"][:10], **({"days": e["days"]} if e.get("days") else {}), **({"at": e["at"]} if e.get("at") else {})} for e in B["upcoming_events"]()]
     evs += [{"id": e["id"], "n": e["name"], **{k: e[k] for k in ("weekly", "monthly", "skip_months", "at") if e.get(k)}} for e in REGULAR["events"]]
-    dump("guide.json", {"areas": ars, "places": pls, "events": evs, "days": [{k: d[k] for k in ("id", "name", "stops", "start", "weekday")} for d in DAYPLANS],
+    trs = [{"id": t["id"], "n": t["name"], "u": t["url"], "l": t["length"], "days": t["days"] or [], "places": t["places"]} for t in TOURS["tours"]]
+    dump("guide.json", {"areas": ars, "places": pls, "events": evs, "tours": trs, "days": [{k: d[k] for k in ("id", "name", "stops", "start", "weekday")} for d in DAYPLANS],
                         "pages": [[m["name"], f'things-to-do/{m["id"]}.html', "Mood", " ".join(m.get("tags", []))] for m in MOODS + extra_lists()]
                         + [[l["name"], f'neighbourhoods/{l["id"]}.html', "Area", "|".join(l["aka"])] for l in B["AREAS"]["lists"] if l["picker"] and l["id"] not in places]
                         + [[c["name"] + " streets", f'streets/{c["id"]}.html', "Street map", ""] for c in B["CLOSEUPS"]]
+                        + [["Tours with a local guide", "tours.html", "Tours", "dlala nje guided walking tour"], ["Event sources", "event-sources.html", "Help", "dates listings"]]
+                        + [[t["name"], f'tours.html#{t["id"]}', "Tour with Dlala Nje", "guided walking tour"] for t in TOURS["tours"] + TOURS["undated"]]
                         + [["Gautrain guide", "gautrain.html", "Transport", "train airport station"], ["The Green Route", "green-route.html", "Trail", "braamfontein spruit cycling walking running trail"],
                            ["Common questions", "faq.html", "Help", "safe money cash days weather"]]})

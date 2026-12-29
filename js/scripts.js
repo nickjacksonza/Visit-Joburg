@@ -52,6 +52,16 @@
   function km(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]) / 10; }
   function dist(d) { return d < 0.95 ? Math.max(100, Math.round(d * 10) * 100) + ' m' : d < 10 ? d.toFixed(1).replace('.0', '') + ' km' : Math.round(d) + ' km'; }
 
+  /* ---- tours with a local guide: ours to recommend, and the page says why ---- */
+  function guides(wd, stops) {
+    var hits = function (t) { return (stops || []).filter(function (s) { return t.places.indexOf(s.id) >= 0; }); };
+    var l = D.tours.filter(function (t) { return t.days.indexOf(wd) >= 0; }).map(function (t) { return { t: t, h: hits(t) }; }).sort(function (a, b) { return b.h.length - a.h.length; }).slice(0, 3);
+    if (!l.length) return '';
+    return '<section class="guided"><h2>Tours on ' + DAYS[wd] + 's</h2><ul class="list">' + l.map(function (x) {
+      return '<li><a rel="noopener" href="' + esc(x.t.u) + '"><span class="t"><b>' + esc(x.t.n) + '</b><span>' + (x.h.length ? 'Goes to ' + x.h.map(function (s) { return esc(s.n); }).join(', ') + '. ' : '') + esc(x.t.l.charAt(0).toUpperCase() + x.t.l.slice(1)) + '</span></span></a></li>';
+    }).join('') + '</ul><p class="small">Tours by Dlala Nje, our first choice. Book on their site. <a href="' + base + 'about.html#dlala-nje">How we’re connected</a>. <a href="' + base + 'tours.html">See all their tours</a>.</p></section>';
+  }
+
   /* ---- my day: kept in this browser only ---- */
   var day = { stops: [], start: 'san', wd: noon(today).getUTCDay() };
   function save() {
@@ -93,7 +103,7 @@
       (s.length > 4 ? '<p class="note">That’s a full day. Museums here take two hours or more, so think about dropping one.</p>' : '') +
       '<div class="row"><a class="btn" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=' + g(home) + '&amp;destination=' + g(s[s.length - 1]) + (mid ? '&amp;waypoints=' + mid : '') + '">Open route in Google Maps</a>' +
       (s.length > 2 ? '<button type="button" class="btn two" data-short>Find a shorter order</button>' : '') + '<button type="button" class="btn two" data-copy>Copy my day</button></div>' +
-      (regular.length ? '<h2>Also on every ' + DAYS[day.wd] + '</h2><ul class="plain">' + regular.map(function (e) { return '<li><a href="' + base + 'events.html#' + e.id + '">' + esc(e.n) + '</a></li>'; }).join('') + '</ul>' : '') +
+      guides(day.wd, s) + (regular.length ? '<h2>Also on every ' + DAYS[day.wd] + '</h2><ul class="plain">' + regular.map(function (e) { return '<li><a href="' + base + 'events.html#' + e.id + '">' + esc(e.n) + '</a></li>'; }).join('') + '</ul>' : '') +
       '<p><button type="button" class="link" data-clear>Clear my day</button></p><p class="small">Your day is saved in this browser only.</p>';
     var h = Object.assign({ base: 1, sel: 1 }, { n: stopName(day.start), p: home.p, e: home.e });
     map.show({ areas: uniq(s.map(block).filter(Boolean)), name: null, pins: [h].concat(s.map(function (p, i) { return Object.assign({}, p, { num: i + 1 }); })), route: [h].concat(s), fitPts: [home.p].concat(s.map(function (p) { return p.p; })), pad: 30 });
@@ -143,7 +153,7 @@
     var list = D.events.filter(onDay).sort(function (a, b) { return (a.weekly || a.monthly ? 1 : 0) - (b.weekly || b.monthly ? 1 : 0); });
     var cells = two.map(function (s) { var n = D.events.filter(function (e) { return runs(e, s); }).length;
       return '<button type="button" data-date="' + s + '" aria-pressed="' + (s === pick) + '">' + (s === today ? 'Today' : fmt(s, { weekday: 'short' })) + ' <b>' + (+s.slice(8)) + '</b><span class="visually-hidden"> ' + fmt(s, { month: 'long' }) + ', ' + n + ' listed</span><i class="' + (n ? '' : 'no') + '"></i></button>'; }).join('');
-    box.innerHTML = '<div class="week" role="group" aria-label="Pick a day">' + cells + '</div><div class="row">' + (from > today ? '<button type="button" class="btn two" data-page="-14">Earlier</button>' : '') + '<button type="button" class="btn two" data-page="14">Next two weeks</button></div><h2 id="on-day">' + long(pick) + '</h2><ul class="ev" id="day-list"></ul>';
+    box.innerHTML = '<div class="week" role="group" aria-label="Pick a day">' + cells + '</div><div class="row">' + (from > today ? '<button type="button" class="btn two" data-page="-14">Earlier</button>' : '') + '<button type="button" class="btn two" data-page="14">Next two weeks</button></div><h2 id="on-day">' + long(pick) + '</h2><ul class="ev" id="day-list"></ul>' + guides(noon(pick).getUTCDay());
     var ul = $('#day-list');
     list.forEach(function (e) { var li = $('main > ul.ev [data-ev="' + e.id + '"]'); if (li) { li = li.cloneNode(true); li.removeAttribute('id'); ul.appendChild(li); } });
     if (!ul.children.length) ul.outerHTML = '<p id="day-list">We have nothing listed for this day. Museums and parks are your best bet. <a href="' + base + 'things-to-do/parks-and-views.html">See parks and views</a>.</p>';

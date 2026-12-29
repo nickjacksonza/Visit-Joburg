@@ -22,6 +22,12 @@ Park Station is nearest, 5.7 km away in a straight line. Take a ride from there.
 
 Hours and prices change, so check with the place before you go.
 
+## Go with a local guide
+
+- [**Ultimate Joburg full-day tour**Every day, about eight hours. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/ultimate-joburg-full-day-tour/)
+
+Tours by Dlala Nje, our first choice. Book on their site. [How we’re connected](https://example.com/about.html#dlala-nje). [See all their tours](https://example.com/tours.html).
+
 ## Closest to it
 
 - [FNB Stadium**2.8 km away](https://example.com/places/soccer-city.html)

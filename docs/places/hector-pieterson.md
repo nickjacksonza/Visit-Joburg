@@ -20,6 +20,12 @@ Park Station is nearest, 14 km away in a straight line. Take a ride from there.
 
 Hours and prices change, so check with the place before you go.
 
+## Go with a local guide
+
+- [**Soweto walking tour**Every day, three hours. Starts at Vilakazi Street, Orlando West.](https://dlalanje.org/book-tour/amazing-soweto-tour-with-a-local/)
+
+Tours by Dlala Nje, our first choice. Book on their site. [How we’re connected](https://example.com/about.html#dlala-nje). [See all their tours](https://example.com/tours.html).
+
 ## Closest to it
 
 - [**Mandela House**100 m away](https://example.com/places/mandela-house.html)

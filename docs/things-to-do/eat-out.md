@@ -4,6 +4,13 @@
 
 Joburg eats in strips. Pick a street, get dropped off, and walk up and down it.
 
+## Go with a local guide
+
+- [**This is Hillbrow walking tour**Every day, about three hours. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/this-is-hillbrow-walking-tour-johannesburg/)
+- [**Taste of Africa food tour**Friday, Saturday and Sunday, about five hours. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/taste-of-africa-foodie-tour-johannesburg/)
+
+Tours by Dlala Nje, our first choice. Book on their site. [How we’re connected](https://example.com/about.html#dlala-nje). [See all their tours](https://example.com/tours.html).
+
 ## Places
 
 - [**Vilakazi Street, Soweto**Orlando West](https://example.com/places/vilakazi-street.html)

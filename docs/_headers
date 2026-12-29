@@ -41,6 +41,10 @@
   Link: <https://example.com/contact.html>; rel="canonical"
   X-Robots-Tag: noindex
 
+/event-sources.md
+  Link: <https://example.com/event-sources.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
 /events.md
   Link: <https://example.com/events.html>; rel="canonical"
   X-Robots-Tag: noindex
@@ -91,6 +95,10 @@
 
 /things-to-do.md
   Link: <https://example.com/things-to-do.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/tours.md
+  Link: <https://example.com/tours.html>; rel="canonical"
   X-Robots-Tag: noindex
 
 /places/apartheid-museum.md
@@ -251,6 +259,10 @@
 
 /places/fourth-avenue-parkhurst.md
   Link: <https://example.com/places/fourth-avenue-parkhurst.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/ponte-city.md
+  Link: <https://example.com/places/ponte-city.html>; rel="canonical"
   X-Robots-Tag: noindex
 
 /places/joburg-theatre.md

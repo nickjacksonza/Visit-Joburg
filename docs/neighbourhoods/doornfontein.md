@@ -8,10 +8,10 @@ We haven’t written about Doornfontein yet. Here is what’s closest.
 
 ## Closest places to visit
 
+- [Ponte City**400 m away, in Berea](https://example.com/places/ponte-city.html)
 - [Ellis Park Stadium**500 m away, in Yeoville](https://example.com/places/ellis-park-stadium.html)
 - [**Constitution Hill**1.6 km away, in Braamfontein](https://example.com/places/constitution-hill.html)
 - [Joburg Theatre**2 km away, in Braamfontein](https://example.com/places/joburg-theatre.html)
-- [Nelson Mandela Bridge**2.4 km away, in Braamfontein](https://example.com/places/nelson-mandela-bridge.html)
 
 ## Nearest Gautrain
 

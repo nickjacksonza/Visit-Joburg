@@ -8,9 +8,15 @@ How To Visit Joburg is an independent guide to Johannesburg for visitors. We wan
 
 We list places we would send a friend to on their first visit. Nobody pays to be included. When we link to a business, it is because we think it is useful, and we do not earn a fee for it.
 
+## Our Connection to Dlala Nje
+
+We show tours and events by [Dlala Nje](https://dlalanje.org/about-dlala-nje/) first, and more often than anyone else’s. The person who runs this site is an unpaid member of its advisory board and helps with its website. We earn nothing when you book.
+
+We recommend Dlala Nje because its guides know the inner city, and because it says its tours help to pay for its youth centres in Ponte City. Other companies run good tours too, so compare them if you like.
+
 ## Keeping It Accurate
 
-Opening hours, prices and transport change often, so we do not list them. The day planner warns you about closing days we have checked, and each warning links to where we checked. We still ask you to check details with the place itself before you go. Each page shows the date we last reviewed it.
+Opening hours and prices at attractions change often, so we do not list them. Our dates come from the [event sources](https://example.com/event-sources.html) we name. The day planner warns you about closing days we have checked, and each warning links to where we checked. We still ask you to check details with the place itself before you go. Each page shows the date we last reviewed it.
 
 ## Not an Official Body
 

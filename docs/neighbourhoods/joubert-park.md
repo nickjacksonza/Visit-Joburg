@@ -10,8 +10,8 @@ We haven’t written about Joubert Park yet. Here is what’s closest.
 
 - [**Constitution Hill**800 m away, in Braamfontein](https://example.com/places/constitution-hill.html)
 - [Joburg Theatre**1 km away, in Braamfontein](https://example.com/places/joburg-theatre.html)
+- [Ponte City**1.2 km away, in Berea](https://example.com/places/ponte-city.html)
 - [Nelson Mandela Bridge**1.3 km away, in Braamfontein](https://example.com/places/nelson-mandela-bridge.html)
-- [Ellis Park Stadium**1.4 km away, in Yeoville](https://example.com/places/ellis-park-stadium.html)
 
 ## Nearest Gautrain
 

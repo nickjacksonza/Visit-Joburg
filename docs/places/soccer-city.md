@@ -18,12 +18,18 @@ Hours and prices change, so check with the place before you go.
 
 ## What’s on here
 
+### Football: Kaizer Chiefs v Durban City
+
+- Sunday 10 January 2027, 18:00 to 20:00
+- [FNB Stadium](https://example.com/places/soccer-city.html), Nasrec. Price not listed
+- A Betway Premiership match at the stadium that hosted the 2010 World Cup final.
+- [Check before you go: Football: Kaizer Chiefs v Durban City](https://stadiummanagement.co.za/event_category/fnb-stadium/)
 ### Football: Kaizer Chiefs v Orlando Pirates
 
 - Saturday 13 March 2027, 15:30 to 17:30
 - [FNB Stadium](https://example.com/places/soccer-city.html), Nasrec. Price not listed
 - The Soweto derby. Go with people who know the ground.
-- [Check before you go: Football: Kaizer Chiefs v Orlando Pirates](https://saeventfind.co.za/locations/johannesburg)
+- [Check before you go: Football: Kaizer Chiefs v Orlando Pirates](https://psl.co.za/news/article/5615294-psl-confirms-the-202627-season-calend)
 
 ## Closest to it
 

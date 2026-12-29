@@ -16,6 +16,27 @@ Park Station is nearest, 600 m away in a straight line.
 
 Hours and prices change, so check with the place before you go.
 
+## What’s on here
+
+### The Michael Jackson History Show
+
+- 22 January to 24 January 2027
+- [Joburg Theatre](https://example.com/places/joburg-theatre.html), Braamfontein. Price not listed
+- A tribute show. See the theatre’s page for show times.
+- [Check before you go: The Michael Jackson History Show](https://www.joburgtheatre.com/the-michael-jackson-history-show/)
+### Nongqawuse
+
+- 28 January to 31 January 2027
+- [Joburg Theatre](https://example.com/places/joburg-theatre.html), Braamfontein. Price not listed
+- A musical play about the young Xhosa prophet and the cattle killing of 1856. See the theatre’s page for show times.
+- [Check before you go: Nongqawuse](https://www.joburgtheatre.com/nongqawuse/)
+### West Side Story
+
+- 30 April to 23 May 2027
+- [Joburg Theatre](https://example.com/places/joburg-theatre.html), Braamfontein. Price not listed
+- The musical, on stage for three weeks. See the theatre’s page for show times.
+- [Check before you go: West Side Story](https://www.joburgtheatre.com/west-side-story/)
+
 ## Closest to it
 
 - [**Constitution Hill**500 m away](https://example.com/places/constitution-hill.html)

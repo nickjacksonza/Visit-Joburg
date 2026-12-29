@@ -4,6 +4,13 @@
 
 Go straight to the door by ride-hailing and home the same way. Pick one area for the night.
 
+## Go with a local guide
+
+- [**Taste of Africa food tour**Friday, Saturday and Sunday, about five hours. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/taste-of-africa-foodie-tour-johannesburg/)
+- [**5101 Sundowners**Ask which days it runs. Starts at Ponte City, Berea.](https://dlalanje.org/book-tour/epic-ponte-sundowners-best-view-joburg/)
+
+Tours by Dlala Nje, our first choice. Book on their site. [How we’re connected](https://example.com/about.html#dlala-nje). [See all their tours](https://example.com/tours.html).
+
 ## Places
 
 - [Joburg Theatre**Braamfontein](https://example.com/places/joburg-theatre.html)
