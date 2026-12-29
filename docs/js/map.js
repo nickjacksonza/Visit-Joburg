@@ -95,7 +95,9 @@ function show(v){
 view=Object.assign({areas:null,pins:[],route:null},v);still?flat=v.trail?1:0:0;
 const c=v.streets&&close.find(q=>q.id===v.streets);
 if(c){
-fetchStreets(c);wantFine();const p=v.focus||c.centre,g={x:p[0],y:p[1],z:v.focus?44:W<700?24:27};g.y+=down(g.z);
+fetchStreets(c);wantFine();const p=v.focus||c.centre,g={x:p[0],y:p[1],z:Math.max(v.focus?44:W<700?24:27,W/c.box[2],Ht/c.box[3]/TILT)};g.y+=down(g.z);
+const hold=(v,from,size,half)=>half*2>=size?from+size/2:Math.max(from+half,Math.min(from+size-half,v));
+g.x=hold(g.x,c.box[0],c.box[2],W/2/g.z);g.y=hold(g.y,c.box[1],c.box[3],Ht/2/g.z/TILT);
 if(still){cam=g;goal=null}else goal={from:{...cam},to:g,t:0,ms:1500};dirty=true;return;
 }
 const pts=[...(v.fitPts||[])];
