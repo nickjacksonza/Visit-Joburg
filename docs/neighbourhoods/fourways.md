@@ -1,28 +1,10 @@
-Neighbourhood guide
+[‹ All areas](https://example.com/neighbourhoods.html)
 
 # Fourways
 
-Fourways is a large suburb in the far north of Johannesburg. Most visitors come for its shopping centres and for Montecasino, an entertainment complex with theatres, restaurants and a casino.
-
-## Fourways at a Glance
-
-A busy suburb in the far north of the city, known for large shopping centres and the Montecasino entertainment complex.
-
-**Part of the city**
-
 Far North and Midrand
 
-**Good for**
-
-Shopping, Entertainment, Family
-
-**Places here**
-
-- Cedar Square
-- Fourways Mall
-- Montecasino
-
-[Open in Maps: Fourways](https://www.google.com/maps/search/?api=1&query=-26.0045,28.0042)
+Fourways is a large suburb in the far north of Johannesburg. Most visitors come for its shopping centres and for Montecasino, an entertainment complex with theatres, restaurants and a casino.
 
 ## What to Do
 
@@ -38,6 +20,26 @@ Fourways has no Gautrain station, so most visitors arrive by car or ride-hailing
 
 Lonehill, Dainfern and Kyalami are close by. Further south, Bryanston and Sandton have more hotels and restaurants.
 
-See more [neighbourhoods](https://example.com/neighbourhoods.html) or the full list of [things to do](https://example.com/things-to-do.html).
+- [With children](https://example.com/things-to-do/with-children.html)
+- [Shops](https://example.com/things-to-do/shops.html)
+
+## In Fourways
+
+- [Cedar Square**A smaller shopping centre with shops, restaurants and everyday services.](https://example.com/places/cedar-square.html)
+- [Fourways Mall**One of the largest shopping centres in South Africa, with shops, restaurants and a cinema.](https://example.com/places/fourways-mall.html)
+- [Montecasino**A casino and entertainment complex built to look like an Italian village, with theatres, cinemas, restaurants .](https://example.com/places/montecasino.html)
+
+## What’s on here
+
+### The Queen Show, Mzansi Ballet
+
+- 13 January to 31 January 2027, from 19:30
+- [Pieter Toerien Main Theatre, Montecasino](https://example.com/places/montecasino.html), Fourways. From R200
+- Ballet set to the songs of Queen. Evening and matinee shows from Wednesday to Sunday, so check the time for your day.
+- [Check before you go: The Queen Show, Mzansi Ballet](https://www.citizen.co.za/lifestyle/entertainment/what-to-do-here-are-joburgs-best-theatre-productions-running-from-january-2027/)
+
+## Nearest Gautrain
+
+Sandton, 13 km from the middle of Fourways in a straight line.
 
 Source: https://example.com/neighbourhoods/fourways.html

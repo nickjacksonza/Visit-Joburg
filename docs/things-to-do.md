@@ -1,145 +1,98 @@
-Things to do
+[‹ Explore](https://example.com/index.html)
 
-# Things to Do in Johannesburg
+# Things to do in Johannesburg
 
-These are the places we suggest for a first visit. Hours and prices change, so check each place's own website before you go.
+Every place in the guide, by mood. Press + to add one to your day.
 
-## Museums, Landmarks and Day Trips
+- [History](https://example.com/things-to-do/history.html)
+- [Mandela’s Joburg](https://example.com/things-to-do/mandela.html)
+- [Eat out](https://example.com/things-to-do/eat-out.html)
+- [Nightlife](https://example.com/things-to-do/nightlife.html)
+- [Art and stage](https://example.com/things-to-do/art-and-stage.html)
+- [Parks and views](https://example.com/things-to-do/parks-and-views.html)
+- [With children](https://example.com/things-to-do/with-children.html)
+- [Shops](https://example.com/things-to-do/shops.html)
 
-### Apartheid Museum
+## History
 
-Ormonde
+- [**Apartheid Museum**Ormonde](https://example.com/places/apartheid-museum.html)
+- [**Constitution Hill**Braamfontein](https://example.com/places/constitution-hill.html)
+- [**Vilakazi Street, Soweto**Orlando West](https://example.com/places/vilakazi-street.html)
+- [**Hector Pieterson Memorial and Museum**Orlando West](https://example.com/places/hector-pieterson.html)
+- [**Cradle of Humankind**About 50 km northwest of the city](https://example.com/places/cradle-of-humankind.html)
+- [**Origins Centre**Braamfontein](https://example.com/places/origins-centre.html)
+- [**Liliesleaf**Rivonia](https://example.com/places/liliesleaf.html)
+- [**Mandela House**Orlando West](https://example.com/places/mandela-house.html)
+- [Melville Koppies**Melville](https://example.com/places/melville-koppies.html)
 
-The story of apartheid and the struggle against it, told through film, photographs and personal accounts. Allow at least two to three hours.
+## Eat out
 
-- History
-- Museums
+- [**Vilakazi Street, Soweto**Orlando West](https://example.com/places/vilakazi-street.html)
+- [44 Stanley**Auckland Park](https://example.com/places/44-stanley.html)
+- [Nine Yards**Parkwood](https://example.com/places/nine-yards.html)
+- [The MARC**Sandown](https://example.com/places/the-marc.html)
+- [Thrupps**Dunkeld](https://example.com/places/thrupps.html)
+- [4th Avenue, Parkhurst**Parkhurst](https://example.com/places/fourth-avenue-parkhurst.html)
 
-[Open in Maps: Apartheid Museum](https://www.google.com/maps/search/?api=1&query=-26.2375,28.0103)
+## Art and stage
 
-### Constitution Hill
+- [**Origins Centre**Braamfontein](https://example.com/places/origins-centre.html)
+- [**Zoo Lake**Parkview](https://example.com/places/zoo-lake.html)
+- [Joburg Theatre**Braamfontein](https://example.com/places/joburg-theatre.html)
+- [Market Theatre**Newtown](https://example.com/places/market-theatre.html)
 
-Braamfontein
+## Parks and views
 
-A former prison complex where Nelson Mandela and Mahatma Gandhi were held, now home to the Constitutional Court. Guided tours run through the day.
+- [**Cradle of Humankind**About 50 km northwest of the city](https://example.com/places/cradle-of-humankind.html)
+- [**Johannesburg Botanical Garden**Emmarentia](https://example.com/places/botanical-garden.html)
+- [**Zoo Lake**Parkview](https://example.com/places/zoo-lake.html)
+- [**Lion & Safari Park**Near Hartbeespoort, about 40 km north west of the city](https://example.com/places/lion-safari-park.html)
+- [Melville Koppies**Melville](https://example.com/places/melville-koppies.html)
 
-- History
-- Architecture
+## With children
 
-[Open in Maps: Constitution Hill](https://www.google.com/maps/search/?api=1&query=-26.1889,28.0425)
+- [**Zoo Lake**Parkview](https://example.com/places/zoo-lake.html)
+- [**Lion & Safari Park**Near Hartbeespoort, about 40 km north west of the city](https://example.com/places/lion-safari-park.html)
+- [Johannesburg Zoo**Saxonwold](https://example.com/places/johannesburg-zoo.html)
 
-### Vilakazi Street, Soweto
+## Shops
 
-Orlando West, Soweto
+- [Cedar Square**Fourways](https://example.com/places/cedar-square.html)
+- [Fourways Mall**Fourways](https://example.com/places/fourways-mall.html)
+- [Northgate and The Dome**North Riding](https://example.com/places/northgate-the-dome.html)
+- [Nelson Mandela Square**Sandown](https://example.com/places/nelson-mandela-square.html)
+- [Sandton City**Sandown](https://example.com/places/sandton-city.html)
+- [44 Stanley**Auckland Park](https://example.com/places/44-stanley.html)
+- [The Zone @ Rosebank**Rosebank](https://example.com/places/the-zone-rosebank.html)
+- [Nine Yards**Parkwood](https://example.com/places/nine-yards.html)
+- [Hyde Park Corner**Hyde Park](https://example.com/places/hyde-park-corner.html)
+- [Sandton Gate**Hurlingham](https://example.com/places/sandton-gate.html)
+- [Killarney Mall**Killarney](https://example.com/places/killarney-mall.html)
+- [Winnie Mandela Precinct**Bryanston](https://example.com/places/winnie-mandela-precinct.html)
+- [The MARC**Sandown](https://example.com/places/the-marc.html)
+- [Eastgate**Bedfordview](https://example.com/places/eastgate.html)
+- [Clearwater Mall**Strubensvallei](https://example.com/places/clearwater-mall.html)
+- [Woodmead Retail Park**Woodmead](https://example.com/places/woodmead-retail-park.html)
+- [The Glen**Oakdene](https://example.com/places/the-glen.html)
+- [Oriental Plaza**Fordsburg](https://example.com/places/oriental-plaza.html)
 
-The only street in the world where two Nobel Peace Prize winners lived: Nelson Mandela and Archbishop Desmond Tutu. Visit Mandela House and eat at one of the street's restaurants.
+## More places
 
-- History
-- Food
+- [Montecasino**Fourways](https://example.com/places/montecasino.html)
+- [Sandton Station**Sandown](https://example.com/places/sandton-station.html)
+- [Ellis Park Stadium**Yeoville](https://example.com/places/ellis-park-stadium.html)
+- [FNB Stadium**Orlando East](https://example.com/places/soccer-city.html)
+- [The Saxon**Sandhurst](https://example.com/places/the-saxon.html)
+- [The Westcliff**Westcliff](https://example.com/places/the-westcliff.html)
+- [The Leonardo**Sandown](https://example.com/places/the-leonardo.html)
+- [Wanderers Stadium**Melrose North](https://example.com/places/wanderers-stadium.html)
+- [Nelson Mandela Bridge**Braamfontein](https://example.com/places/nelson-mandela-bridge.html)
 
-[Open in Maps: Vilakazi Street, Soweto](https://www.google.com/maps/search/?api=1&query=-26.2385,27.9081)
+## Before you go
 
-### Hector Pieterson Memorial and Museum
-
-Orlando West, Soweto
-
-A memorial to the students killed in the Soweto uprising of 16 June 1976, a short walk from Vilakazi Street.
-
-- History
-- Museums
-
-[Open in Maps: Hector Pieterson Memorial and Museum](https://www.google.com/maps/search/?api=1&query=-26.2381,27.9095)
-
-### Cradle of Humankind
-
-About 50 km northwest of the city
-
-A UNESCO World Heritage Site with some of the world's richest fossil finds of early humans. Visit the Maropeng visitor centre and the Sterkfontein Caves. Plan a full day.
-
-- Day trips
-- Science
-- Outdoors
-- History
-
-[Open in Maps: Cradle of Humankind](https://www.google.com/maps/search/?api=1&query=-25.9667,27.6622)
-
-### Johannesburg Botanical Garden
-
-Emmarentia
-
-A large public garden with a rose garden, herb garden and walking paths beside Emmarentia Dam. Free to enter and good for a picnic.
-
-- Outdoors
-- Free
-
-[Open in Maps: Johannesburg Botanical Garden](https://www.google.com/maps/search/?api=1&query=-26.1597,28.0028)
-
-### Origins Centre
-
-Braamfontein
-
-A museum at Wits University about the origins of modern humans, with a large collection of southern African rock art.
-
-- Science
-- Museums
-- History
-- Arts
-
-[Open in Maps: Origins Centre](https://www.google.com/maps/search/?api=1&query=-26.1929,28.0283)
-
-### Liliesleaf
-
-Rivonia
-
-The farm that served as a secret base for the liberation movement in the 1960s. The 1963 police raid here led to the Rivonia Trial.
-
-- History
-- Museums
-
-[Open in Maps: Liliesleaf](https://www.google.com/maps/search/?api=1&query=-26.044,28.0546)
-
-### Mandela House
-
-Orlando West, Soweto
-
-Nelson Mandela's family home on Vilakazi Street, now a museum about his life and the Mandela family. Combine it with the Hector Pieterson Memorial nearby.
-
-- History
-- Museums
-
-[Open in Maps: Mandela House](https://www.google.com/maps/search/?api=1&query=-26.2385,27.9088)
-
-### Zoo Lake
-
-Parkview and Saxonwold
-
-A public park with a lake, rowing boats, picnic lawns and a fountain, beside the Johannesburg Zoo. The Artists under the Sun art show is held here every month.
-
-- Outdoors
-- Family
-- Arts
-
-[Open in Maps: Zoo Lake](https://www.google.com/maps/search/?api=1&query=-26.1594,28.0305)
-
-### Lion & Safari Park
-
-Near Hartbeespoort, about 40 km north west of the city
-
-A wildlife park about 13 km from Lanseria Airport, with guided and self-drive game drives among lions, cheetahs and giraffes. Plan half a day.
-
-- Day trips
-- Family
-- Outdoors
-
-[Open in Maps: Lion & Safari Park](https://www.google.com/maps/search/?api=1&query=-25.8322,27.8888)
-
-## Tips for Your Visit
-
-- Many museums close on Mondays. Check before you plan your week.
+- Some museums close on Mondays. Check before you plan your week.
 - The Apartheid Museum and Gold Reef City are next to each other, so you can visit both on one day.
 - Soweto is best with a local guide. Walking and cycling tours start near Vilakazi Street.
 - Leave a full day for the Cradle of Humankind. You need a car or a tour to get there.
-
-Next: [choose a neighbourhood to explore](https://example.com/neighbourhoods.html).
 
 Source: https://example.com/things-to-do.html

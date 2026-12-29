@@ -1,6 +1,6 @@
-Contact
+[‹ Explore](https://example.com/index.html)
 
-# Contact Visit Joburg
+# Contact How To Visit Joburg
 
 Email hello@example.com or use the form below. We reply within two working days.
 

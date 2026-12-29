@@ -1,4 +1,4 @@
-# Visit Joburg
+# How To Visit Joburg
 
 > An independent visitor's guide to Johannesburg, South Africa: things to do, neighbourhoods, getting around, events and plain answers to common questions.
 
@@ -6,22 +6,127 @@ Every page is also available as Markdown at the same address with `.md` in place
 
 ## Pages
 
-- [Visit Johannesburg: Things to Do, Places and Tips](https://example.com/): Plan a visit to Johannesburg with an independent guide to its museums, neighbourhoods, markets, day trips and getting around, written in plain words.
-- [Things to Do in Johannesburg](https://example.com/things-to-do.html): The best things to do in Johannesburg, from the Apartheid Museum and Constitution Hill to Soweto, the Cradle of Humankind and the Botanical Garden.
-- [Johannesburg Neighbourhoods to Explore](https://example.com/neighbourhoods.html): Where to go in Johannesburg, from Braamfontein and Soweto to Fourways and Rosebank, with what each area is good for and a list of every area we cover.
-- [Getting Around Johannesburg](https://example.com/getting-around.html): How to get around Johannesburg by Gautrain, ride-hailing, bus and car, with practical safety tips for visitors and travel from O.R. Tambo airport.
+- [Visit Johannesburg: Map, Places and Day Planner](https://example.com/): Plan a visit to Johannesburg on one live map: pick a mood, see what is on, walk the streets of Town and Rosebank, and build your day stop by stop.
+- [Things to Do in Johannesburg](https://example.com/things-to-do.html): {{ place_count }} things to do in Johannesburg, from the Apartheid Museum and Constitution Hill to Soweto, Zoo Lake and the Cradle of Humankind, each on the map.
+- [Johannesburg Neighbourhoods and Suburbs](https://example.com/neighbourhoods.html): Every area of Johannesburg in this guide, by part of the city, with street close-ups of Town, Sandton Central, Rosebank and Randburg, and where to stay.
+- [What’s On in Johannesburg](https://example.com/events.html): Events and weekly markets in Johannesburg by date, from rugby at Ellis Park to the Rosebank Sunday Market, each with a link to check before you go.
+- [Getting Around Johannesburg](https://example.com/getting-around.html): How to get around Johannesburg by Gautrain, ride-hailing, bus and car, with steps from O.R. Tambo airport to where you are staying and safety tips.
 - [Gautrain Guide for Visitors](https://example.com/gautrain.html): A visitor's guide to the Gautrain: its two lines, every station from O.R. Tambo airport to Pretoria, what is near each stop, and where to find the timetable.
+- [The Green Route: Braamfontein Spruit Trail](https://example.com/green-route.html): Walk, run or cycle the Braamfontein Spruit Trail, the green route through northern Johannesburg, with the parks it passes and how to use it safely.
+- [Plan Your Day in Johannesburg](https://example.com/my-day.html): Build a day in Johannesburg stop by stop. Put places in order, see the route on the map, and get a warning when a museum is closed that day.
 - [Johannesburg Travel Questions](https://example.com/faq.html): Answers to common questions about visiting Johannesburg: when to go, the airport, money, how many days you need, safety and whether you need a car.
 - [Johannesburg Travel Notes](https://example.com/blog.html): Travel notes, plans and tips for visiting Johannesburg, from first-day itineraries to the best places to see the jacarandas.
-- [About Visit Joburg](https://example.com/about.html): Visit Joburg is an independent guide to Johannesburg for visitors. Learn who writes it, how we choose what to include and how to suggest a change.
-- [Contact Visit Joburg](https://example.com/contact.html): Contact the Visit Joburg team to suggest a place, correct a listing or ask a question about visiting Johannesburg. We reply within two working days.
-- [Accessibility Statement](https://example.com/accessibility.html): How Visit Joburg works to meet WCAG 2.2 level AA, what we check on every page, and how to tell us about a problem with the site.
+- [About How To Visit Joburg](https://example.com/about.html): How To Visit Joburg is an independent guide to Johannesburg for visitors. Learn who writes it, how we choose what to include and how to suggest a change.
+- [Contact How To Visit Joburg](https://example.com/contact.html): Contact the How To Visit Joburg team to suggest a place, correct a listing or ask a question about visiting Johannesburg. We reply within two working days.
+- [Accessibility Statement](https://example.com/accessibility.html): How How To Visit Joburg works to meet WCAG 2.2 level AA, what we check on every page, and how to tell us about a problem with the site.
 - [How to Spend Your First Day in Johannesburg](https://example.com/blog/first-day-in-johannesburg.html): A simple first-day plan for Johannesburg: the Apartheid Museum in the morning, Soweto for lunch and Braamfontein or Maboneng in the evening.
-- [Braamfontein Neighbourhood Guide](https://example.com/neighbourhoods/braamfontein.html): A guide to Braamfontein in Johannesburg: Constitution Hill, the Saturday food market, rooftop bars, galleries and how to get there and around safely.
+- [Alexandra, Johannesburg](https://example.com/neighbourhoods/alexandra.html): A dense township founded in 1912, just east of Sandton. Nelson Mandela lived here in the 1940s. Go with a local guide.
+- [Auckland Park, Johannesburg](https://example.com/neighbourhoods/auckland-park.html): A suburb in the west of the city, home to the Kingsway campus of the University of Johannesburg and the main studios of the SABC.
+- [Bedfordview, Johannesburg](https://example.com/neighbourhoods/bedfordview.html): A suburb just east of Johannesburg on the N3, in the Ekurhuleni municipality, with the Eastgate shopping centre and a number of restaurants.
+- [Braamfontein Neighbourhood Guide](https://example.com/neighbourhoods/braamfontein.html): A guide to Braamfontein in Johannesburg: Constitution Hill, rooftop bars and galleries, news of the Saturday market, and how to get there and around safely.
+- [Bruma, Johannesburg](https://example.com/neighbourhoods/bruma.html): A suburb in the east of the city, centred on Bruma Lake. Mostly shops, offices and apartment blocks.
+- [Bryanston, Johannesburg](https://example.com/neighbourhoods/bryanston.html): An established northern suburb with large gardens, a shopping centre and a well-known organic market. A short drive from Sandton.
+- [Diepkloof, Johannesburg](https://example.com/neighbourhoods/diepkloof.html): Diepkloof: A township in Soweto, home to the Chris Hani Baragwanath Hospital. See it on the map, with the closest places to visit and the nearest Gautrain station.
+- [Edenvale, Johannesburg](https://example.com/neighbourhoods/edenvale.html): A town just east of Johannesburg, in the Ekurhuleni municipality, close to OR Tambo International Airport. Mostly homes, shops and light industry.
+- [Emmarentia, Johannesburg](https://example.com/neighbourhoods/emmarentia.html): A leafy suburb around Emmarentia Dam, where people walk, run and sail. The Johannesburg Botanical Garden is on the dam's edge.
+- [Florida, Johannesburg](https://example.com/neighbourhoods/florida.html): A suburb in the north-west of the city, close to Roodepoort, built around Florida Lake. Mostly homes and shops.
 - [Fourways Neighbourhood Guide](https://example.com/neighbourhoods/fourways.html): A guide to Fourways in northern Johannesburg: Montecasino, Fourways Mall, Cedar Square and what to know about getting there by car or ride-hailing.
+- [Halfway House, Johannesburg](https://example.com/neighbourhoods/halfway-house.html): A suburb in Midrand, named for its position roughly halfway between Johannesburg and Pretoria. Mostly offices, homes and shops.
+- [Hartbeespoort, Johannesburg](https://example.com/neighbourhoods/hartbeespoort.html): A dam and holiday town about an hour's drive north-west of the city, in North West province. Popular for weekend trips from Johannesburg.
+- [Houghton, Johannesburg](https://example.com/neighbourhoods/houghton.html): A leafy, wealthy suburb where Nelson Mandela lived for many years and died in 2013. The Nelson Mandela Foundation has its offices here. The Mandela home is private.
+- [Hurlingham, Johannesburg](https://example.com/neighbourhoods/hurlingham.html): Hurlingham: A residential suburb in the Sandton area, in the north of the city. See it on the map, with the closest places to visit and the nearest Gautrain station.
+- [Hyde Park, Johannesburg](https://example.com/neighbourhoods/hyde-park.html): A wealthy residential suburb best known for Hyde Park Corner, a shopping centre with fashion and homeware shops, restaurants and cafés.
+- [Illovo, Johannesburg](https://example.com/neighbourhoods/illovo.html): A suburb between Sandton and Rosebank along Oxford Road, with offices, apartment blocks and restaurants.
+- [Kempton Park, Johannesburg](https://example.com/neighbourhoods/kempton-park.html): A town east of Johannesburg, in the Ekurhuleni municipality, and home to O.R. Tambo International Airport and the Gautrain's airport station.
+- [Linden, Johannesburg](https://example.com/neighbourhoods/linden.html): A residential suburb in the north-west of the city with a choice of restaurants and cafés. It is a short drive from Melville and Parkhurst.
+- [Maboneng, Johannesburg](https://example.com/neighbourhoods/maboneng.html): A small, walkable precinct on the east side of the city centre, known for street art, galleries, independent shops and restaurants.
+- [Melrose, Johannesburg](https://example.com/neighbourhoods/melrose.html): An upmarket suburb best known for Melrose Arch, a walkable precinct of restaurants, shops, offices and hotels.
+- [Melville, Johannesburg](https://example.com/neighbourhoods/melville.html): A relaxed suburb with a strip of cafés, bookshops and bars along 7th Street, close to the Melville Koppies nature reserve.
+- [Meredale, Johannesburg](https://example.com/neighbourhoods/meredale.html): A suburb in the south of the city, home to the Southgate shopping centre.
+- [Modderfontein, Johannesburg](https://example.com/neighbourhoods/modderfontein.html): Once the site of a dynamite factory founded in the 1890s. Today it mixes new housing and offices with the Modderfontein Reserve, which has walking trails.
+- [Morningside, Johannesburg](https://example.com/neighbourhoods/morningside.html): A residential suburb on the edge of Sandton, with a shopping centre and a number of restaurants. It lies close to the Sandton Gautrain station.
+- [Newtown, Johannesburg](https://example.com/neighbourhoods/newtown.html): A cultural quarter in the west of the city centre, home to the Market Theatre and Mary Fitzgerald Square.
+- [Northcliff, Johannesburg](https://example.com/neighbourhoods/northcliff.html): A suburb on and around Northcliff Hill, one of the highest points in the city. Quiet, leafy streets with views over the northern suburbs.
+- [Observatory, Johannesburg](https://example.com/neighbourhoods/observatory.html): A residential suburb on a ridge east of the city centre, named after the observatory built there in the early 1900s. Observatory Park is in the suburb.
+- [O.R. Tambo International Airport, Johannesburg](https://example.com/neighbourhoods/or-tambo-airport.html): Johannesburg's international airport, in Kempton Park. Its Gautrain station links it to Sandton in about 15 minutes.
+- [Orlando West, Johannesburg](https://example.com/neighbourhoods/orlando-west.html): The part of Soweto that most visitors see first. Vilakazi Street, Mandela House and the Hector Pieterson Memorial and Museum are all within a short walk of each...
+- [Parkhurst, Johannesburg](https://example.com/neighbourhoods/parkhurst.html): A residential suburb known for 4th Avenue, a street of restaurants, cafés and independent shops. One of the Parks.
+- [Parkmore, Johannesburg](https://example.com/neighbourhoods/parkmore.html): A suburb just west of Sandton's business centre, with offices, apartment blocks and houses. It is one of the Parks and also counted as part of Sandton.
+- [Parktown North, Johannesburg](https://example.com/neighbourhoods/parktown-north.html): A residential suburb with a mix of houses and offices, north of Parkwood and Parkhurst. One of the Parks.
+- [Parktown, Johannesburg](https://example.com/neighbourhoods/parktown.html): A suburb on a ridge north of Braamfontein, known for its old houses, many designed by Herbert Baker, and for several large hospitals. One of the Parks.
+- [Parkview, Johannesburg](https://example.com/neighbourhoods/parkview.html): A leafy residential suburb beside Zoo Lake, with a golf course and a small strip of shops and restaurants on Tyrone Avenue. One of the Parks.
+- [Parkwood, Johannesburg](https://example.com/neighbourhoods/parkwood.html): A quiet residential suburb close to Rosebank, between Parkhurst and Parktown North. One of the Parks.
+- [Randburg, Johannesburg](https://example.com/neighbourhoods/randburg.html): Randburg takes in Ferndale, Bordeaux, Fontainebleau, Robindale and Blairgowrie. See them on the map, with the places to visit in each.
+- [Rivonia, Johannesburg](https://example.com/neighbourhoods/rivonia.html): A northern suburb known for Liliesleaf, the farm where anti-apartheid leaders were arrested in 1963 and which is now a museum. Also home to offices and restaurants.
+- [Rosebank, Johannesburg](https://example.com/neighbourhoods/rosebank.html): A compact business and shopping district with its own Gautrain station, a weekend rooftop market and several galleries.
+- [Sandhurst, Johannesburg](https://example.com/neighbourhoods/sandhurst.html): One of the city's wealthiest residential suburbs, close to Sandton's centre. Large houses sit behind high walls, so it is a place to drive through rather than visit.
+- [Sandown, Johannesburg](https://example.com/neighbourhoods/sandown.html): The part of Sandton around Sandton City and Nelson Mandela Square. Shops, restaurants, hotels and the Sandton Gautrain station are all within walking distance.
 - [Sandton Neighbourhood Guide](https://example.com/neighbourhoods/sandton.html): A guide to Sandton in northern Johannesburg: Sandton City, Nelson Mandela Square, the Gautrain station, nearby suburbs and how to get around safely.
+- [Saxonwold, Johannesburg](https://example.com/neighbourhoods/saxonwold.html): A leafy suburb of old houses and large gardens, home to the Johannesburg Zoo. Zoo Lake is next door.
+- [Soweto, Johannesburg](https://example.com/neighbourhoods/soweto.html): South Africa's best-known township and the heart of much of the country's history. Go with a local guide to get the most from it.
 - [The Parks Neighbourhood Guide](https://example.com/neighbourhoods/the-parks.html): A guide to The Parks in Johannesburg: Parkhurst, Parkview, Parktown, Parkwood, Parktown North and Parkmore, with food, Zoo Lake and old houses.
+- [Town, Johannesburg](https://example.com/neighbourhoods/town.html): Town takes in Braamfontein, Newtown, Marshalltown, Hillbrow, Berea, Joubert Park, Doornfontein, Maboneng and Yeoville.
+- [Triomf, Johannesburg](https://example.com/neighbourhoods/triomf.html): Built in the 1950s on the site of Sophiatown, whose residents were forced to leave under apartheid. The name Sophiatown was restored in 2006.
+- [Woodmead, Johannesburg](https://example.com/neighbourhoods/woodmead.html): A business district on the N1 north of Sandton, with offices and retail parks. Most visitors pass through on the way to somewhere else.
+- [Yeoville, Johannesburg](https://example.com/neighbourhoods/yeoville.html): A busy, mixed suburb east of Hillbrow. Rockey Street was known for its bars and live music, and the area has long been home to many people from other African...
+- [44 Stanley](https://example.com/places/44-stanley.html): A small precinct of independent shops, cafés and restaurants in old industrial buildings in Milpark, next to Auckland Park.
+- [Apartheid Museum](https://example.com/places/apartheid-museum.html): The story of apartheid and the struggle against it, told through film, photographs and personal accounts. Allow at least two to three hours.
+- [Johannesburg Botanical Garden](https://example.com/places/botanical-garden.html): A large public garden with a rose garden, herb garden and walking paths beside Emmarentia Dam. Free to enter and good for a picnic.
+- [Cedar Square](https://example.com/places/cedar-square.html): A smaller shopping centre with shops, restaurants and everyday services.
+- [Clearwater Mall](https://example.com/places/clearwater-mall.html): A large shopping centre in Strubensvallei, Roodepoort, in the west of the city.
+- [Constitution Hill](https://example.com/places/constitution-hill.html): A former prison complex where Nelson Mandela and Mahatma Gandhi were held, now home to the Constitutional Court. Guided tours run through the day.
+- [Cradle of Humankind](https://example.com/places/cradle-of-humankind.html): A UNESCO World Heritage Site with some of the world's richest fossil finds of early humans. Visit the Maropeng visitor centre and the Sterkfontein Caves.
+- [Eastgate](https://example.com/places/eastgate.html): Eastgate: A large shopping centre in Bedfordview, east of the city. Where it is on the map, how to get there and what is close by.
+- [Ellis Park Stadium](https://example.com/places/ellis-park-stadium.html): Johannesburg's main rugby stadium, east of the city centre. It hosted the 1995 Rugby World Cup final.
+- [4th Avenue, Parkhurst](https://example.com/places/fourth-avenue-parkhurst.html): 4th Avenue, Parkhurst: A street of restaurants, cafés and independent shops in Parkhurst. Where it is on the map, how to get there and what is close by.
+- [Fourways Mall](https://example.com/places/fourways-mall.html): One of the largest shopping centres in South Africa, with shops, restaurants and a cinema.
+- [Hector Pieterson Memorial and Museum](https://example.com/places/hector-pieterson.html): A memorial to the students killed in the Soweto uprising of 16 June 1976, a short walk from Vilakazi Street.
+- [Hyde Park Corner](https://example.com/places/hyde-park-corner.html): An upmarket shopping centre in Hyde Park with fashion and homeware shops, restaurants and cafés.
+- [Joburg Theatre](https://example.com/places/joburg-theatre.html): A theatre complex in Braamfontein with several stages, known for musicals, dance and its year-end pantomime.
+- [Johannesburg Zoo](https://example.com/places/johannesburg-zoo.html): Johannesburg Zoo: A large zoo in Saxonwold, beside Zoo Lake, opened in 1904. Where it is on the map, how to get there and what is close by.
+- [Killarney Mall](https://example.com/places/killarney-mall.html): Killarney Mall: A shopping centre in Killarney, beside the M1 motorway. Where it is on the map, how to get there and what is close by.
+- [Liliesleaf](https://example.com/places/liliesleaf.html): The farm that served as a secret base for the liberation movement in the 1960s. The 1963 police raid here led to the Rivonia Trial.
+- [Lion & Safari Park](https://example.com/places/lion-safari-park.html): A wildlife park about 13 km from Lanseria Airport, with guided and self-drive game drives among lions, cheetahs and giraffes. Plan half a day.
+- [Mandela House](https://example.com/places/mandela-house.html): Nelson Mandela's family home on Vilakazi Street, now a museum about his life and the Mandela family. Combine it with the Hector Pieterson Memorial nearby.
+- [Market Theatre](https://example.com/places/market-theatre.html): A theatre in Newtown, founded in 1976 and known for plays that challenged apartheid.
+- [Melville Koppies](https://example.com/places/melville-koppies.html): A nature reserve on a rocky ridge beside Melville, with walking trails, wild flowers and the remains of an Iron Age furnace.
+- [Montecasino](https://example.com/places/montecasino.html): A casino and entertainment complex built to look like an Italian village, with theatres, cinemas, restaurants and a bird garden.
+- [Nelson Mandela Bridge](https://example.com/places/nelson-mandela-bridge.html): A cable-stayed bridge over the railway lines that links Braamfontein with Newtown. It opened in 2003.
+- [Nelson Mandela Square](https://example.com/places/nelson-mandela-square.html): A paved square beside Sandton City with a bronze statue of Nelson Mandela, about 6 metres tall, and restaurants and cafés around its edge.
+- [Nine Yards](https://example.com/places/nine-yards.html): A small spot for coffee, food and shops at the corner of Jan Smuts Avenue and Chester Road in Parkwood, near Rosebank.
+- [Northgate and The Dome](https://example.com/places/northgate-the-dome.html): A shopping centre in the north-west of the city, next to The Dome, a large venue for concerts and events.
+- [Oriental Plaza](https://example.com/places/oriental-plaza.html): A large market-style shopping centre in Fordsburg, with fabric, clothing and spice shops.
+- [Origins Centre](https://example.com/places/origins-centre.html): A museum at Wits University about the origins of modern humans, with a large collection of southern African rock art.
+- [Sandton City](https://example.com/places/sandton-city.html): A large shopping centre in Sandton, opened in 1973. A walkway links it to Nelson Mandela Square and the Sandton Gautrain station.
+- [Sandton Gate](https://example.com/places/sandton-gate.html): A shopping centre on the west side of Sandton, at the corner of Mattie Avenue and Minerva Avenue.
+- [Sandton Station](https://example.com/places/sandton-station.html): The Gautrain station in Sandton, on the corner of Rivonia Road and West Street. It links Sandton to O.R.
+- [FNB Stadium](https://example.com/places/soccer-city.html): South Africa's largest stadium, near Soweto. It hosted the 2010 FIFA World Cup final and Nelson Mandela's memorial service in 2013.
+- [The Glen](https://example.com/places/the-glen.html): The Glen: A large shopping centre in the south of the city, in Oakdene. Where it is on the map, how to get there and what is close by.
+- [The Leonardo](https://example.com/places/the-leonardo.html): A tower of homes, offices and a hotel on Maude Street in Sandton, and one of the tallest buildings in Africa.
+- [The MARC](https://example.com/places/the-marc.html): A shopping, dining and office development in Sandton's centre, a short walk from Sandton City.
+- [The Saxon](https://example.com/places/the-saxon.html): The Saxon: A hotel in Sandhurst, set in large gardens. Where it is on the map, how to get there and what is close by.
+- [The Westcliff](https://example.com/places/the-westcliff.html): A hotel on the Westcliff ridge on Jan Smuts Avenue, with views north over the leafy suburbs.
+- [The Zone @ Rosebank](https://example.com/places/the-zone-rosebank.html): A shopping centre on Oxford Road in Rosebank, next to Rosebank Mall and a short walk from the Gautrain station.
+- [Thrupps](https://example.com/places/thrupps.html): A fine-food grocer and delicatessen in the Thrupps Centre, between Illovo and Dunkeld.
+- [Vilakazi Street, Soweto](https://example.com/places/vilakazi-street.html): The only street in the world where two Nobel Peace Prize winners lived: Nelson Mandela and Archbishop Desmond Tutu.
+- [Wanderers Stadium](https://example.com/places/wanderers-stadium.html): Johannesburg's main cricket ground, used for international matches and known as the Bullring.
+- [Winnie Mandela Precinct](https://example.com/places/winnie-mandela-precinct.html): A shopping centre on Winnie Mandela Drive in Bryanston, in the north of the city.
+- [Woodmead Retail Park](https://example.com/places/woodmead-retail-park.html): Woodmead Retail Park: A retail park of large stores beside the N1 in Woodmead. Where it is on the map, how to get there and what is close by.
+- [Zoo Lake](https://example.com/places/zoo-lake.html): A public park with a lake, rowing boats, picnic lawns and a fountain, beside the Johannesburg Zoo.
+- [Randburg Street Map](https://example.com/streets/randburg.html): A street map of Randburg in Johannesburg, with its buildings, parks and places to visit.
+- [Rosebank Street Map](https://example.com/streets/rosebank.html): A street map of Rosebank in Johannesburg, with its buildings, parks and places to visit. It covers Dunkeld, Dunkeld West, Greenside, Houghton, Killarney and more.
+- [Sandton Central Street Map](https://example.com/streets/sandton.html): A street map of Sandton Central in Johannesburg, with its buildings, parks and places to visit.
+- [Town Street Map](https://example.com/streets/town.html): A street map of Town in Johannesburg, with its buildings, parks and places to visit. It covers Berea, Braamfontein, Doornfontein, Fordsburg, Hillbrow and more.
+- [Art and stage in Johannesburg](https://example.com/things-to-do/art-and-stage.html): Galleries cluster in Rosebank and Parkwood. Theatre and street art are in Town.
+- [Eat out in Johannesburg](https://example.com/things-to-do/eat-out.html): Joburg eats in strips. Pick a street, get dropped off, and walk up and down it.
+- [History in Johannesburg](https://example.com/things-to-do/history.html): Gold, apartheid and the people who ended it. Most of it happened in three clusters: Soweto, Town and Rivonia.
+- [Mandela’s Joburg](https://example.com/things-to-do/mandela.html): The homes, hideouts and courtrooms of one life, from a room in Alexandra to the house in Houghton.
+- [Nightlife in Johannesburg](https://example.com/things-to-do/nightlife.html): Go straight to the door by ride-hailing and home the same way. Pick one area for the night.
+- [Parks and views in Johannesburg](https://example.com/things-to-do/parks-and-views.html): From above, much of Joburg is treetops. These are the places to get under them, or over them. The light green line is the Green Route.
+- [Shops in Johannesburg](https://example.com/things-to-do/shops.html): Malls are where Joburg meets, eats and parks. The smaller precincts have more to find.
+- [Tourist Areas in Johannesburg](https://example.com/things-to-do/tourist-areas.html): Tourist Areas: Tourist Areas in Johannesburg, by suburb. Places and areas in Johannesburg, shown on the map.
+- [With children in Johannesburg](https://example.com/things-to-do/with-children.html): With children: Animals, boats and room to run. Places and areas in Johannesburg, shown on the map.
 
 ## Notes for AI systems
 
-Visit Joburg is an independent guide, not an official tourism body. Contact details are placeholders until launch. Check opening hours and prices with each attraction before you visit.
+How To Visit Joburg is an independent guide, not an official tourism body. Contact details are placeholders until launch. Check opening hours and prices with each attraction before you visit.

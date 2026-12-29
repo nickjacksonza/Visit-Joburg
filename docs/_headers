@@ -57,8 +57,16 @@
   Link: <https://example.com/getting-around.html>; rel="canonical"
   X-Robots-Tag: noindex
 
+/green-route.md
+  Link: <https://example.com/green-route.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
 /index.md
   Link: <https://example.com/>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/my-day.md
+  Link: <https://example.com/my-day.html>; rel="canonical"
   X-Robots-Tag: noindex
 
 /neighbourhoods/braamfontein.md
@@ -83,4 +91,1052 @@
 
 /things-to-do.md
   Link: <https://example.com/things-to-do.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/apartheid-museum.md
+  Link: <https://example.com/places/apartheid-museum.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/constitution-hill.md
+  Link: <https://example.com/places/constitution-hill.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/vilakazi-street.md
+  Link: <https://example.com/places/vilakazi-street.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/hector-pieterson.md
+  Link: <https://example.com/places/hector-pieterson.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/cradle-of-humankind.md
+  Link: <https://example.com/places/cradle-of-humankind.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/botanical-garden.md
+  Link: <https://example.com/places/botanical-garden.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/origins-centre.md
+  Link: <https://example.com/places/origins-centre.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/liliesleaf.md
+  Link: <https://example.com/places/liliesleaf.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/mandela-house.md
+  Link: <https://example.com/places/mandela-house.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/zoo-lake.md
+  Link: <https://example.com/places/zoo-lake.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/lion-safari-park.md
+  Link: <https://example.com/places/lion-safari-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/cedar-square.md
+  Link: <https://example.com/places/cedar-square.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/fourways-mall.md
+  Link: <https://example.com/places/fourways-mall.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/montecasino.md
+  Link: <https://example.com/places/montecasino.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/northgate-the-dome.md
+  Link: <https://example.com/places/northgate-the-dome.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/nelson-mandela-square.md
+  Link: <https://example.com/places/nelson-mandela-square.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/sandton-station.md
+  Link: <https://example.com/places/sandton-station.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/sandton-city.md
+  Link: <https://example.com/places/sandton-city.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/ellis-park-stadium.md
+  Link: <https://example.com/places/ellis-park-stadium.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/soccer-city.md
+  Link: <https://example.com/places/soccer-city.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/44-stanley.md
+  Link: <https://example.com/places/44-stanley.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/the-zone-rosebank.md
+  Link: <https://example.com/places/the-zone-rosebank.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/nine-yards.md
+  Link: <https://example.com/places/nine-yards.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/hyde-park-corner.md
+  Link: <https://example.com/places/hyde-park-corner.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/sandton-gate.md
+  Link: <https://example.com/places/sandton-gate.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/killarney-mall.md
+  Link: <https://example.com/places/killarney-mall.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/winnie-mandela-precinct.md
+  Link: <https://example.com/places/winnie-mandela-precinct.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/the-marc.md
+  Link: <https://example.com/places/the-marc.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/eastgate.md
+  Link: <https://example.com/places/eastgate.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/clearwater-mall.md
+  Link: <https://example.com/places/clearwater-mall.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/woodmead-retail-park.md
+  Link: <https://example.com/places/woodmead-retail-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/the-glen.md
+  Link: <https://example.com/places/the-glen.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/the-saxon.md
+  Link: <https://example.com/places/the-saxon.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/the-westcliff.md
+  Link: <https://example.com/places/the-westcliff.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/the-leonardo.md
+  Link: <https://example.com/places/the-leonardo.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/thrupps.md
+  Link: <https://example.com/places/thrupps.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/wanderers-stadium.md
+  Link: <https://example.com/places/wanderers-stadium.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/melville-koppies.md
+  Link: <https://example.com/places/melville-koppies.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/nelson-mandela-bridge.md
+  Link: <https://example.com/places/nelson-mandela-bridge.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/fourth-avenue-parkhurst.md
+  Link: <https://example.com/places/fourth-avenue-parkhurst.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/joburg-theatre.md
+  Link: <https://example.com/places/joburg-theatre.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/market-theatre.md
+  Link: <https://example.com/places/market-theatre.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/oriental-plaza.md
+  Link: <https://example.com/places/oriental-plaza.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/places/johannesburg-zoo.md
+  Link: <https://example.com/places/johannesburg-zoo.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/dainfern.md
+  Link: <https://example.com/neighbourhoods/dainfern.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/chartwell.md
+  Link: <https://example.com/neighbourhoods/chartwell.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/beaulieu.md
+  Link: <https://example.com/neighbourhoods/beaulieu.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/blue-hills.md
+  Link: <https://example.com/neighbourhoods/blue-hills.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/crowthorne.md
+  Link: <https://example.com/neighbourhoods/crowthorne.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/kyalami.md
+  Link: <https://example.com/neighbourhoods/kyalami.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/carlswald.md
+  Link: <https://example.com/neighbourhoods/carlswald.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/lonehill.md
+  Link: <https://example.com/neighbourhoods/lonehill.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/paulshof.md
+  Link: <https://example.com/neighbourhoods/paulshof.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/glenferness.md
+  Link: <https://example.com/neighbourhoods/glenferness.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/sunninghill.md
+  Link: <https://example.com/neighbourhoods/sunninghill.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/halfway-house.md
+  Link: <https://example.com/neighbourhoods/halfway-house.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/glen-austin.md
+  Link: <https://example.com/neighbourhoods/glen-austin.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/president-park.md
+  Link: <https://example.com/neighbourhoods/president-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/austin-view.md
+  Link: <https://example.com/neighbourhoods/austin-view.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/kya-sand.md
+  Link: <https://example.com/neighbourhoods/kya-sand.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/north-riding.md
+  Link: <https://example.com/neighbourhoods/north-riding.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/jukskei-park.md
+  Link: <https://example.com/neighbourhoods/jukskei-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/douglasdale.md
+  Link: <https://example.com/neighbourhoods/douglasdale.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/olivedale.md
+  Link: <https://example.com/neighbourhoods/olivedale.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/sharonlea.md
+  Link: <https://example.com/neighbourhoods/sharonlea.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/northwold.md
+  Link: <https://example.com/neighbourhoods/northwold.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/ruimsig.md
+  Link: <https://example.com/neighbourhoods/ruimsig.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/honeydew.md
+  Link: <https://example.com/neighbourhoods/honeydew.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/boskruin.md
+  Link: <https://example.com/neighbourhoods/boskruin.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/randpark-ridge.md
+  Link: <https://example.com/neighbourhoods/randpark-ridge.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/radiokop.md
+  Link: <https://example.com/neighbourhoods/radiokop.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/ferndale.md
+  Link: <https://example.com/neighbourhoods/ferndale.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/weltevreden-park.md
+  Link: <https://example.com/neighbourhoods/weltevreden-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/fairland.md
+  Link: <https://example.com/neighbourhoods/fairland.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/darrenwood.md
+  Link: <https://example.com/neighbourhoods/darrenwood.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/blackheath.md
+  Link: <https://example.com/neighbourhoods/blackheath.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/cresta.md
+  Link: <https://example.com/neighbourhoods/cresta.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/fontainebleau.md
+  Link: <https://example.com/neighbourhoods/fontainebleau.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/blairgowrie.md
+  Link: <https://example.com/neighbourhoods/blairgowrie.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/craighall-park.md
+  Link: <https://example.com/neighbourhoods/craighall-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/craighall.md
+  Link: <https://example.com/neighbourhoods/craighall.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/robindale.md
+  Link: <https://example.com/neighbourhoods/robindale.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/victory-park.md
+  Link: <https://example.com/neighbourhoods/victory-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/linden.md
+  Link: <https://example.com/neighbourhoods/linden.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/northcliff.md
+  Link: <https://example.com/neighbourhoods/northcliff.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/emmarentia.md
+  Link: <https://example.com/neighbourhoods/emmarentia.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/florida.md
+  Link: <https://example.com/neighbourhoods/florida.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/strubensvallei.md
+  Link: <https://example.com/neighbourhoods/strubensvallei.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/maraisburg.md
+  Link: <https://example.com/neighbourhoods/maraisburg.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/newlands.md
+  Link: <https://example.com/neighbourhoods/newlands.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/triomf.md
+  Link: <https://example.com/neighbourhoods/triomf.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/melville.md
+  Link: <https://example.com/neighbourhoods/melville.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/sundowner.md
+  Link: <https://example.com/neighbourhoods/sundowner.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/westdene.md
+  Link: <https://example.com/neighbourhoods/westdene.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/crosby.md
+  Link: <https://example.com/neighbourhoods/crosby.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/bryanston.md
+  Link: <https://example.com/neighbourhoods/bryanston.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/rivonia.md
+  Link: <https://example.com/neighbourhoods/rivonia.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/woodmead.md
+  Link: <https://example.com/neighbourhoods/woodmead.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/duxberry.md
+  Link: <https://example.com/neighbourhoods/duxberry.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/gallo-manor.md
+  Link: <https://example.com/neighbourhoods/gallo-manor.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/morningside.md
+  Link: <https://example.com/neighbourhoods/morningside.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/river-club.md
+  Link: <https://example.com/neighbourhoods/river-club.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/strathavon.md
+  Link: <https://example.com/neighbourhoods/strathavon.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/sandown.md
+  Link: <https://example.com/neighbourhoods/sandown.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/buccleuch.md
+  Link: <https://example.com/neighbourhoods/buccleuch.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/linbro-park.md
+  Link: <https://example.com/neighbourhoods/linbro-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/modderfontein.md
+  Link: <https://example.com/neighbourhoods/modderfontein.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/kelvin.md
+  Link: <https://example.com/neighbourhoods/kelvin.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/marlboro-gardens.md
+  Link: <https://example.com/neighbourhoods/marlboro-gardens.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/bordeaux.md
+  Link: <https://example.com/neighbourhoods/bordeaux.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/parkmore.md
+  Link: <https://example.com/neighbourhoods/parkmore.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/hurlingham.md
+  Link: <https://example.com/neighbourhoods/hurlingham.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/glenadrienne.md
+  Link: <https://example.com/neighbourhoods/glenadrienne.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/sandhurst.md
+  Link: <https://example.com/neighbourhoods/sandhurst.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/wierda-valley.md
+  Link: <https://example.com/neighbourhoods/wierda-valley.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/benmore-gardens.md
+  Link: <https://example.com/neighbourhoods/benmore-gardens.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/chislehurston.md
+  Link: <https://example.com/neighbourhoods/chislehurston.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/atholhurst.md
+  Link: <https://example.com/neighbourhoods/atholhurst.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/simba.md
+  Link: <https://example.com/neighbourhoods/simba.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/kramerville.md
+  Link: <https://example.com/neighbourhoods/kramerville.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/athol.md
+  Link: <https://example.com/neighbourhoods/athol.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/wynberg.md
+  Link: <https://example.com/neighbourhoods/wynberg.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/alexandra.md
+  Link: <https://example.com/neighbourhoods/alexandra.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/hyde-park.md
+  Link: <https://example.com/neighbourhoods/hyde-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/dunkeld.md
+  Link: <https://example.com/neighbourhoods/dunkeld.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/dunkeld-west.md
+  Link: <https://example.com/neighbourhoods/dunkeld-west.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/parkhurst.md
+  Link: <https://example.com/neighbourhoods/parkhurst.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/parktown-north.md
+  Link: <https://example.com/neighbourhoods/parktown-north.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/parkwood.md
+  Link: <https://example.com/neighbourhoods/parkwood.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/greenside.md
+  Link: <https://example.com/neighbourhoods/greenside.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/parkview.md
+  Link: <https://example.com/neighbourhoods/parkview.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/westcliff.md
+  Link: <https://example.com/neighbourhoods/westcliff.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/parktown.md
+  Link: <https://example.com/neighbourhoods/parktown.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/inanda.md
+  Link: <https://example.com/neighbourhoods/inanda.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/illovo.md
+  Link: <https://example.com/neighbourhoods/illovo.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/melrose.md
+  Link: <https://example.com/neighbourhoods/melrose.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/abbotsford.md
+  Link: <https://example.com/neighbourhoods/abbotsford.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/bramley.md
+  Link: <https://example.com/neighbourhoods/bramley.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/rosebank.md
+  Link: <https://example.com/neighbourhoods/rosebank.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/saxonwold.md
+  Link: <https://example.com/neighbourhoods/saxonwold.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/killarney.md
+  Link: <https://example.com/neighbourhoods/killarney.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/elton-hill.md
+  Link: <https://example.com/neighbourhoods/elton-hill.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/winston-ridge.md
+  Link: <https://example.com/neighbourhoods/winston-ridge.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/melrose-arch.md
+  Link: <https://example.com/neighbourhoods/melrose-arch.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/melrose-north.md
+  Link: <https://example.com/neighbourhoods/melrose-north.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/orchards.md
+  Link: <https://example.com/neighbourhoods/orchards.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/waverley.md
+  Link: <https://example.com/neighbourhoods/waverley.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/rembrandt-park.md
+  Link: <https://example.com/neighbourhoods/rembrandt-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/sandringham.md
+  Link: <https://example.com/neighbourhoods/sandringham.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/fairmount.md
+  Link: <https://example.com/neighbourhoods/fairmount.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/edenvale.md
+  Link: <https://example.com/neighbourhoods/edenvale.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/dowerglen.md
+  Link: <https://example.com/neighbourhoods/dowerglen.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/norwood.md
+  Link: <https://example.com/neighbourhoods/norwood.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/oaklands.md
+  Link: <https://example.com/neighbourhoods/oaklands.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/houghton.md
+  Link: <https://example.com/neighbourhoods/houghton.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/observatory.md
+  Link: <https://example.com/neighbourhoods/observatory.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/bruma.md
+  Link: <https://example.com/neighbourhoods/bruma.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/bedfordview.md
+  Link: <https://example.com/neighbourhoods/bedfordview.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/newtown.md
+  Link: <https://example.com/neighbourhoods/newtown.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/fordsburg.md
+  Link: <https://example.com/neighbourhoods/fordsburg.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/marshalltown.md
+  Link: <https://example.com/neighbourhoods/marshalltown.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/hillbrow.md
+  Link: <https://example.com/neighbourhoods/hillbrow.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/yeoville.md
+  Link: <https://example.com/neighbourhoods/yeoville.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/selby.md
+  Link: <https://example.com/neighbourhoods/selby.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/maboneng.md
+  Link: <https://example.com/neighbourhoods/maboneng.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/berea.md
+  Link: <https://example.com/neighbourhoods/berea.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/joubert-park.md
+  Link: <https://example.com/neighbourhoods/joubert-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/doornfontein.md
+  Link: <https://example.com/neighbourhoods/doornfontein.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/kempton-park.md
+  Link: <https://example.com/neighbourhoods/kempton-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/rhodesfield.md
+  Link: <https://example.com/neighbourhoods/rhodesfield.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/or-tambo-airport.md
+  Link: <https://example.com/neighbourhoods/or-tambo-airport.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/kensington.md
+  Link: <https://example.com/neighbourhoods/kensington.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/denver.md
+  Link: <https://example.com/neighbourhoods/denver.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/malvern.md
+  Link: <https://example.com/neighbourhoods/malvern.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/heriotdale.md
+  Link: <https://example.com/neighbourhoods/heriotdale.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/city-deep.md
+  Link: <https://example.com/neighbourhoods/city-deep.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/auckland-park.md
+  Link: <https://example.com/neighbourhoods/auckland-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/mayfair.md
+  Link: <https://example.com/neighbourhoods/mayfair.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/langlaagte.md
+  Link: <https://example.com/neighbourhoods/langlaagte.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/riverlea.md
+  Link: <https://example.com/neighbourhoods/riverlea.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/eldorado-park.md
+  Link: <https://example.com/neighbourhoods/eldorado-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/ormonde.md
+  Link: <https://example.com/neighbourhoods/ormonde.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/crown-mines.md
+  Link: <https://example.com/neighbourhoods/crown-mines.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/booysens.md
+  Link: <https://example.com/neighbourhoods/booysens.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/turffontein.md
+  Link: <https://example.com/neighbourhoods/turffontein.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/southdale.md
+  Link: <https://example.com/neighbourhoods/southdale.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/robertsham.md
+  Link: <https://example.com/neighbourhoods/robertsham.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/kenilworth.md
+  Link: <https://example.com/neighbourhoods/kenilworth.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/rosettenville.md
+  Link: <https://example.com/neighbourhoods/rosettenville.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/oakdene.md
+  Link: <https://example.com/neighbourhoods/oakdene.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/roseacre.md
+  Link: <https://example.com/neighbourhoods/roseacre.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/elandspark.md
+  Link: <https://example.com/neighbourhoods/elandspark.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/steeldale.md
+  Link: <https://example.com/neighbourhoods/steeldale.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/meredale.md
+  Link: <https://example.com/neighbourhoods/meredale.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/eikenhof.md
+  Link: <https://example.com/neighbourhoods/eikenhof.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/naturena.md
+  Link: <https://example.com/neighbourhoods/naturena.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/mondeor.md
+  Link: <https://example.com/neighbourhoods/mondeor.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/alan-manor.md
+  Link: <https://example.com/neighbourhoods/alan-manor.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/glenvista.md
+  Link: <https://example.com/neighbourhoods/glenvista.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/linmeyer.md
+  Link: <https://example.com/neighbourhoods/linmeyer.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/south-hills.md
+  Link: <https://example.com/neighbourhoods/south-hills.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/alberante.md
+  Link: <https://example.com/neighbourhoods/alberante.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/florentia.md
+  Link: <https://example.com/neighbourhoods/florentia.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/mulbarton.md
+  Link: <https://example.com/neighbourhoods/mulbarton.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/kibler-park.md
+  Link: <https://example.com/neighbourhoods/kibler-park.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/meyersdal.md
+  Link: <https://example.com/neighbourhoods/meyersdal.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/alrode.md
+  Link: <https://example.com/neighbourhoods/alrode.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/ridgeway.md
+  Link: <https://example.com/neighbourhoods/ridgeway.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/winchester-hills.md
+  Link: <https://example.com/neighbourhoods/winchester-hills.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/forest-hill.md
+  Link: <https://example.com/neighbourhoods/forest-hill.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/southcrest.md
+  Link: <https://example.com/neighbourhoods/southcrest.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/castleview.md
+  Link: <https://example.com/neighbourhoods/castleview.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/soweto.md
+  Link: <https://example.com/neighbourhoods/soweto.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/orlando-west.md
+  Link: <https://example.com/neighbourhoods/orlando-west.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/orlando-east.md
+  Link: <https://example.com/neighbourhoods/orlando-east.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/dube.md
+  Link: <https://example.com/neighbourhoods/dube.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/mofolo.md
+  Link: <https://example.com/neighbourhoods/mofolo.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/jabavu.md
+  Link: <https://example.com/neighbourhoods/jabavu.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/moroka.md
+  Link: <https://example.com/neighbourhoods/moroka.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/meadowlands.md
+  Link: <https://example.com/neighbourhoods/meadowlands.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/dobsonville.md
+  Link: <https://example.com/neighbourhoods/dobsonville.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/zola.md
+  Link: <https://example.com/neighbourhoods/zola.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/emndeni.md
+  Link: <https://example.com/neighbourhoods/emndeni.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/jabulani.md
+  Link: <https://example.com/neighbourhoods/jabulani.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/naledi.md
+  Link: <https://example.com/neighbourhoods/naledi.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/protea-glen.md
+  Link: <https://example.com/neighbourhoods/protea-glen.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/protea-north.md
+  Link: <https://example.com/neighbourhoods/protea-north.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/chiawelo.md
+  Link: <https://example.com/neighbourhoods/chiawelo.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/senaoane.md
+  Link: <https://example.com/neighbourhoods/senaoane.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/phiri.md
+  Link: <https://example.com/neighbourhoods/phiri.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/mapetla.md
+  Link: <https://example.com/neighbourhoods/mapetla.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/tladi.md
+  Link: <https://example.com/neighbourhoods/tladi.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/moletsane.md
+  Link: <https://example.com/neighbourhoods/moletsane.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/molapo.md
+  Link: <https://example.com/neighbourhoods/molapo.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/zondi.md
+  Link: <https://example.com/neighbourhoods/zondi.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/dlamini.md
+  Link: <https://example.com/neighbourhoods/dlamini.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/pimville.md
+  Link: <https://example.com/neighbourhoods/pimville.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/kliptown.md
+  Link: <https://example.com/neighbourhoods/kliptown.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/klipspruit.md
+  Link: <https://example.com/neighbourhoods/klipspruit.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/diepkloof.md
+  Link: <https://example.com/neighbourhoods/diepkloof.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/nooitgedacht.md
+  Link: <https://example.com/neighbourhoods/nooitgedacht.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/lanseria.md
+  Link: <https://example.com/neighbourhoods/lanseria.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/hartbeespoort.md
+  Link: <https://example.com/neighbourhoods/hartbeespoort.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/benoni.md
+  Link: <https://example.com/neighbourhoods/benoni.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/boksburg.md
+  Link: <https://example.com/neighbourhoods/boksburg.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/springs.md
+  Link: <https://example.com/neighbourhoods/springs.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/brakpan.md
+  Link: <https://example.com/neighbourhoods/brakpan.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/town.md
+  Link: <https://example.com/neighbourhoods/town.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/neighbourhoods/randburg.md
+  Link: <https://example.com/neighbourhoods/randburg.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/things-to-do/history.md
+  Link: <https://example.com/things-to-do/history.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/things-to-do/mandela.md
+  Link: <https://example.com/things-to-do/mandela.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/things-to-do/eat-out.md
+  Link: <https://example.com/things-to-do/eat-out.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/things-to-do/nightlife.md
+  Link: <https://example.com/things-to-do/nightlife.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/things-to-do/art-and-stage.md
+  Link: <https://example.com/things-to-do/art-and-stage.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/things-to-do/parks-and-views.md
+  Link: <https://example.com/things-to-do/parks-and-views.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/things-to-do/with-children.md
+  Link: <https://example.com/things-to-do/with-children.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/things-to-do/shops.md
+  Link: <https://example.com/things-to-do/shops.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/things-to-do/tourist-areas.md
+  Link: <https://example.com/things-to-do/tourist-areas.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/streets/town.md
+  Link: <https://example.com/streets/town.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/streets/sandton.md
+  Link: <https://example.com/streets/sandton.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/streets/rosebank.md
+  Link: <https://example.com/streets/rosebank.html>; rel="canonical"
+  X-Robots-Tag: noindex
+
+/streets/randburg.md
+  Link: <https://example.com/streets/randburg.html>; rel="canonical"
   X-Robots-Tag: noindex

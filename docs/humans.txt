@@ -1,5 +1,5 @@
 /* TEAM */
-Site: Visit Joburg
+Site: How To Visit Joburg
 Contact: hello@example.com
 
 /* SITE */

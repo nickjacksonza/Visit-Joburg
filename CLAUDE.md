@@ -1,6 +1,6 @@
-# Visit Joburg
+# How To Visit Joburg
 
-An independent visitor's guide to Johannesburg, built from the my-site schema, SEO and speed template. Aim: 100 in Lighthouse (performance, accessibility, best practices, SEO), clean Rich Results Test output, and pages that answer engines can read. The centrepiece is an interactive map of the city on the home page, drawn from our own SVG. `README.md` explains the layout of the repo; this file holds the working rules.
+An independent visitor's guide to Johannesburg, built from the my-site schema, SEO and speed template. Aim: 100 in Lighthouse (performance, accessibility, best practices, SEO), clean Rich Results Test output, and pages that answer engines can read. One live map of the city sits beside every page: the page tells it what to raise. The site was rebuilt around that idea in December 2026. `README.md` explains the layout of the repo; this file holds the working rules.
 
 ## Where things live
 
@@ -9,6 +9,8 @@ An independent visitor's guide to Johannesburg, built from the my-site schema, S
 | Site settings, nav, city, FAQs, posts | `src/data/site.json` | |
 | Tags, parts of the city, every area | `src/data/neighbourhoods.json` | Areas only |
 | Every attraction | `src/data/attractions.json` | Each once; `featured` ones get a card and schema |
+| Moods, ready-made days | `src/data/moods.json` | Each mood uses an area list and place tags |
+| Weekly and monthly events | `src/data/regular-events.json` | `checked` is the date all listings were last checked |
 | Map settings | `src/data/map.json` | Hexagon sizes, view frames, landmark, credit |
 | Images | `src/data/images.json` | |
 | Events | `content/events.json` | Owner edits at `/editor/` |
@@ -23,19 +25,28 @@ A place is defined in one file and referred to everywhere else by `id`. Files in
     python3 tools/check.py                  # must pass before every commit
     python3 tools/check_schema_vocab.py     # schema.org names (needs network)
     node tools/test_editor.js               # after editor or events JSON changes
-    cd docs && python3 -m http.server 3057  # preview
+    python3 tools/test_site.py              # browses the built site like a visitor (needs playwright; run after js, css or guide.py changes)
+    cd docs && python3 -m http.server 3070  # preview
     pip install pillow && python3 tools/make_images.py [name ...]   # photos and placeholders into images/ as WebP and AVIF
 
 ## Rules
 
 - `docs/` is generated and committed. Rebuild and commit it with every change to `src/`, `content/`, `css/`, `js/`, `editor/`, `images/` or `downloads/`. Never edit `docs/` by hand.
 - Visible lists and their JSON-LD are built from the same data, so they stay in step. `build.py` checks every data file and fails the build on a bad entry.
-- Pages are `src/pages/**.html` with front matter (`title`, `description`, `kind`, optional `robots`, `crumb`, `hero`, `body_class`). `kind` picks the schema built in `graph()` in `build.py`: `home`, `attractions`, `neighbourhoods`, `events`, `faq`, `blog`, `about`, `contact`. Pages under `blog/` are posts and need a matching entry in `posts`. Pages under `neighbourhoods/` are area guides and need a matching entry with a summary in `neighbourhoods.json`.
+- Pages are `src/pages/**.html` with front matter (`title`, `description`, `kind`, optional `robots`, `crumb`, `body_class`, and `map`, the page's map note as JSON). `kind` picks the schema built in `graph()` in `build.py`: `home`, `attractions`, `neighbourhoods`, `events`, `faq`, `blog`, `about`, `contact`, and for pages made from data `place` and `mood`. Pages under `blog/` are posts and need a matching entry in `posts`. Pages under `neighbourhoods/` are area guides and need a matching entry with a summary in `neighbourhoods.json`.
 - Every internal link and asset path is relative to the page depth (`{{ root }}`). Never hardcode a leading `/`.
 - No inline `style=""` attributes and no inline event handlers: the Content Security Policy blocks them. Inline `<script>` blocks are allowed only because `build.py` hashes them into the policy.
 - `example.com` appears only in `site.json` (`domain`, `email`, placeholder URLs); static files use `__DOMAIN__`, `__EMAIL__` and `__CSP__`, which `build.py` fills in.
-- Pages that must stay out of search set `robots: noindex, ...`; they are left out of the sitemap and `llms.txt`. `events.html` is noindex until real events replace the samples.
+- Pages that must stay out of search set `robots: noindex, ...`; they are left out of the sitemap and `llms.txt`. Area pages with nothing of their own to say yet are noindex too (`thin` in `tools/guide.py`); they join the sitemap once the area has a real summary or a place.
 - No iframes or third-party scripts that load on page load. The CSP sets `frame-src 'none'`; widen it only for a click-to-load embed.
+
+## Pages made from the data
+
+- `tools/guide.py` makes a page for every written-up place (`places/<id>.html`), every area (`neighbourhoods/<id>.html`), every mood and panel list (`things-to-do/<id>.html`), every picker list that isn't an area (`neighbourhoods/town.html`, `randburg.html`) and every street close-up (`streets/<id>.html`). It also makes the `{{ ..._html }}` fragments and the map's data files. `build.py` renders them all.
+- Four areas have their own text in `src/pages/neighbourhoods/<id>.html`. The header, summary, places, events and station come from the data around it, so the file holds only an optional lead paragraph and `h2` sections.
+- A list the owner marks `panel` in the editor gets a page by itself and a link at the foot of the home page. To give it a tile, add a mood that names it in `moods.json`.
+- The words are in the HTML. `js/scripts.js` adds the map, page changes without a reload, search, the planner, what's on by day and the airport picker. Elements that need script have the class `js` and stay hidden without it.
+- `js/scripts.js` swaps only `<main>` when a visitor follows a link, so anything outside it (map, nav, footer) must be the same on every page.
 
 ## Editors
 
@@ -44,7 +55,7 @@ A place is defined in one file and referred to everywhere else by `id`. Files in
 ## Events editor
 
 - `content/events.json` is the single source for events. Do not copy it into `src/data/`. `build.py` (`load_events`) validates it with the same rules as `editor/editor-lib.js`; a bad edit fails the build.
-- The file keeps one event per line, soonest first. Times are local (`2026-12-05T09:00`); `timezone` adds the offset at build. Events with `published: false`, or that have ended, are left off the page and out of the schema.
+- The file keeps one event per line, soonest first. Times are local (`2026-12-05T09:00`); `timezone` adds the offset at build. Events with `published: false`, or that have ended, are left off the page and out of the schema. Optional keys: `at` (a place or area id, which puts the event on the map) and `days` (weekdays a run is on, 0 is Sunday). `price` is the lowest price, 0 for free, or null when it is not known.
 - `editor/` is the owner's editor (static, served at `/editor/`, noindex, not in the sitemap or the `tools/check.py` page checks). It holds only `editor/sealed.json`, the encrypted token. Never commit a token.
 - After changing `editor/editor-lib.js` or the JSON layout, run `node tools/test_editor.js`. It checks that saving does not reformat the file.
 - Saves commit the JSON to `main`; `rebuild-docs.yml` rebuilds `docs/` and publishes. The workflow name must stay "Rebuild docs" because the editor follows that run.
@@ -58,33 +69,31 @@ A place is defined in one file and referred to everywhere else by `id`. Files in
 
 - `src/data/neighbourhoods.json` holds the `tags` list, the 9 `regions` (parts of the city) and every area (`places`), one per line, grouped by region. It is the single source for the neighbourhoods page, the area guides, the info boxes and the map's suburbs. `build.py` (`load_places`) checks it.
 - Each area has `id`, `name`, `region`, `major` (a main area: bold in the list), `tags`, `geo`, `geo_source` and `summary`. Optional: `aka` (other names), `direction` (for places outside the city), `good_for` (short text for the card), `notes` (for the team, never shown) and `map: false` for an area not drawn as itself (Soweto, drawn as its townships).
-- `src/data/attractions.json` holds every attraction once: `id`, `name`, optional `aka`, `area` (the area it sits in, or null outside the city), `region`, optional `direction`, `tags`, `geo`, `geo_source` and `summary`. A `featured` attraction also has `label` (the area as shown on its card), `street`, optional `locality`, `type` (schema.org), `img` and optional `free`; it gets a card and `TouristAttraction` schema on the things-to-do page. `build.py` (`load_attractions`) checks it.
+- `src/data/attractions.json` holds every attraction once: `id`, `name`, optional `aka`, `area` (the area it sits in, or null outside the city), `region`, optional `direction`, `tags`, `geo`, `geo_source` and `summary`. A `featured` attraction also has `label` (the area as shown on its card), `street`, optional `locality`, `type` (schema.org), `img` and optional `free`; it gets a photo and `TouristAttraction` schema on its page; other places are a schema.org `Place`. `build.py` (`load_attractions`) checks it.
 - Tags come only from the `tags` list in `neighbourhoods.json`, for areas and attractions alike. Add a new tag there before using it.
 - Positions: `geo` is the place's centre, `{"lat": -26.19, "lng": 28.04}`, and `geo_source` says where it came from ("OpenStreetMap", "Wikipedia: <article>", "Google Maps", "Owner: <street corner>"). Both stay null until a place is looked up. Never guess a position. `python3 tools/fetch_map_sources.py` fills them from OpenStreetMap where it can; for the rest, ask the owner for a street corner near the middle and run `--corner "<street>" "<street>"`.
-- An area with a summary gets a card on the neighbourhoods page. To give it a guide page, add `src/pages/neighbourhoods/<id>.html` with `{{ info_box }}` after the lead paragraph. Any other page can show an area's box with `{{ info_box_<id> }}` under an `h2` (the box uses an `h3`). The box lists the attractions whose `area` is that area.
+- Any page can show a short note about an area with `{{ info_box_<id> }}` under a heading.
+- Closing days: an attraction can have `closed` (weekdays, 0 is Sunday) with `closed_source` (a link to where it was checked), and `notice` (`text` and `until`) for a temporary closure. The planner warns about both. Record only what you have checked.
 - `tools/placesio.py` reads and writes both place files in their one-per-line layout; tools that change them use it.
 
 ## Map
 
+- `js/map.js` draws one canvas: every hexagon is a column at its real height (Copernicus survey, exaggerated), in the colour-wheel colours of the SVG. Areas named by the page rise and the rest dim. Zooming in swaps the 1 km hexagons for the 420 m ones.
+- What a page raises is its map note, `<main data-map="{...}">`: `areas`, `pins`, `sel`, `fit`, `events`, `gautrain`, `trail`, `stay`, `streets`. The keys are explained at the top of `tools/guide.py`, and `tools/check.py` checks that every id exists.
+- Colour tells visitors where they are. `guide.colours_css()` writes one class per area (`.c-<id>`) with its map colour and a header colour its text reads on. Don't use an area's colour for anything else.
+- A place's pin stands on the hexagon block that really holds it, which can differ from its `area` while the outlines are rough (the Apartheid Museum stands on Robertsham's block). Better outlines in the data fix this.
+- Data files, in `docs/map/`: `guide.json` (names, positions, events, search), `city.json` (1 km hexagons, roads, Gautrain, Green Route), `region.json` (420 m hexagons, loaded on the first zoom) and `streets-<id>.json` (loaded only when someone goes there). `joburg.svg` is the picture for visitors without script.
+- Street close-ups (`closeups` in `map.json`: Town, Sandton Central, Rosebank and Randburg) show real streets, buildings, parks and water from OpenStreetMap from about 11 pixels per map unit, fully at 18. The ground flattens on the way so streets, lines and pins agree. Streets are painted once onto a sheet (`paintSheet`) and the sheet moves with the map; a new one is painted when the map rests. Buildings take their area's colour and one height: OpenStreetMap doesn't know most heights, so never invent them, and never claim every building is shown. `tools/closeups.py` fetches the data. To add a close-up, add its box to `map.json`, run the tool and rebuild; its page and its button appear by themselves.
+- The Gautrain line joins the stations in order and is not the track. Say so wherever it shows. Among the streets it is dashed. Its data is `src/map/source/gautrain.json`; the guide page is `src/pages/gautrain.html`, and the timetable PDF in `downloads/` is from the 2025 fare guide brochure (June 2025). Replace it and the page's times when a newer timetable is out.
+- The Green Route is our name for the Braamfontein Spruit Trail. `tools/trail.py` (network, standard library only) joins the stretches mapped in OpenStreetMap into `src/map/source/trail.json`. Our line is about 32 km and Jozi Trails gives about 37 km for its network, so the page says both. Never trace the line from the Jozi Trails or Trailforks maps.
+- Distances on the site are straight lines, and the text says so. Never turn them into travel times.
 - The base map is our own SVG, true to geography (1 km = 10 units). `tools/make_map.py` draws `src/map/joburg.svg` from every placed area and attraction, with outlines and roads from `src/map/source/`. Never edit the SVG by hand: change `tools/make_map.py` or the data and redraw. Figma is not used (the project dropped it in December 2026); there is no hand-drawing step. See `src/map/README.md`. `src/map/audit.md` lists places still without a position and every position's source.
 - Roads run in straight lines from hexagon corner to hexagon corner on the 420 m grid (`hex_road` in `tools/make_map.py`, the owner's idea). The tool closes gaps in the OpenStreetMap data, makes two carriageways one line, lets close parallel streets share a line, ends each road on the road it meets, and prints how far roads moved (half by under about 85 m, 95% by under about 220 m). Turnoffs and bridges move onto the ring road's line. Street close-ups show the true streets.
-- Zoom blend: `js/map.js` sets `--deep` (0 to 1) from the first 420 m view to street level, and the hexagons darken and close their gaps with it. Rough suburb edges (`#areas`, `#regions`) show at whole-city view only. Icons stop growing at about 28 pixels. Suburb names print at `LABEL_SIZE` in `tools/make_map.py`, which must match the `#labels text` scale in `css/styles.css`.
-- Whole-city view stays quiet: exit numbers (`#ring-turnoffs text`) wait for the first zoom step, and `wheel()` tones down yellow, green and turquoise, which look brighter than the other hues. Close-ups fade out over their last 300 m while the simplified roads fade in (`fadeEdges` in `js/map.js`); the fade is off when no edge is in view.
-- On a phone the order is picker, map, area lists, and a choice brings the map into view (`place` and `reveal` in `js/map.js`).
-- The Gautrain (layer `gautrain`) is drawn by `tools/make_map.py` from `src/map/source/gautrain.json`: stations and two straight station-to-station lines, under the ring road. Sandton Station is also an attraction (`sandton-station`). The guide page is `src/pages/gautrain.html`. It links to the official timetable and does not copy it; the timetable PDF is in `downloads/` (copied to `docs/downloads/` by `build.py`) and comes from the Gautrain 2025 fare guide brochure (June 2025). Replace it and update the page's wording and the station times when a newer timetable is out.
-- Attraction icons are printed inside the hexagon that holds each attraction (`ICONS` in `tools/make_map.py`, our own line drawings; the icon is the first of `ICON_ORDER` found in the attraction's tags, else a map pin; a hexagon with several attractions shows the highest-ranked icon; a point in a gap takes the nearest hexagon). Layer `hex-icons` has the 1 km hexagons; `js/map.js` draws the same for the 420 m hexagons (`fine-icons`) and puts the icon on top of a raised column (`tower-icon`). The hidden layer `attractions` keeps each attraction's point with its icon and rank as classes (`i-<icon> p-<rank>`). New tags need an icon or fall back to the pin; `transport` is the tag for stations, `hotels` for hotels.
 - Every shape's `id` is its place id in `neighbourhoods.json`. Never repeat names, tags or summaries in the SVG.
-- `src/data/map.json` holds the hexagon levels, the view frames drawn on the map (the site strips them), the landmark and the credit.
 - Hexagons have levels (`hex_levels` in `map.json`): about 1 km at city level, about 420 m at region level (`src/map/hexes-region.svg`, loaded only when a visitor zooms into a region), about 100 m in detail views only. Never draw the 100 m level across the whole map; it is about 96,000 shapes.
-- Toggles highlight areas with hexagons: the `hexes` layer has one shape per area, `hex-<place id>`. Do not shade the area outlines themselves.
-- The ring road (N1 Western, N3 Eastern and N12 Southern Bypass, layer `ring-road`) is the map's main landmark. Keep it prominent and above the area shading in every view. Its turnoffs (`ring-turnoffs`, ids `turnoff-<road>-<exit>`) and bridges (`ring-bridges`) sit on top of it.
 - `tools/fetch_map_sources.py` and `tools/make_map.py` are one-off tools: they need the network and `pip install shapely`. The site build never runs them.
-- The map's look is a forest-green base with colour-wheel hexagons (hue from the compass direction around the city centre, richness from distance). The wheel colours stay as fill attributes in the SVG, so the no-script picture and Figma show them. Every colour the site adds (forest, dimming, the lifted columns, labels) is a `--map-*` token in `css/styles.css`, never an inline style.
-- Home-page map: `build.py` (`build_map`) writes `docs/map/joburg.svg` from `src/map/joburg.svg` without the view frames and `data-` notes. The page shows it as a lazy `<img>`; `js/map.js` swaps in the inline SVG when someone uses the suburb picker or taps the map, zooms to the suburb, swaps in the 420 m hexagons (`docs/map/region.json`, centres and colours from `src/map/hexes.json`, fetched on the first zoom) and lifts the suburb's hexagons as columns. While zoomed, names and symbols keep their size on screen (`--z`) and lines keep their width. The picker lists the area lists first (`group:<id>`: zoom to fit and raise all its suburbs in the list's colour), then each part of the city, starting with "All of <part>" (`all:<region id>`: stays at whole-city view and raises every suburb in that part). The picker also has a Transport option, "Gautrain stations" (`gautrain`, built into `js/map.js`, not an area list): at whole-city view it raises the 1 km hexagon under each station on the map in a gold (north) to purple (south) gradient (`--map-gold`, `--map-purple`). Stations off the map (Centurion, Pretoria, Hatfield) are left out. A second panel, Area lists, shows the lists marked `panel` as buttons. Both panels fold away under their headings. Raised columns keep see-through sides so the roads show. The map zooms by hand too (`manualZoom` in `js/map.js`): + and − buttons (`.map-zoom`), Ctrl or Cmd with the wheel (a trackpad pinch sends the same; a plain wheel only shows a hint, so the page still scrolls), two fingers on touch (one finger scrolls the page, `touch-action: pan-y`), mouse drag, and + − and the arrow keys when the map has focus. Zooming in past 40% of the map swaps in the 420 m hexagons; zooming out to whole city restores the 1 km ones. Names have levels, all in Cal Sans: whole-city view names the parts of the city (`region-labels`, short names from `regions` in `neighbourhoods.json`); zooming in adds arterial names (`rl`) and area names, most important first. `make_map.py` gives each area name the first zoom level (`l1` to `l3`, tested at `LABEL_Z`) where it clears the names already shown; `js/map.js` sets `z1` to `z3` on the map as it zooms, later on small screens, where names print larger (`--k`). Areas that never fit are named under the pointer only. Inner-city streets are not named. Raised towers have a darker side and an opaque top, and are kept low (6 to 7% of the view).
-- Street close-ups (`closeups` in `map.json`: Town, Randburg, Sandton and Rosebank) show real streets, buildings, parks and water from OpenStreetMap once 1 km takes 200 pixels on screen. `tools/closeups.py` fetches them (network, standard library only) into `src/map/source/streets-<id>.json` in longitude and latitude, and `build.py` turns them into `docs/map/streets-<id>.json` on the map's grid, so they stay lined up after `make_map.py` runs. `js/map.js` loads a close-up only when someone picks it (`streets:<id>` in the picker), presses "See its streets" on a suburb inside it, or zooms in there by hand. Inside a close-up the simplified roads, the ring road's line and the Gautrain's straight lines are hidden, because the real roads are drawn; freeways keep a dark edge. Do not claim every building is shown: OpenStreetMap has gaps, above all around Ferndale. Neighbouring boxes overlap by 300 m so their fades meet without a seam. `centre` in `map.json` sets where the view opens. To add one, add its box to `map.json`, run the tool and rebuild.
-- Braamfontein Spruit Trail (`trail` in the picker and the Area lists panel): `tools/trail.py` (network, standard library only) joins the stretches mapped as the trail in OpenStreetMap, and the paths between them, into `src/map/source/trail.json` with the parks they pass. `build.py` adds it to the web copy of the map as layer `trail`, under the Gautrain; it isn't in `src/map/joburg.svg`. The line shows at every zoom; its parks and their names show only when picked (`trail-on`). Our line is about 32 km and Jozi Trails gives about 37 km for its network, so the note says both. Never trace the line from the Jozi Trails or Trailforks maps.
-- Hills and ridges (`heights` in the picker and the Area lists panel, built into `js/map.js`): every 420 m hexagon stands at its real height, about 9 times taller than life, coloured green (low) to gold (high) with the `--map-low`, `--map-hl-green` and `--map-gold` tokens. `tools/heights.py` (network, `pip install rasterio numpy`) reads the Copernicus GLO-30 survey into `src/map/source/heights.json`; `build.py` turns that into `docs/map/heights.json`, loaded only when someone picks the view. `hills` in `map.json` names the hills, most important first; each label sits on the highest ground within `reach` km (0.5 if not given) and names that don't fit wait for a zoom. The survey includes trees and buildings, so heights are shown as "about". Keep the Copernicus credit in the note.
 - Keep the credit "Base outlines © OpenStreetMap contributors". Public map services (Google Maps, OpenStreetMap, Wikipedia) may be used to look up an address or a place's position; record where it came from in `geo_source`. Never trace or copy shapes, artwork or tiles from someone else's map.
+
 
 ## Photos
 
@@ -93,33 +102,38 @@ A place is defined in one file and referred to everywhere else by `id`. Files in
 
 ## Content
 
-- Facts about places must be checkable and slow to change. Do not list opening hours or prices for attractions; tell visitors to check with the place.
+- Facts about places must be checkable and slow to change. Do not list opening hours or prices for attractions; tell visitors to check with the place. Closing days are the exception, because the planner needs them, and each links to its source.
+- Every event links to a page where its date can be checked. When you recheck the listings, update `checked` in `regular-events.json`.
 - Never invent reviews, ratings, awards or events. The site is not an official tourism body and must not suggest it is.
 - Attractions use `TouristAttraction`, with a second type (`Museum`, `Park`, `LandmarksOrHistoricalBuildings`) when one fits. All places link to the `TouristDestination` node by `@id`.
 
 ## Design
 
-- Colours come only from the tokens in `css/styles.css`: `--red --orange --yellow --green --blue --violet --offblack --offwhite --grey`, each with a dark-scheme value. `tools/check.py` checks contrast for both schemes. Yellow is a background only, with off-black text.
-- Headings use Cal Sans (`--display`); body text uses the system stack.
-- No auto-playing sliders or carousels. Nothing moves without the visitor asking.
+- Colours come only from the tokens at the top of `css/styles.css`, each with a dark-scheme value, plus the area colours. `tools/check.py` checks contrast for both schemes and for every area header. Gold is a background only, with dark text.
+- Headings use Cal Sans (`--display`), in sentence case; body text uses the system stack.
+- Wide screens show the panel beside the map. Under 900 px the map is on top and the panel slides over it.
+- No auto-playing sliders or carousels. Nothing moves without the visitor asking, apart from one short rise when the map first loads (none with reduced motion).
 
 ## Quality bar for any page
 
 - One `h1`, headings in order, a unique `title` (10 to 70 characters with the site name) and `description` (50 to 170), one canonical.
-- Every image: `width`, `height`, `alt`, `srcset` and `sizes`. Only the hero is eager. All others are lazy.
+- Every image: `width`, `height` and `alt`. Large photos also have `srcset` and `sizes`. Only a photo at the top of its page is eager. All others are lazy.
 - Schema describes only what is visible on the page. Nodes link by `@id`.
 - Contrast 4.5 to 1, visible focus, 44 px targets, labelled form fields, a skip link, reduced-motion support. No script is needed to read content or use the nav.
 - Third-party scripts load on first interaction or after 8 seconds. Analytics starts with consent denied.
 
 ## Deploy
 
-- GitHub Pages: deploy from branch `main`, folder `/docs`. Merging to `main` is a live deploy. Only the owner merges.
+- GitHub Pages: deploy from branch `main`, folder `/docs`. Merging to `main` is a live deploy. Only the owner merges, or asks for it.
+- Home server: `deploy/proxmox/` holds the nginx settings and the update script for the copy on pve2, which pulls `main` every 15 minutes.
 
 ## State of the work (update as it changes)
 
 - The map is drawn entirely by code (`tools/make_map.py`); Figma was dropped. The old Figma file "Visit Joburg Map" holds a copy of the map as of 1 December 2026 and is not kept in step. Most areas are still rough cells around one point; better shapes come from outlines in the data, not from hand-drawing.
 - Areas still without a position are listed in `src/map/audit.md` (Craighall, Kramerville, Crown Mines, Chiawelo, Phiri, Zondi, Glenferness and a few more). The owner can give a street corner for each.
-- 69 of 207 areas have a summary, including all 63 main areas, and 4 have a guide page (Braamfontein, Fourways, Sandton, The Parks). Many summaries are short and say "We list no visitor sights here yet"; they need real write-ups as the owner adds detail. Sandton and The Parks are names for groups of suburbs, so they have no position and are not drawn as themselves (`map: false`). Benoni, Boksburg, Springs and Brakpan are places just outside the city (`outlying`, direction east), drawn as edge arrows with no summary yet. Kempton Park, Rhodesfield and O.R. Tambo International Airport are areas in the east, so the Gautrain option can raise the airport and Rhodesfield stations. Area write-ups are the next big content job; if they grow long, consider one Markdown file per area in `content/areas/` with an editor.
+- 69 of 207 areas have a summary, including all 63 main areas, and 4 have their own text (Braamfontein, Fourways, Sandton, The Parks). About 24 summaries only say that we list no sights there; the site leaves that sentence out, shows the closest places and keeps those pages out of search until they have a real write-up. Area write-ups are the next big content job. Sandton and The Parks are names for groups of suburbs, so they have no position and rise as their suburbs (`map: false`).
+- Before launch: the domain, email, phone, social links and Formspree ID in `site.json` are placeholders. Social links ending in `/example` are left off the site.
+- The hills view and the newsletter sign-up of the first version were left out of the rebuild.
 - Ideas for the map, proposed to the owner in December 2026 and not yet agreed: Town in 3D on top of its street close-up (about a third of the centre's buildings have a height in OpenStreetMap, so never invent the rest).
 - The editors need setting up on the live site after the first merge (see `README.md`).
 

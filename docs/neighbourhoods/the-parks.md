@@ -1,20 +1,10 @@
-Neighbourhood guide
+[‹ All areas](https://example.com/neighbourhoods.html)
 
 # The Parks
 
-"The Parks" is a local name for a group of suburbs north of the city centre whose names start with Park: Parkhurst, Parkview, Parktown, Parkwood, Parktown North and Parkmore. They are leafy, mostly residential and close to Rosebank.
-
-## The Parks at a Glance
-
-A local name for a group of leafy suburbs north of the city centre whose names start with Park, from Parkhurst and Parkview to Parktown.
-
-**Part of the city**
-
 Sandton, Rosebank and North Central
 
-**Good for**
-
-Food, Outdoors
+"The Parks" is a local name for a group of suburbs north of the city centre whose names start with Park: Parkhurst, Parkview, Parktown, Parkwood, Parktown North and Parkmore. They are leafy, mostly residential and close to Rosebank.
 
 ## What to Do
 
@@ -24,63 +14,25 @@ Each suburb has a different character, so pick one or two for a day. Parkhurst h
 
 Walk 4th Avenue for coffee, lunch and independent shops. It is the busiest of the Parks in the evenings.
 
-### Parkhurst at a Glance
-
 A residential suburb known for 4th Avenue, a street of restaurants, cafés and independent shops. One of the Parks.
 
-**Part of the city**
-
-Sandton, Rosebank and North Central
-
-**Good for**
-
-Food, Shopping
-
-**Places here**
-
-- 4th Avenue, Parkhurst
-
-[Open in Maps: Parkhurst](https://www.google.com/maps/search/?api=1&query=-26.1397,28.0189)
+[See Parkhurst on the map](https://example.com/neighbourhoods/parkhurst.html)
 
 ## Parkview
 
 Zoo Lake is the main draw. Bring a picnic, hire a rowing boat, or walk around the lake. A small strip of restaurants on Tyrone Avenue is a short drive away.
 
-### Parkview at a Glance
-
 A leafy residential suburb beside Zoo Lake, with a golf course and a small strip of shops and restaurants on Tyrone Avenue. One of the Parks.
 
-**Part of the city**
-
-Sandton, Rosebank and North Central
-
-**Good for**
-
-Outdoors, Food, Family
-
-**Places here**
-
-- [Zoo Lake](https://example.com/things-to-do.html#zoo-lake)
-
-[Open in Maps: Parkview](https://www.google.com/maps/search/?api=1&query=-26.1642,28.0253)
+[See Parkview on the map](https://example.com/neighbourhoods/parkview.html)
 
 ## Parktown
 
 Parktown sits on a ridge, and many of its old houses were designed by the architect Herbert Baker. Most are private, so look from the street and respect residents. The area also has several large hospitals, so traffic is heavy on weekdays.
 
-### Parktown at a Glance
-
 A suburb on a ridge north of Braamfontein, known for its old houses, many designed by Herbert Baker, and for several large hospitals. One of the Parks.
 
-**Part of the city**
-
-Sandton, Rosebank and North Central
-
-**Good for**
-
-History, Architecture
-
-[Open in Maps: Parktown](https://www.google.com/maps/search/?api=1&query=-26.1817,28.0278)
+[See Parktown on the map](https://example.com/neighbourhoods/parktown.html)
 
 ## Parkwood, Parktown North and Parkmore
 
@@ -94,6 +46,28 @@ The Parks do not have their own Gautrain stations. Use Rosebank station and take
 
 The streets are quiet and the main shopping streets are busy. Keep valuables out of sight, park in guarded or well-lit places, and use ride-hailing after dark.
 
-See more [neighbourhoods](https://example.com/neighbourhoods.html) or the full list of [things to do](https://example.com/things-to-do.html).
+- [Eat out](https://example.com/things-to-do/eat-out.html)
+- [Parks and views](https://example.com/things-to-do/parks-and-views.html)
+
+## In The Parks
+
+- [**Zoo Lake**Parkview](https://example.com/places/zoo-lake.html)
+- [Nine Yards**Parkwood](https://example.com/places/nine-yards.html)
+- [4th Avenue, Parkhurst**Parkhurst](https://example.com/places/fourth-avenue-parkhurst.html)
+
+## Nearest Gautrain
+
+Rosebank, 1.5 km from the middle of The Parks in a straight line.
+
+[See the streets of Rosebank](https://example.com/streets/rosebank.html)
+
+## Suburbs in The Parks
+
+- [Parkhurst](https://example.com/neighbourhoods/parkhurst.html)
+- [Parktown North](https://example.com/neighbourhoods/parktown-north.html)
+- [Parkview](https://example.com/neighbourhoods/parkview.html)
+- [Parkwood](https://example.com/neighbourhoods/parkwood.html)
+- [Parktown](https://example.com/neighbourhoods/parktown.html)
+- [Parkmore](https://example.com/neighbourhoods/parkmore.html)
 
 Source: https://example.com/neighbourhoods/the-parks.html

@@ -1,4 +1,4 @@
-Blog
+[‹ Explore](https://example.com/index.html)
 
 # Johannesburg Travel Notes
 

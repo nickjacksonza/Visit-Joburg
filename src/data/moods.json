@@ -1,0 +1,17 @@
+{
+  "moods": [
+    {"id": "history", "name": "History", "list": "history-and-heritage", "tags": ["history", "museums"], "text": "Gold, apartheid and the people who ended it. Most of it happened in three clusters: Soweto, Town and Rivonia."},
+    {"id": "mandela", "name": "Mandela’s Joburg", "list": "mandelas-joburg", "places": ["mandela-house", "constitution-hill", "liliesleaf", "apartheid-museum", "vilakazi-street", "nelson-mandela-square", "nelson-mandela-bridge", "soccer-city"], "text": "The homes, hideouts and courtrooms of one life, from a room in Alexandra to the house in Houghton."},
+    {"id": "eat-out", "name": "Eat out", "list": "good-restaurants", "tags": ["food"], "text": "Joburg eats in strips. Pick a street, get dropped off, and walk up and down it."},
+    {"id": "nightlife", "name": "Nightlife", "list": "nightlife", "places": ["joburg-theatre", "market-theatre", "montecasino", "nelson-mandela-square"], "text": "Go straight to the door by ride-hailing and home the same way. Pick one area for the night."},
+    {"id": "art-and-stage", "name": "Art and stage", "list": "arts-and-galleries", "tags": ["arts"], "text": "Galleries cluster in Rosebank and Parkwood. Theatre and street art are in Town."},
+    {"id": "parks-and-views", "name": "Parks and views", "list": "parks-and-green-spaces", "tags": ["outdoors"], "trail": true, "text": "From above, much of Joburg is treetops. These are the places to get under them, or over them. The light green line is the Green Route."},
+    {"id": "with-children", "name": "With children", "list": "family-days-out", "tags": ["family"], "text": "Animals, boats and room to run."},
+    {"id": "shops", "name": "Shops", "tags": ["shopping"], "text": "Malls are where Joburg meets, eats and parks. The smaller precincts have more to find."}
+  ],
+  "days": [
+    {"id": "first-day", "name": "Your first day", "img": "post-first-day", "text": "The Apartheid Museum, lunch on Vilakazi Street, then the old prison at Constitution Hill.", "stops": ["apartheid-museum", "vilakazi-street", "mandela-house", "hector-pieterson", "constitution-hill"], "start": "san", "weekday": 2},
+    {"id": "slow-green-day", "name": "A slow, green day", "img": "attr-botanical-garden", "text": "Rowing boats, roses and lunch on 4th Avenue, all within a few kilometres of Rosebank.", "stops": ["zoo-lake", "botanical-garden", "fourth-avenue-parkhurst"], "start": "ros", "weekday": 6},
+    {"id": "town-and-the-arts", "name": "Town and the arts", "img": "attr-constitution-hill", "text": "Rock art, the Constitutional Court and a show in Newtown. Use a guide or a driver between stops.", "stops": ["origins-centre", "constitution-hill", "nelson-mandela-bridge", "market-theatre"], "start": "prk", "weekday": 4}
+  ]
+}

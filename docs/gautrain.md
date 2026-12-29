@@ -1,6 +1,6 @@
-Transport
+[‹ Getting around](https://example.com/getting-around.html)
 
-# Gautrain Guide for Visitors
+# Gautrain guide for visitors
 
 The Gautrain is the rapid rail line that links O.R. Tambo International Airport, Sandton, Rosebank, Park Station in the city centre, Midrand and Pretoria. It is the quickest way to cross the north of Johannesburg, and the easiest way to leave the airport.
 
@@ -11,7 +11,9 @@ The Gautrain has two lines. They meet at Marlboro station, just east of Sandton.
 - **North-South line:** Park Station, Rosebank, Sandton, Marlboro, Midrand, Centurion, Pretoria and Hatfield.
 - **Airport line:** Sandton, Marlboro, Rhodesfield and O.R. Tambo International Airport.
 
-The orange line on our [map of Johannesburg](https://example.com/index.html#map-h) shows both lines. It joins the stations in order and does not follow the exact track.
+The gold line on the map shows both lines. It joins the stations in order and does not follow the exact track.
+
+See the streets around the stations: [Sandton Central](https://example.com/streets/sandton.html), [Rosebank](https://example.com/streets/rosebank.html) and [Town](https://example.com/streets/town.html).
 
 ## Stations Visitors Use Most
 

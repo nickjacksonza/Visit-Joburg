@@ -1,2 +1,11 @@
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap bar"><a class="brand" href="{{ root }}./"><img src="{{ root }}images/logo.svg" alt="" width="32" height="32"><span>{{ short_name }}</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" aria-label="Main">{{ nav }}</nav></div></header>
+<section id="stage" aria-label="Map of Johannesburg" data-root="{{ root }}" data-v="{{ map_v }}">
+<noscript><img src="{{ root }}map/joburg.svg" width="597" height="632" alt="Map of Johannesburg in coloured hexagons, with the ring road, main roads, the Gautrain and the Green Route"></noscript>
+<canvas id="map" tabindex="0" role="img" aria-label="Map of Johannesburg drawn as coloured hexagon columns. Arrow keys move it, plus and minus zoom. Everything on it is also listed on the page."></canvas>
+<div class="keys js"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button></div>
+<div class="layers js" role="group" aria-label="Map layers"><button type="button" id="whole">Whole city</button><button type="button" data-layer="gautrain" aria-pressed="false">Gautrain</button><button type="button" data-layer="trail" aria-pressed="false">Green Route</button>{{ layers }}</div>
+<p id="say" class="js" hidden></p>
+<p class="credit"><a href="https://www.openstreetmap.org/copyright" rel="noopener">&copy; OpenStreetMap contributors</a></p>
+</section>
+<div id="panel">
+<header class="top"><a class="brand" href="{{ root }}./"><img src="{{ root }}images/logo.svg" alt="" width="30" height="34"><span>{{ name }}</span></a></header>

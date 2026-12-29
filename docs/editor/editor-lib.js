@@ -23,6 +23,7 @@
     return v;
   }
   function price(v, name) {
+    if (v === null) return null;  // not known: the site says to check with the organiser
     if (typeof v !== "number" || !isFinite(v) || Math.abs(Math.round(v * 100) - v * 100) > 1e-9)
       throw new Error("Price for " + name + " must be a number with at most two decimals, like 150 or 99.50.");
     if (v < 0 || v > MAX_PRICE) throw new Error("Price for " + name + " must be between 0 and " + MAX_PRICE + ".");
@@ -41,9 +42,18 @@
     var url = text(e.url, "Link", LIMITS.url, true);
     if (!/^https:\/\/[^\s]+\.[^\s]+$/.test(url)) throw new Error("The link for " + name + " must start with https://.");
     if (typeof e.published !== "boolean") throw new Error("Published must be on or off.");
-    return { id: id, name: name, description: text(e.description || "", "Description", LIMITS.description, true),
+    var out = { id: id, name: name, description: text(e.description || "", "Description", LIMITS.description, true),
              start: start, end: end, place: text(e.place, "Area", LIMITS.place, true), street: text(e.street, "Street", LIMITS.street, true),
              url: url, price: price(e.price, name), published: e.published };
+    if (e.at) {  // optional: the place or area id that lights up on the map (build.py checks that it exists)
+      if (typeof e.at !== "string" || !SLUG.test(e.at)) throw new Error("The map id for " + name + " must look like montecasino.");
+      out.at = e.at;
+    }
+    if (e.days !== undefined) {  // optional: for a run that skips some days of the week (0 is Sunday)
+      if (!Array.isArray(e.days) || !e.days.length || e.days.some(function (d) { return !Number.isInteger(d) || d < 0 || d > 6; })) throw new Error("Days for " + name + " must be a list of numbers from 0 (Sunday) to 6.");
+      out.days = e.days.slice();
+    }
+    return out;
   }
 
   // Returns a cleaned copy, soonest event first, with keys in the file's usual order. Throws Error with a plain message.
@@ -57,16 +67,18 @@
     return { timezone: data.timezone, currency: data.currency, events: events };
   }
 
-  var KEYS = ["id", "name", "description", "start", "end", "place", "street", "url", "price", "published"];
+  var KEYS = ["id", "name", "description", "start", "end", "place", "street", "url", "price", "published"], EXTRA = ["at", "days"];
   // One event per line keeps edits on GitHub readable: the diff shows one changed line per event.
   function dump(data) {
     var lines = ["{", '  "timezone": ' + JSON.stringify(data.timezone) + ",", '  "currency": ' + JSON.stringify(data.currency) + ",", '  "events": ['];
     data.events.forEach(function (e, n) {
-      lines.push("    {" + KEYS.map(function (k) { return JSON.stringify(k) + ": " + JSON.stringify(e[k]); }).join(", ") + "}" + (n < data.events.length - 1 ? "," : ""));
+      lines.push("    {" + KEYS.concat(EXTRA.filter(function (k) { return e[k] !== undefined; })).map(function (k) { return JSON.stringify(k) + ": " + list(e[k]); }).join(", ") + "}" + (n < data.events.length - 1 ? "," : ""));
     });
     lines.push("  ]", "}");
     return lines.join("\n") + "\n";
   }
+
+  function list(v) { return Array.isArray(v) ? "[" + v.join(", ") + "]" : JSON.stringify(v); }
 
   function summary(a, b) {
     var out = [], old = {}, nu = {};

@@ -1,6 +1,6 @@
-# Visit Joburg
+# How To Visit Joburg
 
-An independent visitor's guide to Johannesburg. A fast, accessible static site built from the [my-site](https://github.com/nickjacksonza/my-site) schema, SEO and speed template, with an interactive map of the city drawn from our own SVG.
+An independent visitor's guide to Johannesburg. A fast, accessible static site built from the [my-site](https://github.com/nickjacksonza/my-site) schema, SEO and speed template, with one live map of the city beside every page: pick a mood, a place, a day or a street, and the map shows it.
 
 The aim is 100 in every Lighthouse category, clean Rich Results Test output, and pages that answer engines can read. Working rules for anyone editing the code, people or Claude, are in [`CLAUDE.md`](CLAUDE.md).
 
@@ -10,7 +10,8 @@ The aim is 100 in every Lighthouse category, clean Rich Results Test output, and
     python3 tools/check.py                  # headings, images, links, JSON-LD, contrast, sitemap, map colours
     python3 tools/check_schema_vocab.py     # every schema.org type and property exists (needs network)
     node tools/test_editor.js               # the two editors' rules, and that saves don't reformat their files
-    cd docs && python3 -m http.server 3057  # then open http://localhost:3057
+    cd docs && python3 -m http.server 3070  # then open http://localhost:3070
+    python3 tools/test_site.py              # browses the site like a visitor, on four screen sizes (needs playwright)
 
 Run the build and the checks before every commit, and commit `docs/` with your changes. GitHub Pages serves `docs/` from `main`.
 
@@ -25,7 +26,8 @@ Run the build and the checks before every commit, and commit `docs/` with your c
 | `src/map/` | The base map: the SVG, its sources and the hexagon data. See [`src/map/README.md`](src/map/README.md). |
 | `css/`, `js/` | Readable sources. The build minifies them and adds a content hash to each URL. |
 | `editor/` | The owner's editors: events and area lists. |
-| `tools/` | Checks, tests, images and the one-off map tools. |
+| `tools/` | The page generator (`guide.py`), checks, tests, images and the one-off map tools. |
+| `deploy/proxmox/` | Settings and update script for the copy on the home server. |
 | `docs/` | The built site. Generated: never edit by hand. |
 
 `build.py` reads everything, checks it, and writes `docs/`. A bad entry in any data file stops the build with a plain message, so the live site keeps its last good version.
@@ -37,6 +39,8 @@ Run the build and the checks before every commit, and commit `docs/` with your c
 | `src/data/site.json` | Site settings: name, contact details, nav, city, FAQs, blog posts, analytics ids | Developer |
 | `src/data/neighbourhoods.json` | The tag list, the 9 parts of the city and every area (196): position, summary, tags | Developer |
 | `src/data/attractions.json` | Every attraction once (28). Featured ones get a card and schema on the things-to-do page | Developer |
+| `src/data/moods.json` | The moods on the home page and the ready-made days | Developer |
+| `src/data/regular-events.json` | Weekly and monthly events, and the date all listings were checked | Developer |
 | `src/data/map.json` | Map settings: hexagon sizes, the view frames, the landmark and the credit | Developer |
 | `src/data/images.json` | Each image, its sizes and alt text | Developer |
 | `content/events.json` | Events | Owner, at `/editor/` |
@@ -46,34 +50,27 @@ Each file keeps one item per line, so a change shows as one line on GitHub. A pl
 
 **Positions.** Each area and attraction has one `geo` (its centre) and a `geo_source` saying where the position came from. Examples are "OpenStreetMap", "Wikipedia: Kliptown" or "Owner: the corner of Waterfall Avenue and Athole Avenue". `geo` stays `null` until a place has been looked up. Never guess a position.
 
-## Neighbourhoods and info boxes
+## Pages made from the data
 
-- An area with a `summary` gets a card on the neighbourhoods page. Every area appears in the list at the foot of that page, grouped by part of the city. Main areas (`major`) are in bold.
-- An area guide is a page at `src/pages/neighbourhoods/<id>.html` with `{{ info_box }}` after the lead paragraph. Braamfontein and Fourways are the examples.
-- The info box shows the area's summary, part of the city, tags and the attractions in it. Any page can show one with `{{ info_box_<id> }}`.
-- The neighbourhoods page also lists the area lists, so the groups on the map can be read without script.
+Every written-up place, every area, every mood and every street close-up gets its own page from the data files. Four areas (Braamfontein, Fourways, Sandton and The Parks) also have their own text in `src/pages/neighbourhoods/`. An area with nothing to say yet still has a page, which shows the closest places and stays out of search.
 
 ## The map
 
-The home page shows the map in a full-width green band.
+- **Columns:** each hexagon stands at its real height above sea level, exaggerated. Its colour comes from its direction and distance from the centre, and the same colour marks that area's page.
+- **Moods, places and days:** what a page is about rises, and the rest of the city dims.
+- **Streets:** Town, Sandton Central, Rosebank and Randburg have real streets, buildings and parks. Use the buttons on the map, zoom in by hand, or press "See its streets" on a place.
+- **Gautrain and Green Route:** switch either line on over any view. Each has a guide page.
+- **My day:** collects stops, orders them, draws the route and warns about closing days. It is kept in the visitor's browser only.
+- **Without script:** every page still reads in full, with a picture of the map.
 
-- **Without script:** it's a plain picture.
-- **The picker:** choosing an area list, a part of the city or a single suburb zooms in and lifts that area's hexagons as see-through columns. Tapping a suburb on the map picks it too.
-- **The Area lists panel:** shows the owner's lists as colour-coded buttons.
-- **Zooming in:** the map swaps its 1 km hexagons for 420 m ones.
-- **Street close-ups:** around Town, Rosebank, Sandton and Randburg, zooming right in shows the real streets and buildings from OpenStreetMap. Each close-up loads only when someone goes there.
-- **Braamfontein Spruit Trail:** a thin green line shows the cycling and walking trail at every zoom. Picking it lights up the parks along the way. `python3 tools/trail.py` fetches it from OpenStreetMap.
-- **Hills and ridges:** raises every hexagon to its real height above sea level, exaggerated about 9 times. `python3 tools/heights.py` fetches the heights (needs the network and `pip install rasterio numpy`).
-- **Loading:** the map and its data load only when someone first uses the map.
-
-The map file is our own SVG, true to geography (1 km = 10 units). `tools/make_map.py` draws it from OpenStreetMap data and the positions in the data files; nobody edits the SVG by hand. Suburbs and attractions sit where they really are; roads are straightened to run from hexagon corner to hexagon corner, and the street close-ups show the true streets. Every shape's id is its place id. The map tools need the network and `pip install shapely`; the site build never runs them.
+The map's base file is our own SVG, true to geography (1 km = 10 units), which `tools/make_map.py` draws from OpenStreetMap data and the positions in the data files. The map tools need the network and `pip install shapely`; the site build never runs them.
 
     python3 tools/fetch_map_sources.py      # look up places without a position, and fill in geo
     python3 tools/fetch_map_sources.py --corner "Waterfall Avenue" "Athole Avenue"   # where two streets meet
     python3 tools/closeups.py               # fetch the street close-ups listed in src/data/map.json
+    python3 tools/trail.py                  # fetch the Green Route
+    python3 tools/heights.py                # fetch the heights
     python3 tools/make_map.py               # redraw the map, hexagons and audit (src/map/audit.md)
-
-`src/map/audit.md` lists the places still without a position and the source of every position.
 
 ## The editors
 
@@ -93,26 +90,28 @@ To turn the editors on:
 | Page | Schema |
 |------|--------|
 | Home | WebPage, TouristDestination (Johannesburg), Organization, WebSite |
-| Things to do | CollectionPage, TouristAttraction (with Museum, Park and others), ItemList |
-| Neighbourhoods and area guides | CollectionPage, Place |
-| Getting around | WebPage |
-| Events | CollectionPage, Event (finished events drop off at build time) |
-| FAQ | FAQPage with speakable |
-| Blog and posts | CollectionPage, BlogPosting |
+| Things to do, and one page per mood | CollectionPage, ItemList |
+| Places | TouristAttraction (with Museum, Park and others) or Place |
+| Neighbourhoods and areas | CollectionPage, Place |
+| Streets, Gautrain, Green Route, Getting around, My day | WebPage |
+| What's on | CollectionPage, Event (finished events drop off at build time) |
+| Questions | FAQPage with speakable |
+| Travel notes and posts | CollectionPage, BlogPosting |
 | About, Contact, Accessibility, 404 | AboutPage, ContactPage, WebPage |
 
-Every page has breadcrumbs, a `.md` twin, and an entry in `sitemap.xml`, `llms.txt` and `llms-full.txt`.
+Every page has breadcrumbs and a `.md` twin. Every page open to search is in `sitemap.xml`, `llms.txt` and `llms-full.txt`.
 
 ## Before launch
 
 - Set `domain` (and `cname` if needed) in `site.json`, plus the real email, phone, social links and Formspree ID.
-- Set up the editors, replace the sample events and remove `robots: noindex, follow` from `src/pages/events.html`.
+- Set up the editors, and recheck the event listings.
 - Confirm the About page's statements on who writes the guide and how listings are chosen.
 - Follow the launch checklist in the template's `speed-seo.html`.
 
 ## Deploy
 
 - **GitHub Pages:** Settings, Pages, deploy from `main`, folder `/docs`. `.github/workflows/rebuild-docs.yml` rebuilds `docs/` after edits made on GitHub, and weekly so past events drop off. Merging to `main` is a live deploy.
+- **Home server (pve2):** a small container serves `docs/` and pulls `main` every 15 minutes. See `deploy/proxmox/`.
 - **Shared hosting:** upload everything inside `docs/`. `.htaccess` adds caching, compression and security headers. `_headers` does the same on Cloudflare Pages or Netlify.
 
 Fonts: Cal Sans is under the SIL Open Font License (`fonts/cal-sans/OFL.txt`). Map data © OpenStreetMap contributors, under the Open Database License.

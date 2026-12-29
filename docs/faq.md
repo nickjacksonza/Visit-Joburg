@@ -1,4 +1,4 @@
-Questions and answers
+[‹ Explore](https://example.com/index.html)
 
 # Johannesburg Travel Questions
 

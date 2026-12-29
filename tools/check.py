@@ -167,14 +167,27 @@ def lum(h):
     return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
 def ratio(a, b):
     x, y = sorted([lum(a), lum(b)]); return (y + .05) / (x + .05)
-light = dict(re.findall(r"--(\w+):(#[0-9a-f]{6})", css.split("@media (prefers-color-scheme:dark)")[0]))
-dark = {**light, **dict(re.findall(r"--(\w+):(#[0-9a-f]{6})", css.split("@media (prefers-color-scheme:dark){:root{")[1].split("}}")[0]))}
+light = dict(re.findall(r"--([\w-]+):(#[0-9a-f]{6})", css.split("@media (prefers-color-scheme:dark)")[0]))
+dark = {**light, **dict(re.findall(r"--([\w-]+):(#[0-9a-f]{6})", css.split("@media (prefers-color-scheme:dark){:root{")[1].split("}}")[0]))}
 for scheme, t in (("light", light), ("dark", dark)):
-    bg = t["offwhite"] if scheme == "light" else t["offblack"]
-    for name in ("red", "orange", "green", "blue", "violet", "grey", "offblack" if scheme == "light" else "offwhite"):
-        if ratio(t[name], bg) < 4.5: err(f"contrast ({scheme}): {name} on background {ratio(t[name], bg):.2f}")
-    if ratio("#1a1c20", t["yellow"]) < 4.5: err(f"contrast ({scheme}): text on yellow")
-    if ratio(bg, t["violet"]) < 4.5: err(f"contrast ({scheme}): background colour on violet")
+    for fg, bg in (("ink", "bg"), ("soft", "bg"), ("violet", "bg"), ("ink", "tint"), ("soft", "tint"), ("violet", "tint"), ("on-violet", "violet"), ("dark", "gold")):
+        if ratio(t[fg], t[bg]) < 4.5: err(f"contrast ({scheme}): {fg} on {bg} {ratio(t[fg], t[bg]):.2f}")
+# Every area's page header: its text on its colour (tools/guide.py makes both).
+for i, h, on in re.findall(r"\.c-([a-z0-9-]+)\{--c:#[0-9a-f]{6};--h:(#[0-9a-f]{6});--on:(#[0-9a-f]{6})\}", (DOCS / "css" / "site.css").read_text(encoding="utf-8")):
+    if ratio(h, on) < 4.5: err(f"contrast: header of {i} {ratio(h, on):.2f}")
+
+# The map note on every page names only real places, areas and close-ups, and every script file parses as JSON.
+guide = json.loads((DOCS / "map" / "guide.json").read_text(encoding="utf-8"))
+known = {x["id"] for k in ("areas", "places") for x in guide[k]}
+import html as _html
+for f in DOCS.rglob("*.html"):
+    if "editor" in f.relative_to(DOCS).parts: continue
+    m = re.search(r'<main id="main" data-map="([^"]*)"', f.read_text(encoding="utf-8"))
+    if not m: err(f"{f.relative_to(DOCS)}: no map note on <main>"); continue
+    n = json.loads(_html.unescape(m.group(1)))
+    lost = [i for k in ("areas", "pins", "fit") for i in n.get(k, []) if i not in known] + [n[k] for k in ("sel", "stay") if k in n and n[k] not in known]
+    if lost: err(f"{f.relative_to(DOCS)}: map note names unknown ids {lost}")
+    if n.get("streets") and not (DOCS / "map" / f"streets-{n['streets']}.json").exists(): err(f"{f.relative_to(DOCS)}: no close-up {n['streets']}")
 
 sm = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
 for loc in re.findall(r"<loc>(.*?)</loc>", sm):

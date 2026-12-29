@@ -1,7 +1,7 @@
 {
-  "name": "Visit Joburg",
-  "legal_name": "Visit Joburg",
-  "short_name": "Visit Joburg",
+  "name": "How To Visit Joburg",
+  "legal_name": "How To Visit Joburg",
+  "short_name": "How To Visit Joburg",
   "domain": "https://example.com",
   "lang": "en-ZA",
   "og_locale": "en_ZA",
@@ -22,38 +22,10 @@
     "instagram": "https://www.instagram.com/example"
   },
   "nav": [
-    {
-      "label": "Home",
-      "href": "index.html"
-    },
-    {
-      "label": "Things to Do",
-      "href": "things-to-do.html"
-    },
-    {
-      "label": "Neighbourhoods",
-      "href": "neighbourhoods.html"
-    },
-    {
-      "label": "Getting Around",
-      "href": "getting-around.html"
-    },
-    {
-      "label": "Events",
-      "href": "events.html"
-    },
-    {
-      "label": "Blog",
-      "href": "blog.html"
-    },
-    {
-      "label": "FAQ",
-      "href": "faq.html"
-    },
-    {
-      "label": "Contact",
-      "href": "contact.html"
-    }
+    {"label": "Explore", "href": "index.html", "icon": "explore"},
+    {"label": "What’s on", "href": "events.html", "icon": "events"},
+    {"label": "Getting around", "href": "getting-around.html", "icon": "train"},
+    {"label": "My day", "href": "my-day.html", "icon": "day"}
   ],
   "city": {
     "name": "Johannesburg",

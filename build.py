@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Static site generator for Visit Joburg. Standard library only.
+"""Static site generator for How To Visit Joburg. Standard library only.
 
     python3 build.py            # src/ -> docs/
     python3 tools/check.py      # post-build checks
     cd docs && python3 -m http.server 3057
 
-Pages are src/pages/**.html (front matter + body). Placeholders {{ like_this }}
+Pages are src/pages/**.html (front matter + body), plus the ones tools/guide.py makes from the data: a page for every
+place, area, mood and street close-up. Placeholders {{ like_this }}
 resolve from src/data/site.json, the front matter and the HTML fragments built
 below. Visible lists (attractions, neighbourhoods, FAQs, events) and their JSON-LD
 come from the same data. Events live in content/events.json, which the editor at /editor/ writes, so the two cannot drift apart.
 """
-import base64, datetime, hashlib, html, json, re, shutil, subprocess, sys, urllib.parse
+import base64, datetime, functools, hashlib, html, json, re, shutil, subprocess, sys, urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "tools"))
 import closeups  # noqa: E402
+import guide  # noqa: E402
 import heights  # noqa: E402
 import trail  # noqa: E402
 from html2md import main_to_markdown  # noqa: E402
@@ -61,10 +63,12 @@ def load_events():
         if e["end"] <= e["start"]:
             raise SystemExit(f"{where}: end must be after start")
         p = e.get("price")
-        if isinstance(p, bool) or not isinstance(p, (int, float)) or not 0 <= p <= 100000 or abs(round(p * 100) - p * 100) > 1e-9:
+        if p is not None and (isinstance(p, bool) or not isinstance(p, (int, float)) or not 0 <= p <= 100000 or abs(round(p * 100) - p * 100) > 1e-9):
             raise SystemExit(f"{where}: price must be 0 to 100000 with at most two decimals")
         if not isinstance(e.get("published"), bool):
             raise SystemExit(f"{where}: published must be true or false")
+        if "days" in e and not (isinstance(e["days"], list) and e["days"] and all(isinstance(d, int) and 0 <= d <= 6 for d in e["days"])):
+            raise SystemExit(f"{where}: days must be a list of numbers from 0 (Sunday) to 6")
         if not SLUG.match(e.get("id", "")) or e["id"] in seen:
             raise SystemExit(f"{where}: missing or duplicate id")
         seen.add(e["id"])
@@ -213,6 +217,14 @@ def img(name, root, eager=False, cls=""):
     return f'<picture><source type="image/avif" srcset="{avif}" sizes="{i["sizes"]}">{tag}</picture>'
 
 
+def thumb(name, root):
+    """A small picture beside a list item. Its name is next to it, so the alt text is empty."""
+    i = IMAGES[name]
+    base = f'{root}images/{i["dir"] + "/" if i["dir"] else ""}{name}-{i["widths"][0]}w'
+    w = i["widths"][0]
+    return f'<picture><source type="image/avif" srcset="{base}.avif"><img src="{base}.webp" width="{w}" height="{round(w * i["h"] / i["w"])}" alt="" loading="lazy" decoding="async"></picture>'
+
+
 def photo_credits_html():
     """The photographers behind the site's photos, once per photo, for the About page."""
     seen = {}
@@ -253,6 +265,7 @@ def parse_page(path):
     return meta, body.lstrip("\n")
 
 
+@functools.lru_cache(maxsize=None)
 def page_modified(path):
     """Today if the source has uncommitted edits, else its last commit date."""
     rel = str(path.relative_to(ROOT))
@@ -286,17 +299,8 @@ def faq_html():
     return "\n".join(f'<details class="faq"><summary>{esc(f["q"])}</summary><p>{esc(f["a"])}</p></details>' for f in site["faqs"])
 
 
-def attractions_html(root=""):
-    out = []
-    for a in FEATURED:
-        tags = "".join(f"<li>{esc(TAGS[t])}</li>" for t in a["tags"]) + ("<li>Free</li>" if a.get("free") else "")
-        out.append(f'<article class="card" id="{a["id"]}">{img(a["img"], root)}<h3>{esc(a["name"])}</h3>'
-                   f'<p class="muted">{esc(a["label"])}</p><p>{esc(a["summary"])}</p><ul class="tag-list">{tags}</ul>'
-                   f'<p><a href="{maps_url(a["name"], a["geo"]["lat"], a["geo"]["lng"])}">Open in Maps<span class="visually-hidden">: {esc(a["name"])}</span></a></p></article>')
-    return "\n".join(out)
-
-
-def has_page(p):
+def has_source(p):
+    """True for an area with its own text in src/pages/neighbourhoods/."""
     return (SRC / "pages" / "neighbourhoods" / f"{p['id']}.html").exists()
 
 
@@ -310,85 +314,14 @@ def places_here(area):
     return [a for a in ATTRACTIONS if a["area"] == area["id"]]
 
 
-def place_link(x, root):
-    """Where an attraction in an info box links to: its card on the things-to-do page, if it has one."""
-    return f"{root}things-to-do.html#{x['id']}" if x.get("featured") else ""
-
-
-def info_box(pid, root, level=2):
-    """A short fact box about one area, built from neighbourhoods.json. Use {{ info_box }} on an area's own page,
-    or {{ info_box_<id> }} (heading level 3) inside a section of any other page."""
+def info_box(pid, root):
+    """A short note about one area inside another page: {{ info_box_<id> }} under a heading."""
     p = PLACES[pid]
-    h = f"h{level}"
-    rows = [("Part of the city", REGIONS[p["region"]]["name"])]
-    if p["tags"]:
-        rows.append(("Good for", ", ".join(TAGS[x] for x in p["tags"])))
-    items = []
-    for x in places_here(p):
-        href = place_link(x, root)
-        name = esc(x["name"])
-        items.append(f'<li><a href="{href}">{name}</a></li>' if href else f"<li>{name}</li>")
-    dl = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in rows)
-    if items:
-        dl += f'<dt>Places here</dt><dd><ul>{"".join(items)}</ul></dd>'
-    links = []
-    if has_page(p) and level != 2:  # level 2 is the box on the area's own page, which needs no link to itself
-        links.append(f'<a href="{root}neighbourhoods/{pid}.html">Read the {esc(p["name"])} guide</a>')
-    if p["geo"]:
-        links.append(f'<a href="{maps_url(p["name"], p["geo"]["lat"], p["geo"]["lng"])}">Open in Maps<span class="visually-hidden">: {esc(p["name"])}</span></a>')
-    foot = f'<p>{" &middot; ".join(links)}</p>' if links else ""
-    return (f'<aside class="info-box" aria-labelledby="ib-{pid}"><{h} id="ib-{pid}">{esc(p["name"])} at a Glance</{h}>'
-            f'<p>{esc(p["summary"])}</p><dl>{dl}</dl>{foot}</aside>')
-
-
-def neighbourhoods_html(root=""):
-    out = []
-    for n in featured_areas():
-        links = []
-        if has_page(n):
-            links.append(f'<a href="{root}neighbourhoods/{n["id"]}.html">Read the {esc(n["name"])} guide</a>')
-        if n["geo"]:
-            links.append(f'<a href="{maps_url(n["name"], n["geo"]["lat"], n["geo"]["lng"])}">Open in Maps<span class="visually-hidden">: {esc(n["name"])}</span></a>')
-        good = f'<p class="muted">Good for: {esc(n["good_for"])}</p>' if n.get("good_for") else ""
-        out.append(f'<section class="card" id="{n["id"]}"><h3>{esc(n["name"])}</h3><p>{esc(n["summary"])}</p>{good}'
-                   f'<p>{" &middot; ".join(links)}</p></section>')
-    return "\n".join(out)
-
-
-def directory_html(root=""):
-    """Every area in neighbourhoods.json, grouped by part of the city. Main areas are in bold. Works without script."""
-    out = []
-    for r in REGIONS.values():
-        areas = [p for p in PLACES.values() if p["region"] == r["id"]]
-        if not areas:
-            continue
-        lis = []
-        for p in sorted(areas, key=lambda p: p["name"]):
-            name = esc(p["name"])
-            name = f'<a href="{root}neighbourhoods/{p["id"]}.html">{name}</a>' if has_page(p) else name
-            lis.append(f"<li><strong>{name}</strong></li>" if p["major"] else f"<li>{name}</li>")
-        out.append(f'<details class="faq"><summary>{esc(r["name"])} ({len(areas)} area{"" if len(areas) == 1 else "s"})</summary><ul class="area-list">{"".join(lis)}</ul></details>')
-    return "\n".join(out)
-
-
-def area_lists_html(root=""):
-    """The owner's area lists (content/area-lists.json) that show on the map, as foldable lists of their suburbs."""
-    out = []
-    for l in AREAS["lists"]:
-        if not (l["picker"] or l["panel"]):
-            continue
-        lis = []
-        for a in l["areas"]:
-            p = PLACES[a]
-            name = esc(p["name"])
-            lis.append(f'<li><a href="{root}neighbourhoods/{a}.html">{name}</a></li>' if has_page(p) else f"<li>{name}</li>")
-        aka = f'<p>Also called {esc(", ".join(l["aka"]))}.</p>' if l["aka"] else ""
-        out.append(f'<details class="faq"><summary>{esc(l["name"])} ({len(lis)} area{"" if len(lis) == 1 else "s"})</summary>{aka}<ul class="area-list">{"".join(lis)}</ul></details>')
-    return "\n".join(out)
+    return f'<aside class="info-box"><p>{esc(guide.text_of(p))}</p><p><a href="{root}neighbourhoods/{pid}.html">See {esc(p["name"])} on the map</a></p></aside>'
 
 
 def posts_html(root=""):
-    return "\n".join(f'<article class="card"><h3><a href="{root}blog/{p["slug"]}.html">{esc(p["title"])}</a></h3><p class="muted"><time datetime="{p["date"]}">{fmt_date(p["date"])}</time></p><p>{esc(p["description"])}</p></article>' for p in site["posts"])
+    return "\n".join(f'<article class="post"><h3><a href="{root}blog/{p["slug"]}.html">{esc(p["title"])}</a></h3><p class="muted"><time datetime="{p["date"]}">{fmt_date(p["date"])}</time></p><p>{esc(p["description"])}</p></article>' for p in site["posts"])
 
 
 def fmt_date(d):
@@ -401,26 +334,13 @@ def upcoming_events():
     return sorted((e for e in EVENTS["events"] if e["published"] and datetime.datetime.fromisoformat(e["end_iso"]) > now), key=lambda e: e["start"])
 
 
-def fmt_when(e):
-    s, t = datetime.datetime.fromisoformat(e["start"]), datetime.datetime.fromisoformat(e["end"])
-    if s.date() != t.date():
-        return f'{s.strftime("%A %-d %B %Y, %H:%M")} to {t.strftime("%A %-d %B %Y, %H:%M")}'
-    return f'{s.strftime("%A %-d %B %Y")}, {s.strftime("%H:%M")} to {t.strftime("%H:%M")}'
-
-
-def events_html():
-    out = [f'<article class="card" id="{e["id"]}"><h3>{esc(e["name"])}</h3><p><time datetime="{e["start_iso"]}">{fmt_when(e)}</time></p>'
-           f'<p class="muted">{esc(e["street"])}, {esc(e["place"])} &middot; {rands(e["price"])}</p><p>{esc(e["description"])}</p>'
-           f'<p><a href="{esc(e["url"])}">Event details<span class="visually-hidden">: {esc(e["name"])}</span></a></p></article>' for e in upcoming_events()]
-    return "\n".join(out) if out else "<p>No events are listed right now. Check back soon.</p>"
-
 
 # ---------------------------------------------------------------- JSON-LD
 def org_node(full=False):
     n = {"@type": "Organization", "@id": ORG, "name": site["name"], "url": f"{D}/",
          "logo": {"@type": "ImageObject", "url": f"{D}/images/logo.svg", "width": 112, "height": 112},
          "image": f"{D}/images/og-default.jpg", "description": site["description"], "email": site["email"],
-         "telephone": site["phone_e164"], "sameAs": list(site["social"].values())}
+         "telephone": site["phone_e164"], "sameAs": [u for u in site["social"].values() if not u.endswith("/example")]}
     if full:
         n.update({"foundingDate": site["founded"], "slogan": site["tagline"], "areaServed": {"@id": DEST},
                   "knowsAbout": ["Johannesburg", "Travel in South Africa", "Gauteng"],
@@ -430,7 +350,7 @@ def org_node(full=False):
 
 
 def attraction_id(a):
-    return f"{D}/things-to-do.html#{a['id']}"
+    return f"{D}/places/{a['id']}.html#place"
 
 
 def destination_node(full=False):
@@ -444,7 +364,7 @@ def destination_node(full=False):
 
 def attraction_node(a):
     t = "TouristAttraction" if a["type"] == "TouristAttraction" else ["TouristAttraction", a["type"]]
-    n = {"@type": t, "@id": attraction_id(a), "name": a["name"], "description": a["summary"], "url": attraction_id(a),
+    n = {"@type": t, "@id": attraction_id(a), "name": a["name"], "description": a["summary"], "url": attraction_id(a).split("#")[0],
          "address": addr(a["street"], a.get("locality")), "geo": geo(a["geo"]), "hasMap": maps_url(a["name"], a["geo"]["lat"], a["geo"]["lng"]),
          "image": img_url(a["img"]), "containedInPlace": {"@id": DEST}}
     if a.get("free"):
@@ -452,13 +372,21 @@ def attraction_node(a):
     return n
 
 
+def spot_node(a):
+    """A place on its own page. Featured ones have an address, so they are TouristAttraction; the rest are Place."""
+    if a.get("featured"):
+        return attraction_node(a)
+    return {"@type": "Place", "@id": attraction_id(a), "name": a["name"], "description": a["summary"], "url": attraction_id(a).split("#")[0],
+            "geo": geo(a["geo"]), "hasMap": maps_url(a["name"], a["geo"]["lat"], a["geo"]["lng"]), "containedInPlace": {"@id": DEST}}
+
+
 def place_id(p):
-    """One @id per area: its own page if it has one, else its card on the neighbourhoods page."""
-    return f"{D}/neighbourhoods/{p['id']}.html#place" if has_page(p) else f"{D}/neighbourhoods.html#{p['id']}"
+    """One @id per area, on its own page."""
+    return f"{D}/neighbourhoods/{p['id']}.html#place"
 
 
 def neighbourhood_node(p, full=False):
-    n = {"@type": "Place", "@id": place_id(p), "name": p["name"], "description": p["summary"], "containedInPlace": {"@id": DEST}}
+    n = {"@type": "Place", "@id": place_id(p), "name": p["name"], "description": guide.text_of(p) or f'{p["name"]}, an area of Johannesburg.', "containedInPlace": {"@id": DEST}}
     if p.get("aka"):
         n["alternateName"] = p["aka"]
     if p["geo"]:
@@ -469,8 +397,8 @@ def neighbourhood_node(p, full=False):
     if full:
         here = []
         for x in places_here(p):
-            if x.get("featured"):  # described on the things-to-do page
-                here.append({"@id": attraction_id(x)})
+            if guide.has_place_page(x):
+                here.append({"@id": attraction_id(x), "@type": "Place", "name": x["name"]})
             else:
                 here.append({"@type": "Place", "name": x["name"], **({"description": x["summary"]} if x["summary"] else {})})
         if here:
@@ -488,13 +416,13 @@ def event_node(e, url):
             "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
             "image": [f"{D}/images/og-default.jpg"], "url": e["url"],
             "location": {"@type": "Place", "name": e["place"], "address": addr(e["street"]), "containedInPlace": {"@id": DEST}},
-            "offers": {"@type": "Offer", "price": f'{e["price"]:.2f}', "priceCurrency": EVENTS["currency"], "availability": "https://schema.org/InStock", "url": e["url"]}}
+            **({} if e["price"] is None else {"offers": {"@type": "Offer", "price": f'{e["price"]:.2f}', "priceCurrency": EVENTS["currency"], "availability": "https://schema.org/InStock", "url": e["url"]}})}
 
 
 def graph(page):
     url, kind = page["canonical"], page.get("kind", "page")
     wp_type = {"about": "AboutPage", "contact": "ContactPage", "blog": "CollectionPage", "events": "CollectionPage",
-               "attractions": "CollectionPage", "neighbourhoods": "CollectionPage", "faq": "FAQPage"}.get(kind, "WebPage")
+               "attractions": "CollectionPage", "mood": "CollectionPage", "neighbourhoods": "CollectionPage", "faq": "FAQPage"}.get(kind, "WebPage")
     webpage = {"@type": wp_type, "@id": f"{url}#webpage", "url": url, "name": page["title"], "description": page["description"],
                "inLanguage": LANG, "dateModified": page["modified"], "isPartOf": {"@id": WEB}, "about": {"@id": DEST},
                "publisher": {"@id": ORG},
@@ -512,13 +440,19 @@ def graph(page):
         webpage["mainEntity"] = {"@type": "ItemList", "numberOfItems": len(FEATURED),
                                  "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@id": attraction_id(a)}} for i, a in enumerate(FEATURED, 1)]}
     elif kind == "neighbourhoods":
-        areas = featured_areas()
+        areas = [p for p in featured_areas() if not guide.thin(p)]
         nodes += [neighbourhood_node(x) for x in areas]
         webpage["mainEntity"] = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@id": place_id(x)}} for i, x in enumerate(areas, 1)]}
     elif kind == "neighbourhood":
         p = PLACES[page["place"]]
         nodes.append(neighbourhood_node(p, full=True))
         webpage["about"] = webpage["mainEntity"] = {"@id": place_id(p)}
+    elif kind == "place":
+        nodes.append(spot_node(ATT[page["place"]]))
+        webpage["about"] = webpage["mainEntity"] = {"@id": attraction_id(ATT[page["place"]])}
+    elif kind == "mood":
+        ps = guide.mood_parts(next(m for m in guide.MOODS + guide.extra_lists() if m["id"] == page["mood"]))[0]
+        webpage["mainEntity"] = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": f"{D}/places/{a['id']}.html", "name": a["name"]} for i, a in enumerate(ps, 1)]}
     elif kind == "faq":
         # The FAQPage is the WebPage itself here, so its questions go on the same node.
         webpage["mainEntity"] = faq_node(url)["mainEntity"]
@@ -573,7 +507,7 @@ def share_html(url, title):
 
 def foot_social():
     names = {"facebook": "Facebook", "instagram": "Instagram", "linkedin": "LinkedIn", "x": "X"}
-    return '<ul class="share">' + "".join(f'<li><a href="{u}" aria-label="{names[k]}" rel="me noopener">{svg(k)}</a></li>' for k, u in site["social"].items()) + "</ul>"
+    return '<ul class="share">' + "".join(f'<li><a href="{u}" aria-label="{names[k]}" rel="me noopener">{svg(k)}</a></li>' for k, u in site["social"].items() if not u.endswith("/example")) + "</ul>"
 
 
 def analytics():
@@ -591,9 +525,20 @@ def analytics():
                "addEventListener('load',function(){setTimeout(l,8000)});</script>"))
 
 
+NAV_ICONS = {
+    "explore": '<path d="M12 2.5l8 4.7v9.6l-8 4.7-8-4.7V7.2z"/><path d="M4 7.200l8 4.600 8-4.600M12 11.800v9.700"/>',
+    "events": '<rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 2.500V6M16 2.500V6"/>',
+    "train": '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8.500 21l2-4M15.500 21l-2-4M8.500 14h.01M15.500 14h.01"/>',
+    "day": '<circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H15a3.300 3.300 0 000-6.600H9a3.300 3.300 0 010-6.500h6.500"/>',
+}
+SECTION = {"gautrain.html": "getting-around.html", "faq.html": "getting-around.html"}  # pages under a nav item other than Explore
+
+
 def nav_html(root, current):
+    here = current if current in [n["href"] for n in site["nav"]] else SECTION.get(current, "index.html")
     href = lambda h: (root or "./") if h == "index.html" else root + h
-    return "".join(f'<a href="{href(n["href"])}"{" aria-current=page" if n["href"] == current else ""}>{esc(n["label"])}</a>' for n in site["nav"])
+    mark = lambda h: "" if h != here else ' aria-current="page"' if h == current else ' aria-current="true"'
+    return "".join(f'<a href="{href(n["href"])}" data-nav="{n["href"]}"{mark(n["href"])}><svg viewBox="0 0 24 24" aria-hidden="true">{NAV_ICONS[n["icon"]]}</svg>{esc(n["label"])}</a>' for n in site["nav"])
 
 
 # Content Security Policy. Inline scripts are allowed by hash only; build() adds the hashes it finds.
@@ -619,12 +564,13 @@ SVG_NS = "http://www.w3.org/2000/svg"
 MAP_CREDIT = json.loads((SRC / "data" / "map.json").read_text(encoding="utf-8"))["credit"]
 MAP_PROJ = json.loads((SRC / "map" / "hexes.json").read_text(encoding="utf-8"))["projection"]
 CLOSEUPS = [c for c in json.loads((SRC / "data" / "map.json").read_text(encoding="utf-8")).get("closeups", []) if closeups.path_of(c["id"]).exists()]
-MAP = (0, 0, [])
+
+guide.setup(globals())
 
 
 def build_map():
     """Write docs/map/joburg.svg, a web copy of the base map without the guide-only layers (the dashed view frames) and
-    the notes for editors. Returns the map's size and the ids of the areas that have hexagons."""
+    the notes for editors. Visitors without script see this picture; js/map.js draws the live map from the JSON files."""
     import xml.etree.ElementTree as ET
     ET.register_namespace("", SVG_NS)
     tree = ET.fromstring(MAP_SRC.read_text(encoding="utf-8"))
@@ -645,93 +591,24 @@ def build_map():
     out = OUT / "map"
     out.mkdir(exist_ok=True)
     (out / "joburg.svg").write_text(ET.tostring(tree, encoding="unicode"), encoding="utf-8")
-    # The 420 m hexagons as compact data (centre and colour), loaded only when a visitor zooms into a suburb.
-    hx = json.loads((SRC / "map" / "hexes.json").read_text(encoding="utf-8"))
-    reg = hx.get("levels", {}).get("region")
-    if reg:
-        data = {"r": round(reg["hex_radius"] * 0.95, 2),
-                "areas": {pid: [[x, y, c[1:]] for (x, y), c in zip(cs, reg["colours"][pid])] for pid, cs in reg["areas"].items()}}
-        (out / "region.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
+    guide.write_data(out)
     for c in CLOSEUPS:  # streets and buildings of a few areas, loaded only when a visitor zooms right in there
         (out / f"streets-{c['id']}.json").write_text(json.dumps(closeups.web(c, MAP_PROJ), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    if heights.SOURCE.exists() and reg:  # ground heights, loaded only for the "Hills and ridges" view
-        hills = json.loads((SRC / "data" / "map.json").read_text(encoding="utf-8")).get("hills", [])
-        (out / "heights.json").write_text(json.dumps(heights.web(hx, hills), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    hexes = tree.find(f"{{{SVG_NS}}}g[@id='hexes']")
-    ids = [g.get("id")[4:] for g in hexes] if hexes is not None else []
-    w, h = (round(float(x)) for x in tree.get("viewBox").split()[2:])
-    return w, h, [i for i in ids if i in PLACES]
-
-
-def map_html(root):
-    """The home-page map: a plain picture that needs no script, and a suburb picker that js/map.js wakes up. The picker
-    lists every area on the map, grouped by part of the city; each option carries what the info panel shows."""
-    w, h, ids = MAP
-    opts, popular = [], []
-    lists = []
-    for l in AREAS["lists"]:  # the owner's area lists: only the suburbs drawn on the map
-        here = [a for a in l["areas"] if a in ids]
-        if here:
-            lists.append((l, f'data-name="{esc(l["name"])}" data-areas="{" ".join(here)}" data-colour="{l["colour"]}"'
-                             + (f' data-aka="{esc(", ".join(l["aka"]))}"' if l["aka"] else "")))
-    popular = [f'<option value="group:{l["id"]}" {attrs}>{esc(l["name"])}</option>' for l, attrs in lists if l["picker"]]
-    if popular:
-        opts.append(f'<optgroup label="Popular areas">{"".join(popular)}</optgroup>')
-    if (SRC / "map" / "source" / "gautrain.json").exists():  # the hexagons that hold a Gautrain station, raised in a gold to purple gradient
-        opts.append(f'<optgroup label="Transport"><option value="gautrain" data-name="Gautrain stations" data-href="{root}gautrain.html">Gautrain stations</option></optgroup>')
-    if trail.SOURCE.exists():
-        opts.append(f'<optgroup label="Cycling and walking"><option value="trail" data-name="Braamfontein Spruit Trail" data-km="{trail.web(MAP_PROJ)["km"]:.0f}">Braamfontein Spruit Trail</option></optgroup>')
-    if heights.SOURCE.exists():
-        opts.append('<optgroup label="Landscape"><option value="heights" data-name="Hills and ridges">Hills and ridges</option></optgroup>')
-    if CLOSEUPS:
-        o = ""
-        for c in CLOSEUPS:
-            w0, s0, e0, n0 = c["bbox"]
-            here = sorted(PLACES[i]["name"] for i in ids if PLACES[i]["geo"] and w0 < PLACES[i]["geo"]["lng"] < e0 and s0 < PLACES[i]["geo"]["lat"] < n0)
-            o += (f'<option value="streets:{c["id"]}" data-name="{esc(c["name"])}" data-box="{" ".join(map(str, closeups.box(c, MAP_PROJ)))}" '
-                  f'data-centre="{" ".join(map(str, closeups.centre(c, MAP_PROJ)))}" data-around="{esc(", ".join(here))}">{esc(c["name"])} streets</option>')
-        opts.append(f'<optgroup label="Street close-ups">{o}</optgroup>')
-    panel = "".join(f'<li><button type="button" class="map-list hl-{l["colour"]}" data-list="group:{l["id"]}" {attrs}>{esc(l["name"])}</button></li>'
-                    for l, attrs in lists if l["panel"])
-    if (SRC / "map" / "source" / "gautrain.json").exists():
-        panel += '<li><button type="button" class="map-list hl-gautrain" data-list="gautrain" data-name="Gautrain stations">Gautrain stations</button></li>'
-    if trail.SOURCE.exists():
-        panel += '<li><button type="button" class="map-list hl-trail" data-list="trail" data-name="Braamfontein Spruit Trail">Braamfontein Spruit Trail</button></li>'
-    if heights.SOURCE.exists():
-        panel += '<li><button type="button" class="map-list hl-heights" data-list="heights" data-name="Hills and ridges">Hills and ridges</button></li>'
-    for rid, r in REGIONS.items():
-        here = sorted((PLACES[i] for i in ids if PLACES[i]["region"] == rid), key=lambda p: p["name"])
-        if not here:
-            continue
-        o = f'<option value="all:{rid}" data-name="{esc(r["name"])}">All of {esc(r["name"])}</option>'
-        o += "".join(f'<option value="{p["id"]}" data-region="{rid}" data-summary="{esc(p["summary"])}"'
-                    + (f' data-href="{root}neighbourhoods/{p["id"]}.html"' if has_page(p) else "") + f'>{esc(p["name"])}</option>' for p in here)
-        opts.append(f'<optgroup label="{esc(r["name"])}">{o}</optgroup>')
-    return {
-        "map_lists": f'<ul class="map-lists">{panel}</ul>' if panel else "",
-        "map_controls": f'<div class="map-pick"><label for="map-area">Pick an area</label><select id="map-area"><option value="">Choose an area</option>{"".join(opts)}</select>'
-                        f'<button type="button" class="btn btn-ghost" id="map-out" hidden>Whole city</button></div>'
-                        f'<div class="map-info" id="map-info" aria-live="polite"></div>',
-        "map_figure": f'<figure class="map" id="map"><img src="{root}map/joburg.svg" width="{w}" height="{h}" loading="lazy" decoding="async" '
-                      f'alt="Map of Johannesburg: the main suburbs shaded in hexagons, with the ring road of the N1, N3 and N12 around the city, the main roads, the Gautrain line and the Braamfontein Spruit Trail.">'
-                      f'<div class="map-zoom" role="group" aria-label="Zoom the map" hidden><button type="button" id="map-zoom-in" aria-label="Zoom in">+</button><button type="button" id="map-zoom-out" aria-label="Zoom out">&minus;</button></div>'
-                      f'<figcaption>Shapes are approximate, and roads are straightened to fit the hexagons. The orange line is the Gautrain and the light green line is the Braamfontein Spruit Trail. Icons in the hexagons mark attractions. {esc(MAP_CREDIT)}.</figcaption></figure>'
-                      f'<script src="{root}js/map.js?v={VERSIONS["map_js"]}" defer></script>'}
 
 
 def build_context(meta, body, rel, root, modified):
     canonical = url_for(rel)
-    crumbs = []
-    if rel not in ("index.html", "404.html") and not rel.endswith("/index.html"):
-        if rel.startswith("blog/"):
-            crumbs.append(("Blog", f"{D}/blog.html"))
-        if rel.startswith("neighbourhoods/"):
-            crumbs.append(("Neighbourhoods", f"{D}/neighbourhoods.html"))
+    crumbs, folder = [], rel.split("/")[0]
+    if rel not in ("index.html", "404.html"):
+        parent = {"blog": ("Blog", "blog.html"), "neighbourhoods": ("Neighbourhoods", "neighbourhoods.html"), "streets": ("Neighbourhoods", "neighbourhoods.html"),
+                  "places": ("Things to Do", "things-to-do.html"), "things-to-do": ("Things to Do", "things-to-do.html")}.get(folder if "/" in rel else "")
+        if parent:
+            crumbs.append((parent[0], f"{D}/{parent[1]}"))
         crumbs.append((meta.get("crumb", meta["title"]), canonical))
     page = {**meta, "canonical": canonical, "modified": modified, "crumbs": crumbs, "body_": body}
     if rel.startswith("blog/"):
         page["kind"], page["slug_"] = "post", Path(rel).stem
-    if rel.startswith("neighbourhoods/"):
+    if rel.startswith("neighbourhoods/") and Path(rel).stem in PLACES:
         page["kind"], page["place"] = "neighbourhood", Path(rel).stem
     ctx = {**{k: v for k, v in site.items() if isinstance(v, (str, int))}, **meta}
     post = next((p for p in site["posts"] if rel == f'blog/{p["slug"]}.html'), None)
@@ -740,23 +617,22 @@ def build_context(meta, body, rel, root, modified):
         "font_preload": f'<link rel="preload" href="{root}fonts/cal-sans/cal-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>',
         "root": root, "canonical": canonical, "date_modified": fmt_date(modified), "title_full": f'{meta["title"]} | {site["name"]}',
         "og_image": f"{D}/images/og-default.jpg", "md_href": Path(rel).stem + ".md",
-        "body_class": meta.get("body_class", ""), "nav": nav_html(root, rel if "/" not in rel else ""),
+        "body_class": meta.get("body_class", ""), "nav": nav_html(root, rel),
         "jsonld": json.dumps(graph(page), ensure_ascii=False, separators=(",", ":")),
         "css_v": VERSIONS["css"], "js_v": VERSIONS["js"], "analytics": analytics(),
         "site_verification": f'<meta name="google-site-verification" content="{esc(site["google_site_verification"])}">' if site["google_site_verification"] else "",
         "phone_link": f'<a href="tel:{site["phone_e164"]}">{esc(site["phone"])}</a>', "year": datetime.date.today().year,
         "robots": meta.get("robots", "index, follow, max-image-preview:large"),
-        "hero_preload": (f'<link rel="preload" as="image" type="image/avif" href="{root}images/hero-800w.avif" imagesrcset="{root}images/hero-480w.avif 480w, {root}images/hero-800w.avif 800w, {root}images/hero.avif 1200w" imagesizes="{IMAGES["hero"]["sizes"]}" fetchpriority="high">' if meta.get("hero") == "true" else ""),
-        "faq_html": faq_html(), "attractions_html": attractions_html(root), "neighbourhoods_html": neighbourhoods_html(root), "directory_html": directory_html(root), "area_lists_html": area_lists_html(root),
-        "events_html": events_html(), "posts_html": posts_html(root), "share_html": share_html(canonical, meta["title"]), "foot_social": foot_social(),
-        "attraction_count": len(FEATURED), "neighbourhood_count": sum(1 for p in featured_areas() if p["tags"]),
-        **(map_html(root) if rel == "index.html" else {"map_controls": "", "map_figure": "", "map_lists": ""}),
-        "area_count": len(PLACES), "region_count": len(REGIONS), "mapped_count": sum(1 for p in PLACES.values() if p["geo"]),
-        "info_box": info_box(Path(rel).stem, root) if rel.startswith("neighbourhoods/") else "",
-        **{f"info_box_{pid}": info_box(pid, root, level=3) for pid, p in PLACES.items() if p["summary"]},
+        "hero_preload": "",
+        "faq_html": faq_html(), "posts_html": posts_html(root), "share_html": share_html(canonical, meta["title"]), "foot_social": foot_social(),
+        "map_js": VERSIONS["map_js"], "map_v": VERSIONS["data"], "map_credit": esc(MAP_CREDIT), "layers": "".join(f'<a href="{root}streets/{c["id"]}.html">{esc(c["name"])}</a>' for c in CLOSEUPS),
+        "moods_html": guide.moods_html(root), "more_lists_html": guide.more_lists_html(root), "days_html": guide.days_html(root), "events_next": guide.events_html(root, 3),
+        "events_html": guide.events_html(root), "regular_html": guide.regular_html(root), "places_html": guide.all_places_html(root), "directory_html": guide.directory_html(root),
+        "groups_html": guide.groups_html(root), "streets_html": guide.streets_html(root), "arrivals_html": guide.arrivals_html(root), "near_trail": guide.near_trail_html(root), "trail_parks": guide.trail_parks_html(),
+        "trail_km": f'{trail.web(MAP_PROJ)["km"]:.0f}', "checked": fmt_date(guide.REGULAR["checked"]),
+        "place_count": len(guide.guide_places()), "area_count": len(PLACES), "region_count": len(REGIONS), "mapped_count": sum(1 for p in PLACES.values() if p["geo"]),
+        **{f"info_box_{pid}": info_box(pid, root) for pid, p in PLACES.items() if p["summary"]},
         "photo_credits": photo_credits_html(),
-        "img_hero": img("hero", root, eager=True), "img_card_history": img("card-history", root),
-        "img_card_neighbourhoods": img("card-neighbourhoods", root), "img_card_outdoors": img("card-outdoors", root),
         "img_post": img(post["img"], root, eager=True) if post else "",
         "post_date": fmt_date(post["date"]) if post else "", "post_date_iso": post["date"] if post else "",
     })
@@ -770,7 +646,7 @@ def render(t, ctx):
     return t
 
 
-SITEMAP_ORDER = ["index.html", "things-to-do.html", "neighbourhoods.html", "getting-around.html", "gautrain.html", "events.html", "faq.html", "blog.html", "about.html", "contact.html", "accessibility.html"]
+SITEMAP_ORDER = ["index.html", "things-to-do.html", "neighbourhoods.html", "events.html", "getting-around.html", "gautrain.html", "green-route.html", "my-day.html", "faq.html", "blog.html", "about.html", "contact.html", "accessibility.html"]
 
 
 def write_sitemap(mod, meta, mds):
@@ -795,7 +671,7 @@ def build():
     (OUT / "css").mkdir(parents=True)
     (OUT / "js").mkdir()
     (OUT / ".nojekyll").write_text("")
-    css = minify_css((ROOT / "css" / "styles.css").read_text(encoding="utf-8"))
+    css = minify_css((ROOT / "css" / "styles.css").read_text(encoding="utf-8") + "\n" + guide.colours_css())
     js = minify_js((ROOT / "js" / "scripts.js").read_text(encoding="utf-8"))
     VERSIONS["css"], VERSIONS["js"] = (hashlib.sha256(x.encode()).hexdigest()[:8] for x in (css, js))
     (OUT / "css" / "site.css").write_text(css, encoding="utf-8")
@@ -803,8 +679,8 @@ def build():
     map_js = minify_js((ROOT / "js" / "map.js").read_text(encoding="utf-8"))
     VERSIONS["map_js"] = hashlib.sha256(map_js.encode()).hexdigest()[:8]
     (OUT / "js" / "map.js").write_text(map_js, encoding="utf-8")
-    global MAP
-    MAP = build_map()
+    build_map()
+    VERSIONS["data"] = hashlib.sha256(b"".join(f.read_bytes() for f in sorted((OUT / "map").glob("*.json")))).hexdigest()[:8]
     if (ROOT / "editor").exists():  # the owner's events editor, served at /editor/ (noindex, not in the sitemap)
         shutil.copytree(ROOT / "editor", OUT / "editor")
     for d in ("images", "fonts", "downloads"):
@@ -812,15 +688,23 @@ def build():
             shutil.copytree(ROOT / d, OUT / d)
     partials = {p.stem: p.read_text(encoding="utf-8") for p in (SRC / "partials").glob("*.html")}
     mod, metas, mds, all_hashes = {}, {}, {}, set()
+    sources = []
     for path in sorted((SRC / "pages").rglob("*.html")):
         rel = path.relative_to(SRC / "pages").as_posix()
         meta, body = parse_page(path)
+        note = json.loads(meta.pop("map", "{}"))
+        if rel.startswith("neighbourhoods/"):  # an area guide: its own text sits between the parts made from the data
+            head, lead, tags, foot, note = guide.area_parts(path.stem)
+            body = head + body + tags + foot
+        sources.append((rel, meta, body, note, [path, SRC / "data" / "site.json"] + ([EVENTS_FILE] if rel == "events.html" else [])))
+    sources += [(rel, meta, body, note, [dep]) for rel, meta, body, note, dep in guide.pages()]
+    for rel, meta, body, note, deps in sources:
         # 404.html is served at any missing URL, at any depth, so its links must be absolute.
-        root = D + "/" if rel == "404.html" else "../" * rel.count("/")
-        deps = [path, SRC / "data" / "site.json"] + ([EVENTS_FILE] if rel == "events.html" else [])
+        root = ("/" if D == "https://example.com" else D + "/") if rel == "404.html" else "../" * rel.count("/")
         mod[rel] = max(page_modified(d) for d in deps)
         ctx = build_context(meta, body, rel, root, mod[rel])
-        doc = partials["head"] + '<body class="{{ body_class }}">\n' + partials["header"] + '<main id="main">\n' + body + "</main>\n" + partials["footer"] + "</body>\n</html>\n"
+        data = f' data-map="{esc(json.dumps(note, ensure_ascii=False, separators=(",", ":")))}"'
+        doc = partials["head"] + '<body class="{{ body_class }}">\n' + partials["header"] + f'<main id="main"{data}>\n' + body + "</main>\n" + partials["footer"] + "</body>\n</html>\n"
         out = OUT / rel
         out.parent.mkdir(parents=True, exist_ok=True)
         text = render(doc, ctx)
@@ -831,7 +715,6 @@ def build():
         md = main_to_markdown(text, ctx["canonical"]) + f"\nSource: {ctx['canonical']}\n"
         out.with_suffix(".md").write_text(md, encoding="utf-8")
         metas[rel], mds[rel] = meta, md
-        print(f"  built {rel}")
     write_sitemap(mod, metas, mds)
     if site.get("cname"):
         (OUT / "CNAME").write_text(site["cname"] + "\n")

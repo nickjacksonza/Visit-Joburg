@@ -1,85 +1,90 @@
-Independent visitor's guide
+# How to visit Johannesburg
 
-# Visit Johannesburg: A Plain Guide to Joburg
+Pick a mood and those parts of the city rise on the map. Add what you like and it becomes your day.
 
-Johannesburg is South Africa's biggest city and the place where much of its modern history was made. This guide shows you what to see, where to stay and eat, and how to get around safely.
+Search places and areas
 
-[See things to do](https://example.com/things-to-do.html)[Getting around](https://example.com/getting-around.html)
+## What are you in the mood for?
 
-## Johannesburg at a Glance
+- [History](https://example.com/things-to-do/history.html)
+- [Mandela’s Joburg](https://example.com/things-to-do/mandela.html)
+- [Eat out](https://example.com/things-to-do/eat-out.html)
+- [Nightlife](https://example.com/things-to-do/nightlife.html)
+- [Art and stage](https://example.com/things-to-do/art-and-stage.html)
+- [Parks and views](https://example.com/things-to-do/parks-and-views.html)
+- [With children](https://example.com/things-to-do/with-children.html)
+- [Shops](https://example.com/things-to-do/shops.html)
 
-- **1,750 m**above sea level, so days are mild and nights can be cool
-- **11**places to visit in this guide
-- **32**neighbourhoods worth an afternoon
-- **1886**the year gold was found on the Witwatersrand and the city began
+## See Johannesburg street by street
 
-## Map of Johannesburg's Suburbs
+Real streets and buildings for the four parts of the city visitors use most.
 
-Joburg spreads over a wide area, with the ring road of the N1, N3 and N12 round the middle. Pick an area, or tap the map, to raise it and read a short note. The [neighbourhoods list](https://example.com/neighbourhoods.html) has every area in words.
+- [Town](https://example.com/streets/town.html)
+- [Sandton Central](https://example.com/streets/sandton.html)
+- [Rosebank](https://example.com/streets/rosebank.html)
+- [Randburg](https://example.com/streets/randburg.html)
 
-Pick an areaChoose an areaThe ParksSandtonTownRandburgGautrain stationsBraamfontein Spruit TrailHills and ridgesTown streetsRandburg streetsSandton streetsRosebank streetsAll of Far North and MidrandAustin ViewBeaulieuBlue HillsCarlswaldCrowthorneDainfernFourwaysGlen AustinHalfway HouseKyalamiLonehillPaulshofPresident ParkSunninghillAll of North West and RandburgBlackheathBlairgowrieBoskruinCraighall ParkCrestaCrosbyDarrenwoodDouglasdaleEmmarentiaFairlandFerndaleFloridaFontainebleauHoneydewJukskei ParkLindenMaraisburgMelvilleNewlandsNorth RidingNorthcliffNorthwoldOlivedaleRadiokopRandpark RidgeRobindaleSharonleaStrubensvalleiSundownerTriomfVictory ParkWestdeneAll of Sandton, Rosebank and North CentralAbbotsfordAlexandraAtholhurstAthollBedfordviewBenmore GardensBordeauxBramleyBrumaBryanstonBuccleuchChislehurstonDowerglenDunkeldDunkeld WestDuxberryEdenvaleFairmountGallo ManorGreensideHoughtonHurlinghamHyde ParkIllovoInandaKelvinKillarneyMelroseMelrose NorthModderfonteinMorningsideNorwoodOaklandsObservatoryOrchardsParkhurstParkmoreParktownParktown NorthParkviewParkwoodRiver ClubRivoniaRosebankSandhurstSandownSandringhamSaxonwoldSimbaStrathavonWaverleyWestcliffWierda ValleyWoodmeadWynbergAll of CentralBereaBraamfonteinDoornfonteinFordsburgHillbrowJoubert ParkMabonengMarshalltownNewtownYeovilleAll of EastCity DeepDenverKempton ParkKensingtonMalvernO.R. Tambo International AirportRhodesfieldAll of WestAuckland ParkLanglaagteMayfairRiverleaAll of SouthAlan ManorAlberanteBooysensCastleviewEikenhofElandsparkEldorado ParkForest HillGlenvistaKenilworthKibler ParkLinmeyerMeredaleMeyersdalMondeorMulbartonNaturenaOakdeneOrmondeRidgewayRobertshamRoseacreRosettenvilleSouth HillsSouthcrestTurffonteinWinchester HillsAll of SowetoDiepkloofDlaminiDobsonvilleDubeEmndeniJabavuJabulaniKlipspruitKliptownMapetlaMeadowlandsMofoloMolapoMoletsaneMorokaNalediOrlando EastOrlando WestPimvilleProtea GlenProtea NorthSenaoaneTladiZola
+## Start with a ready-made day
 
-### Area Lists
+### Your first day
 
-Shapes are approximate, and roads are straightened to fit the hexagons. The orange line is the Gautrain and the light green line is the Braamfontein Spruit Trail. Icons in the hexagons mark attractions. Base outlines © OpenStreetMap contributors.
+- The Apartheid Museum, lunch on Vilakazi Street, then the old prison at Constitution Hill.
+- [Apartheid Museum](https://example.com/places/apartheid-museum.html), [Vilakazi Street, Soweto](https://example.com/places/vilakazi-street.html), [Mandela House](https://example.com/places/mandela-house.html), [Hector Pieterson Memorial and Museum](https://example.com/places/hector-pieterson.html), [Constitution Hill](https://example.com/places/constitution-hill.html)
+### A slow, green day
 
-## What to See When You Visit Johannesburg
+- Rowing boats, roses and lunch on 4th Avenue, all within a few kilometres of Rosebank.
+- [Zoo Lake](https://example.com/places/zoo-lake.html), [Johannesburg Botanical Garden](https://example.com/places/botanical-garden.html), [4th Avenue, Parkhurst](https://example.com/places/fourth-avenue-parkhurst.html)
+### Town and the arts
 
-Most visitors come for the history, stay for the food and music, and leave surprised by how green the city is. Here are three ways to spend your time.
+- Rock art, the Constitutional Court and a show in Newtown. Use a guide or a driver between stops.
+- [Origins Centre](https://example.com/places/origins-centre.html), [Constitution Hill](https://example.com/places/constitution-hill.html), [Nelson Mandela Bridge](https://example.com/places/nelson-mandela-bridge.html), [Market Theatre](https://example.com/places/market-theatre.html)
 
-### Learn the City's History
+## On next in Johannesburg
 
-Start at the Apartheid Museum, then visit Constitution Hill, a former prison that now houses the Constitutional Court. In Soweto, walk down Vilakazi Street, where Nelson Mandela and Desmond Tutu both lived, and stop at the Hector Pieterson Memorial.
+### Festival of Lights
 
-[See all things to do](https://example.com/things-to-do.html).
+- 31 December 2026 to 3 January 2027, from 19:00
+- [Johannesburg Zoo](https://example.com/places/johannesburg-zoo.html), Saxonwold. From R75
+- The zoo lawns lit up after dark, with live music and dance.
+- [Check before you go: Festival of Lights](https://www.sowetotheatre.com/)
+### The Queen Show, Mzansi Ballet
 
-### Spend an Afternoon in a Neighbourhood
+- 13 January to 31 January 2027, from 19:30
+- [Pieter Toerien Main Theatre, Montecasino](https://example.com/places/montecasino.html), Fourways. From R200
+- Ballet set to the songs of Queen. Evening and matinee shows from Wednesday to Sunday, so check the time for your day.
+- [Check before you go: The Queen Show, Mzansi Ballet](https://www.citizen.co.za/lifestyle/entertainment/what-to-do-here-are-joburgs-best-theatre-productions-running-from-january-2027/)
+### Rugby: Lions v Exeter Chiefs
 
-Joburg is a city of distinct areas, each with its own pace. Pick one or two and take your time.
+- Saturday 16 January 2027, 15:00 to 17:00
+- [Ellis Park Stadium](https://example.com/places/ellis-park-stadium.html), Ellis Park. From R70
+- The home side at the ground that hosted the 1995 World Cup final.
+- [Check before you go: Rugby: Lions v Exeter Chiefs](https://saeventfind.co.za/locations/johannesburg)
 
-- Braamfontein for its Saturday food market and rooftop bars
-- Maboneng for street art, galleries and small shops
-- Melville for cafés, bookshops and live music
+[See what’s on by date](https://example.com/events.html)
 
-[Compare the neighbourhoods](https://example.com/neighbourhoods.html).
+## Get in and get around
 
-### Get Outside
+Tell us where you’re staying and we’ll show the way in from the airport.
 
-Johannesburg is often said to have one of the largest planted urban forests in the world. Walk in the Johannesburg Botanical Garden, picnic at Zoo Lake, or climb the Melville Koppies for a view over the northern suburbs. For a full day out, head to the Cradle of Humankind, a UNESCO World Heritage Site about an hour's drive away.
+[Plan the way in](https://example.com/getting-around.html)[Gautrain guide](https://example.com/gautrain.html)[The Green Route](https://example.com/green-route.html)
 
-## Why Visit Johannesburg
+## Why visit Johannesburg
 
 Johannesburg is often a stop on the way to somewhere else. These are the reasons to give it a few days of its own.
 
-### History You Can Stand In
+- **History you can stand in.** The places where South Africa’s freedom struggle happened are open to visit. Start at the [Apartheid Museum](https://example.com/places/apartheid-museum.html), then see [Constitution Hill](https://example.com/places/constitution-hill.html), a former prison that now houses the Constitutional Court.
+- **Food from everywhere.** Try kota and shisa nyama in Soweto, Ethiopian coffee in the city centre and weekend markets across town.
+- **A green city.** Joburg has millions of trees, with parks and ridges between the suburbs. In October and November, jacarandas turn whole streets purple.
+- **Good weather all year.** Winters are sunny and summers are warm, with short afternoon storms. Pack a jersey for the evenings: the city sits about 1,750 m above sea level.
 
-- The places where South Africa's freedom struggle happened are open to visit, many with guides who lived through it.
-### Food From Everywhere
+## Plan your visit in four steps
 
-- Try kota and shisa nyama in Soweto, Ethiopian coffee in the city centre and weekend markets across town.
-### A Green City
+1. Give the city two or three days. Add one for the [Cradle of Humankind](https://example.com/places/cradle-of-humankind.html) or Pretoria.
+2. Stay close to the Gautrain, in [Rosebank](https://example.com/neighbourhoods/rosebank.html) or [Sandton](https://example.com/neighbourhoods/sandton.html), for an easy first trip.
+3. Book a local guide for Soweto and Town. Guides know the stories and the streets.
+4. Ride instead of walking after dark, and keep your phone out of sight on the street.
 
-- Millions of trees, parks and ridges. In spring, jacarandas turn whole streets purple.
-### Easy to Reach
-
-- O.R. Tambo is one of Africa's busiest airports, and the Gautrain links it to the city in about 15 minutes.
-### Good Weather All Year
-
-- Sunny winters and warm summers with short afternoon storms. Pack a jersey for the evenings.
-### Music and Art
-
-- Jazz, amapiano and theatre most nights, and galleries from the city centre to Rosebank.
-
-## How to Plan Your Johannesburg Visit
-
-1. Give the city two or three days. Add a day for the Cradle of Humankind or Pretoria.
-2. Stay somewhere central to the Gautrain, such as Rosebank or Sandton, for an easy first trip.
-3. Book a guided tour for Soweto and the city centre. Local guides know the stories and the streets.
-4. Use ride-hailing apps at night, and keep your phone out of sight on the street.
-
-Read the full [getting around guide](https://example.com/getting-around.html), or follow our [first-day plan](https://example.com/blog/first-day-in-johannesburg.html).
-
-## Questions About Visiting Johannesburg
+## Questions about visiting Johannesburg
 
 ### When is the best time to visit Johannesburg?
 
@@ -105,16 +110,8 @@ Most visits pass without trouble if you take sensible care. Use ride-hailing or 
 
 No. The Gautrain, ride-hailing apps and guided tours cover most of what visitors want to see. A car helps for day trips out of the city.
 
-More answers on the [FAQ page](https://example.com/faq.html).
+## More ways to look at the city
 
-## Get the Joburg Weekend Email
-
-One short email on a Thursday with markets, gigs and events for the weekend. No spam, and you can leave at any time.
-
-## Start Planning Your Trip
-
-Pick the places you want to see, check their hours, and plan your days around where you stay.
-
-[Things to do](https://example.com/things-to-do.html)[What's on](https://example.com/events.html)
+- [Tourist Areas](https://example.com/things-to-do/tourist-areas.html)
 
 Source: https://example.com/

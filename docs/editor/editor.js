@@ -12,8 +12,8 @@
     var past = ev.end && L.ended(ev, api.work.timezone, new Date());
     var r = el("div", { class: "row" + (ev.published && !past ? "" : " off") });
     function inp(key, attrs, num) {
-      var a = Object.assign({ value: ev[key] === undefined || (num && isNaN(ev[key])) ? "" : ev[key], oninput: function () {
-        ev[key] = num ? (this.value === "" ? NaN : parseFloat(this.value)) : this.value; api.touch();
+      var a = Object.assign({ value: ev[key] === undefined || ev[key] === null || (num && isNaN(ev[key])) ? "" : ev[key], oninput: function () {
+        ev[key] = num ? (this.value === "" ? null : parseFloat(this.value)) : this.value; api.touch();
       } }, attrs || {});
       return el("input", a);
     }
@@ -28,7 +28,8 @@
       field("Street", inp("street", { maxlength: L.LIMITS.street, required: "" })),
       field("Description", inp("description", { maxlength: L.LIMITS.description, required: "" }), "wide"),
       field("Link for tickets or details", inp("url", { type: "url", maxlength: L.LIMITS.url, placeholder: "https://", required: "" }), "wide"),
-      field("Price in rand (0 for free)", inp("price", { type: "number", step: "0.01", min: "0" }, true)),
+      field("Lowest price in rand (0 for free, blank if you don't know)", inp("price", { type: "number", step: "0.01", min: "0" }, true)),
+      field("Place or area id on the map (optional, such as montecasino)", inp("at", { maxlength: 61 })),
       el("div", { class: "acts" }, [el("label", { class: "inline" }, [pub, document.createTextNode(" Show on the site")])]),
       el("div", { class: "acts wide" }, [head,
         el("button", { class: "btn", type: "button", text: "Remove", "aria-label": "Remove " + (ev.name || "this event"), onclick: function () {

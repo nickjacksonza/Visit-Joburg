@@ -1,8 +1,8 @@
-About
+[‹ Explore](https://example.com/index.html)
 
-# About Visit Joburg
+# About How To Visit Joburg
 
-Visit Joburg is an independent guide to Johannesburg for visitors. We want to help people see more of the city, with clear advice in plain words.
+How To Visit Joburg is an independent guide to Johannesburg for visitors. We want to help people see more of the city, with clear advice in plain words.
 
 ## What We Include
 
@@ -10,11 +10,19 @@ We list places we would send a friend to on their first visit. Nobody pays to be
 
 ## Keeping It Accurate
 
-Opening hours, prices and transport change often, so we do not list them. Each listing links to a map, and we ask you to check details with the place itself before you go. Each page shows the date we last reviewed it.
+Opening hours, prices and transport change often, so we do not list them. The day planner warns you about closing days we have checked, and each warning links to where we checked. We still ask you to check details with the place itself before you go. Each page shows the date we last reviewed it.
 
 ## Not an Official Body
 
-Visit Joburg is not linked to the City of Johannesburg, the Gauteng Tourism Authority or South African Tourism.
+How To Visit Joburg is not linked to the City of Johannesburg, the Gauteng Tourism Authority or South African Tourism.
+
+## How to Read the Map
+
+Each column is a hexagon of the city. Its height is its real height above sea level, exaggerated so you can see the ridges. Its colour comes from its direction and distance from the centre. Suburb edges are approximate, and distances are straight lines between points, so the road is always longer.
+
+## Map Sources
+
+Suburbs, streets, buildings and places come from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the Open Database Licence. Heights come from the Copernicus GLO-30 survey, by the European Union and ESA. Headings are set in Cal Sans, under the SIL Open Font Licence.
 
 ## Photo Credits
 
