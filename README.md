@@ -25,7 +25,7 @@ Run the build and the checks before every commit, and commit `docs/` with your c
 | `src/map/` | The base map: the SVG, its sources and the hexagon data. See [`src/map/README.md`](src/map/README.md). |
 | `css/`, `js/` | Readable sources. The build minifies them and adds a content hash to each URL. |
 | `editor/` | The owner's editors: events and area lists. |
-| `tools/` | Checks, tests, image placeholders and the one-off map tools. |
+| `tools/` | Checks, tests, images and the one-off map tools. |
 | `docs/` | The built site. Generated: never edit by hand. |
 
 `build.py` reads everything, checks it, and writes `docs/`. A bad entry in any data file stops the build with a plain message, so the live site keeps its last good version.
@@ -62,6 +62,7 @@ The home page shows the map in a full-width green band.
 - **The Area lists panel:** shows the owner's lists as colour-coded buttons.
 - **Zooming in:** the map swaps its 1 km hexagons for 420 m ones.
 - **Street close-ups:** around Town, Rosebank, Sandton and Randburg, zooming right in shows the real streets and buildings from OpenStreetMap. Each close-up loads only when someone goes there.
+- **Braamfontein Spruit Trail:** a thin green line shows the cycling and walking trail at every zoom. Picking it lights up the parks along the way. `python3 tools/trail.py` fetches it from OpenStreetMap.
 - **Hills and ridges:** raises every hexagon to its real height above sea level, exaggerated about 9 times. `python3 tools/heights.py` fetches the heights (needs the network and `pip install rasterio numpy`).
 - **Loading:** the map and its data load only when someone first uses the map.
 
@@ -106,7 +107,6 @@ Every page has breadcrumbs, a `.md` twin, and an entry in `sitemap.xml`, `llms.t
 
 - Set `domain` (and `cname` if needed) in `site.json`, plus the real email, phone, social links and Formspree ID.
 - Set up the editors, replace the sample events and remove `robots: noindex, follow` from `src/pages/events.html`.
-- Replace the placeholder images and `images/og-default.png`.
 - Confirm the About page's statements on who writes the guide and how listings are chosen.
 - Follow the launch checklist in the template's `speed-seo.html`.
 

@@ -17,6 +17,7 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "tools"))
 import closeups  # noqa: E402
 import heights  # noqa: E402
+import trail  # noqa: E402
 from html2md import main_to_markdown  # noqa: E402
 from minify import minify_css, minify_js  # noqa: E402
 
@@ -212,6 +213,22 @@ def img(name, root, eager=False, cls=""):
     return f'<picture><source type="image/avif" srcset="{avif}" sizes="{i["sizes"]}">{tag}</picture>'
 
 
+def photo_credits_html():
+    """The photographers behind the site's photos, once per photo, for the About page."""
+    seen = {}
+    for i in IMAGES.values():
+        if i.get("photo"):
+            seen.setdefault(i["photo"]["page"], (i["photo"], i["alt"]))
+    rows = ""
+    for p, alt in seen.values():
+        if p["site"] == "Wikimedia Commons" and not (p.get("licence") and p.get("licence_url")):
+            sys.exit(f"images.json: {p['page']} needs licence and licence_url")
+        by = f'<a href="{p["profile"]}" rel="noopener">{esc(p["by"])}</a>' if p.get("profile") else esc(p["by"])
+        lic = f', <a href="{p["licence_url"]}" rel="license noopener">{esc(p["licence"])}</a>, cropped' if p.get("licence") else ""
+        rows += f'<li>{esc(alt)}: <a href="{p["page"]}" rel="noopener">photo</a> by {by} on {p["site"]}{lic}</li>'
+    return f'<ul>{rows}</ul>' if rows else ""
+
+
 def img_url(name):
     i = IMAGES[name]
     return f'{D}/images/{i["dir"] + "/" if i["dir"] else ""}{name}.webp'
@@ -402,7 +419,7 @@ def events_html():
 def org_node(full=False):
     n = {"@type": "Organization", "@id": ORG, "name": site["name"], "url": f"{D}/",
          "logo": {"@type": "ImageObject", "url": f"{D}/images/logo.svg", "width": 112, "height": 112},
-         "image": f"{D}/images/og-default.png", "description": site["description"], "email": site["email"],
+         "image": f"{D}/images/og-default.jpg", "description": site["description"], "email": site["email"],
          "telephone": site["phone_e164"], "sameAs": list(site["social"].values())}
     if full:
         n.update({"foundingDate": site["founded"], "slogan": site["tagline"], "areaServed": {"@id": DEST},
@@ -469,7 +486,7 @@ def faq_node(url):
 def event_node(e, url):
     return {"@type": "Event", "@id": f"{url}#{e['id']}", "name": e["name"], "description": e["description"], "startDate": e["start_iso"], "endDate": e["end_iso"],
             "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-            "image": [f"{D}/images/og-default.png"], "url": e["url"],
+            "image": [f"{D}/images/og-default.jpg"], "url": e["url"],
             "location": {"@type": "Place", "name": e["place"], "address": addr(e["street"]), "containedInPlace": {"@id": DEST}},
             "offers": {"@type": "Offer", "price": f'{e["price"]:.2f}', "priceCurrency": EVENTS["currency"], "availability": "https://schema.org/InStock", "url": e["url"]}}
 
@@ -481,7 +498,7 @@ def graph(page):
     webpage = {"@type": wp_type, "@id": f"{url}#webpage", "url": url, "name": page["title"], "description": page["description"],
                "inLanguage": LANG, "dateModified": page["modified"], "isPartOf": {"@id": WEB}, "about": {"@id": DEST},
                "publisher": {"@id": ORG},
-               "primaryImageOfPage": {"@type": "ImageObject", "url": f"{D}/images/og-default.png", "width": 1200, "height": 630}}
+               "primaryImageOfPage": {"@type": "ImageObject", "url": f"{D}/images/og-default.jpg", "width": 1200, "height": 630}}
     nodes = [org_node(kind == "about"), {"@type": "WebSite", "@id": WEB, "url": f"{D}/", "name": site["name"], "inLanguage": LANG, "publisher": {"@id": ORG}},
              webpage, destination_node(kind in ("home", "attractions"))]
 
@@ -616,6 +633,14 @@ def build_map():
     for el in tree.iter():
         for a in [a for a in el.attrib if a.startswith("data-")]:
             del el.attrib[a]
+    if trail.SOURCE.exists():  # the Braamfontein Spruit Trail, under the Gautrain and the ring road; its parks and names show when picked
+        t = trail.web(MAP_PROJ)
+        names = "".join(f'<g transform="translate({x:.1f} {y:.1f})"><text x="{-6 if side == "end" else 6}" y="4" text-anchor="{side}">{esc(n)}</text></g>' for x, y, n, side in t["names"])
+        g = ET.fromstring(f'<g xmlns="{SVG_NS}" id="trail"><path class="trail-parks" d="{t["parks"]}" fill="#7cc36e" display="none"/>'
+                          f'<path class="trail-edge" d="{t["line"]}" fill="none" stroke="#10291a" stroke-width="3" stroke-linejoin="round"/>'
+                          f'<path class="trail-line" d="{t["line"]}" fill="none" stroke="#b8f58c" stroke-width="1.6" stroke-linejoin="round"/>'
+                          f'<g id="trail-names" display="none">{names}</g></g>')
+        tree.insert([x.get("id") for x in tree].index("gautrain"), g)
     tree.set("role", "img")
     out = OUT / "map"
     out.mkdir(exist_ok=True)
@@ -654,6 +679,8 @@ def map_html(root):
         opts.append(f'<optgroup label="Popular areas">{"".join(popular)}</optgroup>')
     if (SRC / "map" / "source" / "gautrain.json").exists():  # the hexagons that hold a Gautrain station, raised in a gold to purple gradient
         opts.append(f'<optgroup label="Transport"><option value="gautrain" data-name="Gautrain stations" data-href="{root}gautrain.html">Gautrain stations</option></optgroup>')
+    if trail.SOURCE.exists():
+        opts.append(f'<optgroup label="Cycling and walking"><option value="trail" data-name="Braamfontein Spruit Trail" data-km="{trail.web(MAP_PROJ)["km"]:.0f}">Braamfontein Spruit Trail</option></optgroup>')
     if heights.SOURCE.exists():
         opts.append('<optgroup label="Landscape"><option value="heights" data-name="Hills and ridges">Hills and ridges</option></optgroup>')
     if CLOSEUPS:
@@ -668,6 +695,8 @@ def map_html(root):
                     for l, attrs in lists if l["panel"])
     if (SRC / "map" / "source" / "gautrain.json").exists():
         panel += '<li><button type="button" class="map-list hl-gautrain" data-list="gautrain" data-name="Gautrain stations">Gautrain stations</button></li>'
+    if trail.SOURCE.exists():
+        panel += '<li><button type="button" class="map-list hl-trail" data-list="trail" data-name="Braamfontein Spruit Trail">Braamfontein Spruit Trail</button></li>'
     if heights.SOURCE.exists():
         panel += '<li><button type="button" class="map-list hl-heights" data-list="heights" data-name="Hills and ridges">Hills and ridges</button></li>'
     for rid, r in REGIONS.items():
@@ -684,9 +713,9 @@ def map_html(root):
                         f'<button type="button" class="btn btn-ghost" id="map-out" hidden>Whole city</button></div>'
                         f'<div class="map-info" id="map-info" aria-live="polite"></div>',
         "map_figure": f'<figure class="map" id="map"><img src="{root}map/joburg.svg" width="{w}" height="{h}" loading="lazy" decoding="async" '
-                      f'alt="Map of Johannesburg: the main suburbs shaded in hexagons, with the ring road of the N1, N3 and N12 around the city, the main roads and the Gautrain line.">'
+                      f'alt="Map of Johannesburg: the main suburbs shaded in hexagons, with the ring road of the N1, N3 and N12 around the city, the main roads, the Gautrain line and the Braamfontein Spruit Trail.">'
                       f'<div class="map-zoom" role="group" aria-label="Zoom the map" hidden><button type="button" id="map-zoom-in" aria-label="Zoom in">+</button><button type="button" id="map-zoom-out" aria-label="Zoom out">&minus;</button></div>'
-                      f'<figcaption>Shapes are approximate, and roads are straightened to fit the hexagons. The orange line is the Gautrain. Icons in the hexagons mark attractions. {esc(MAP_CREDIT)}.</figcaption></figure>'
+                      f'<figcaption>Shapes are approximate, and roads are straightened to fit the hexagons. The orange line is the Gautrain and the light green line is the Braamfontein Spruit Trail. Icons in the hexagons mark attractions. {esc(MAP_CREDIT)}.</figcaption></figure>'
                       f'<script src="{root}js/map.js?v={VERSIONS["map_js"]}" defer></script>'}
 
 
@@ -710,7 +739,7 @@ def build_context(meta, body, rel, root, modified):
         "lang": LANG, "og_locale": site.get("og_locale", "en_US"), "chrome_lang": "", "hreflang": "",
         "font_preload": f'<link rel="preload" href="{root}fonts/cal-sans/cal-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>',
         "root": root, "canonical": canonical, "date_modified": fmt_date(modified), "title_full": f'{meta["title"]} | {site["name"]}',
-        "og_image": f"{D}/images/og-default.png", "md_href": Path(rel).stem + ".md",
+        "og_image": f"{D}/images/og-default.jpg", "md_href": Path(rel).stem + ".md",
         "body_class": meta.get("body_class", ""), "nav": nav_html(root, rel if "/" not in rel else ""),
         "jsonld": json.dumps(graph(page), ensure_ascii=False, separators=(",", ":")),
         "css_v": VERSIONS["css"], "js_v": VERSIONS["js"], "analytics": analytics(),
@@ -725,6 +754,7 @@ def build_context(meta, body, rel, root, modified):
         "area_count": len(PLACES), "region_count": len(REGIONS), "mapped_count": sum(1 for p in PLACES.values() if p["geo"]),
         "info_box": info_box(Path(rel).stem, root) if rel.startswith("neighbourhoods/") else "",
         **{f"info_box_{pid}": info_box(pid, root, level=3) for pid, p in PLACES.items() if p["summary"]},
+        "photo_credits": photo_credits_html(),
         "img_hero": img("hero", root, eager=True), "img_card_history": img("card-history", root),
         "img_card_neighbourhoods": img("card-neighbourhoods", root), "img_card_outdoors": img("card-outdoors", root),
         "img_post": img(post["img"], root, eager=True) if post else "",
