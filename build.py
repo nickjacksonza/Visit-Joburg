@@ -17,6 +17,7 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "tools"))
 import closeups  # noqa: E402
 import heights  # noqa: E402
+import trail  # noqa: E402
 from html2md import main_to_markdown  # noqa: E402
 from minify import minify_css, minify_js  # noqa: E402
 
@@ -616,6 +617,14 @@ def build_map():
     for el in tree.iter():
         for a in [a for a in el.attrib if a.startswith("data-")]:
             del el.attrib[a]
+    if trail.SOURCE.exists():  # the Braamfontein Spruit Trail, under the Gautrain and the ring road; its parks and names show when picked
+        t = trail.web(MAP_PROJ)
+        names = "".join(f'<g transform="translate({x:.1f} {y:.1f})"><text x="{-6 if side == "end" else 6}" y="4" text-anchor="{side}">{esc(n)}</text></g>' for x, y, n, side in t["names"])
+        g = ET.fromstring(f'<g xmlns="{SVG_NS}" id="trail"><path class="trail-parks" d="{t["parks"]}" fill="#7cc36e" display="none"/>'
+                          f'<path class="trail-edge" d="{t["line"]}" fill="none" stroke="#10291a" stroke-width="3" stroke-linejoin="round"/>'
+                          f'<path class="trail-line" d="{t["line"]}" fill="none" stroke="#b8f58c" stroke-width="1.6" stroke-linejoin="round"/>'
+                          f'<g id="trail-names" display="none">{names}</g></g>')
+        tree.insert([x.get("id") for x in tree].index("gautrain"), g)
     tree.set("role", "img")
     out = OUT / "map"
     out.mkdir(exist_ok=True)
@@ -654,6 +663,8 @@ def map_html(root):
         opts.append(f'<optgroup label="Popular areas">{"".join(popular)}</optgroup>')
     if (SRC / "map" / "source" / "gautrain.json").exists():  # the hexagons that hold a Gautrain station, raised in a gold to purple gradient
         opts.append(f'<optgroup label="Transport"><option value="gautrain" data-name="Gautrain stations" data-href="{root}gautrain.html">Gautrain stations</option></optgroup>')
+    if trail.SOURCE.exists():
+        opts.append(f'<optgroup label="Cycling and walking"><option value="trail" data-name="Braamfontein Spruit Trail" data-km="{trail.web(MAP_PROJ)["km"]:.0f}">Braamfontein Spruit Trail</option></optgroup>')
     if heights.SOURCE.exists():
         opts.append('<optgroup label="Landscape"><option value="heights" data-name="Hills and ridges">Hills and ridges</option></optgroup>')
     if CLOSEUPS:
@@ -668,6 +679,8 @@ def map_html(root):
                     for l, attrs in lists if l["panel"])
     if (SRC / "map" / "source" / "gautrain.json").exists():
         panel += '<li><button type="button" class="map-list hl-gautrain" data-list="gautrain" data-name="Gautrain stations">Gautrain stations</button></li>'
+    if trail.SOURCE.exists():
+        panel += '<li><button type="button" class="map-list hl-trail" data-list="trail" data-name="Braamfontein Spruit Trail">Braamfontein Spruit Trail</button></li>'
     if heights.SOURCE.exists():
         panel += '<li><button type="button" class="map-list hl-heights" data-list="heights" data-name="Hills and ridges">Hills and ridges</button></li>'
     for rid, r in REGIONS.items():
@@ -684,9 +697,9 @@ def map_html(root):
                         f'<button type="button" class="btn btn-ghost" id="map-out" hidden>Whole city</button></div>'
                         f'<div class="map-info" id="map-info" aria-live="polite"></div>',
         "map_figure": f'<figure class="map" id="map"><img src="{root}map/joburg.svg" width="{w}" height="{h}" loading="lazy" decoding="async" '
-                      f'alt="Map of Johannesburg: the main suburbs shaded in hexagons, with the ring road of the N1, N3 and N12 around the city, the main roads and the Gautrain line.">'
+                      f'alt="Map of Johannesburg: the main suburbs shaded in hexagons, with the ring road of the N1, N3 and N12 around the city, the main roads, the Gautrain line and the Braamfontein Spruit Trail.">'
                       f'<div class="map-zoom" role="group" aria-label="Zoom the map" hidden><button type="button" id="map-zoom-in" aria-label="Zoom in">+</button><button type="button" id="map-zoom-out" aria-label="Zoom out">&minus;</button></div>'
-                      f'<figcaption>Shapes are approximate, and roads are straightened to fit the hexagons. The orange line is the Gautrain. Icons in the hexagons mark attractions. {esc(MAP_CREDIT)}.</figcaption></figure>'
+                      f'<figcaption>Shapes are approximate, and roads are straightened to fit the hexagons. The orange line is the Gautrain and the light green line is the Braamfontein Spruit Trail. Icons in the hexagons mark attractions. {esc(MAP_CREDIT)}.</figcaption></figure>'
                       f'<script src="{root}js/map.js?v={VERSIONS["map_js"]}" defer></script>'}
 
 

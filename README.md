@@ -62,6 +62,7 @@ The home page shows the map in a full-width green band.
 - **The Area lists panel:** shows the owner's lists as colour-coded buttons.
 - **Zooming in:** the map swaps its 1 km hexagons for 420 m ones.
 - **Street close-ups:** around Town, Rosebank, Sandton and Randburg, zooming right in shows the real streets and buildings from OpenStreetMap. Each close-up loads only when someone goes there.
+- **Braamfontein Spruit Trail:** a thin green line shows the cycling and walking trail at every zoom. Picking it lights up the parks along the way. `python3 tools/trail.py` fetches it from OpenStreetMap.
 - **Hills and ridges:** raises every hexagon to its real height above sea level, exaggerated about 9 times. `python3 tools/heights.py` fetches the heights (needs the network and `pip install rasterio numpy`).
 - **Loading:** the map and its data load only when someone first uses the map.
 

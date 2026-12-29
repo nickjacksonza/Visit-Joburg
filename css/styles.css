@@ -7,7 +7,7 @@
 --offblack:#1a1c20;--offwhite:#faf8f4;--grey:#5f646d;
 --ink:var(--offblack);--paper:var(--offwhite);--muted:var(--grey);--soft:#f1eee7;--line:#ddd8cd;--brand:var(--blue);--brand-ink:var(--offwhite);--radius:14px;
 --map-forest:#1c4a2e;--map-shadow:#10291a;--map-lift:#f5c400;--map-wall:#8a5a00;--map-ink:#1a1c20;--map-paper:#faf8f4;
---map-hl-yellow:#f5c400;--map-hl-orange:#f08c1a;--map-hl-red:#f4777a;--map-hl-pink:#f17fb0;--map-hl-violet:#b694e6;--map-hl-blue:#79aef9;--map-hl-teal:#3cc6b4;--map-hl-green:#7cc36e;--map-gold:#f5b800;--map-purple:#8a4fe0;--map-low:#2f6b45}
+--map-hl-yellow:#f5c400;--map-hl-orange:#f08c1a;--map-hl-red:#f4777a;--map-hl-pink:#f17fb0;--map-hl-violet:#b694e6;--map-hl-blue:#79aef9;--map-hl-teal:#3cc6b4;--map-hl-green:#7cc36e;--map-gold:#f5b800;--map-purple:#8a4fe0;--map-low:#2f6b45;--map-trail:#b8f58c}
 @media (prefers-color-scheme:dark){:root{--red:#ff8a7a;--orange:#ffa25c;--yellow:#ffd84d;--green:#5fd39a;--blue:#7cb4ff;--violet:#b79cff;
 --offblack:#16181c;--offwhite:#f3f1ec;--grey:#a1a6ae;--ink:var(--offwhite);--paper:var(--offblack);--soft:#202329;--line:#33373f;--brand-ink:var(--offblack)}}
 *{box-sizing:border-box}
@@ -239,3 +239,11 @@ display:inline-flex;align-items:center;gap:.45rem;background:var(--map-paper);co
 .height-key span:first-child{color:var(--map-paper)}.height-key{background:linear-gradient(90deg,var(--map-low) 25%,var(--map-hl-green) 55%,var(--map-gold))}
 .map-info .height-note{font-size:.8rem}
 .hl-heights{--hl:var(--map-gold)}.map-list.hl-heights::before{background:linear-gradient(0deg,var(--map-low),var(--map-hl-green),var(--map-gold))}
+/* The Braamfontein Spruit Trail: a thin line at every zoom. Picked, the line thickens and the parks along it light up. */
+.map-svg #trail{pointer-events:none}.map-svg #trail path{vector-effect:non-scaling-stroke;stroke-linecap:round}
+.map-svg .trail-line{stroke:var(--map-trail);stroke-width:2}.map-svg .trail-edge{stroke:var(--map-shadow);stroke-width:4}
+.map-svg.trail-on .trail-parks,.map-svg.trail-on #trail-names{display:inline}.map-svg .trail-parks{fill:var(--map-hl-green);stroke:var(--map-shadow);stroke-width:1}
+.map-svg.trail-on .trail-line{stroke-width:3.5}.map-svg.trail-on .trail-edge{stroke-width:7}
+#trail-names text{font:400 12px var(--display);fill:var(--map-ink);stroke:var(--map-paper);stroke-width:3px;stroke-linejoin:round;paint-order:stroke;transform:scale(calc(var(--z,1) * var(--k) / .7))}
+.map-svg.trail-on:not(.z3) #labels{display:none}
+.hl-trail{--hl:var(--map-trail)}

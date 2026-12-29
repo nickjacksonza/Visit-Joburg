@@ -358,7 +358,7 @@ return null;
 }
 function clear(){
 streetsOff();
-svg.classList.remove('heights');
+svg.classList.remove('heights','trail-on');
 var old=svg.querySelector('.lift');
 if(old)old.parentNode.removeChild(old);
 [].forEach.call(svg.querySelectorAll('.picked'),function(n){n.classList.remove('picked');});
@@ -443,6 +443,26 @@ info.appendChild(h);
 info.appendChild(p);
 goal=null;
 zoomTo(full.slice(),function(){lift(groups,name,0.035);});
+}
+function pickTrail(){
+clear();
+pressed('trail');
+var line=svg.querySelector('#trail .trail-line'),opt=sel.querySelector('option[value="trail"]');
+if(!line||!opt)return;
+out.hidden=false;
+svg.classList.add('picking','trail-on');
+info.textContent='';
+var add=function(tag,text,to){var n=document.createElement(tag);n.textContent=text;(to||info).appendChild(n);return n;};
+add('h3',opt.getAttribute('data-name'));
+add('p',"A green corridor along the Braamfontein Spruit (a spruit is a stream), from Albert's Farm past Emmarentia Dam, Delta Park and Rivonia to just north of the N1. People cycle, run and walk it.");
+add('p','Jozi Trails looks after the trail and puts it at about 37 km. The line here is about '+opt.getAttribute('data-km')+' km of paths from OpenStreetMap, with short links on streets. It is a guide to where the trail runs, so check the route and its condition with Jozi Trails before you ride.');
+var a=add('a','See the Jozi Trails maps',add('p',''));
+a.href='https://jozitrails.co.za/map/';
+a.rel='noopener';
+var b=line.getBBox();
+goal={x:b.x-b.width*0.35,y:b.y-b.height*0.08,width:b.width*1.7,height:b.height*1.2};
+var target=fit(goal,1);
+zoomTo(target,function(){showFine(target);});
 }
 function pickGroup(opt){
 clear();
@@ -638,6 +658,7 @@ function pick(id){
 if(id&&id.indexOf('streets:')===0)return pickStreets(closeups.filter(function(c){return'streets:'+c.id===id;})[0]);
 if(id==='gautrain')return pickGautrain();
 if(id==='heights')return pickHeights();
+if(id==='trail')return pickTrail();
 if(id&&id.indexOf('all:')===0)return pickRegion(id.slice(4));
 if(id&&id.indexOf('group:')===0)return pickGroup(sel.options[sel.selectedIndex]);
 pressed(null);
@@ -706,7 +727,7 @@ lists.forEach(function(b){
 b.addEventListener('click',function(){
 var o=sel.querySelector('option[value="'+b.getAttribute('data-list')+'"]');
 sel.value=o?o.value:'';
-load().then(function(){var k=b.getAttribute('data-list');if(k==='gautrain')pickGautrain();else if(k==='heights')pickHeights();else pickGroup(b);reveal();});
+load().then(function(){var k=b.getAttribute('data-list');if(k==='gautrain')pickGautrain();else if(k==='heights')pickHeights();else if(k==='trail')pickTrail();else pickGroup(b);reveal();});
 });
 });
 pressed(null);
